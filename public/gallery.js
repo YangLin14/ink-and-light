@@ -10,16 +10,15 @@ const icon = name => '<svg aria-hidden="true" viewBox="0 0 24 24">'+paths[name]+
 document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML=icon(el.dataset.icon); });
 const photos = await fetch('/photos/credits.json').then(r=>r.json());
 const features = photos.filter(p=>p.featured).sort((a,b)=>a.featured-b.featured);
-const names = {風景:'Landscape', 日常:'Everyday', 人物:'Portrait', 教會:'Church', 家人:'Family'};
-const categoryNames = [...new Set(['風景','日常','人物','教會','家人', ...photos.map(p=>p.category)])].filter(c=>photos.some(p=>p.category===c));
-let category='全部', slide=0, timer, opener, sequence=[], current=null, votes={}, ready=false;
+const categoryNames = [...new Set(['Landscape','Everyday','Portrait','Church','Family', ...photos.map(p=>p.category)])].filter(c=>photos.some(p=>p.category===c));
+let category='All', slide=0, timer, opener, sequence=[], current=null, votes={}, ready=false;
 const pending=new Set(), reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let playing=!reduced.matches;
 const viewer=$('viewer'), image=$('picture');
 const el=(tag,cls,txt)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(txt!==undefined)node.textContent=txt;return node;};
 const path=p=>'/photos/'+encodeURIComponent(p.file);
 const summary=p=>votes[p.id]||{count:0,liked:false};
-const likeLabel=p=>(summary(p).liked?'取消讚':'按讚')+'，'+p.title;
+const likeLabel=p=>(summary(p).liked?'Unlike ':'Like ')+p.title;
 
 function renderLike(button,p){
   const {liked,count}=summary(p);
@@ -29,28 +28,28 @@ function renderLike(button,p){
   button.disabled=!ready||pending.has(p.id);
 }
 function filtered(){
-  const list=photos.filter(p=>category==='全部'||p.category===category);
+  const list=photos.filter(p=>category==='All'||p.category===category);
   return $('sort').value==='likes'?list.sort((a,b)=>summary(b).count-summary(a).count):list;
 }
 function renderGrid(){
   const focused=document.activeElement?.dataset.focus;
   const items=filtered(), frag=document.createDocumentFragment();
-  $('photo-count').textContent=items.length+' 幅作品';
+  $('photo-count').textContent=items.length+(items.length===1?' photo':' photos');
   items.forEach((p,n)=>{
     const card=el('article','card'), tile=el('button','tile'), img=el('img');
-    tile.setAttribute('aria-label','放大觀看'+p.title);tile.dataset.focus='open-'+p.id;
+    tile.setAttribute('aria-label','View photo: '+p.title);tile.dataset.focus='open-'+p.id;
     img.src=path(p);img.alt=p.alt;img.loading=n<3?'eager':'lazy';img.width=p.width;img.height=p.height;
     if(p.position)img.style.objectPosition=p.position;
     tile.append(img);tile.onclick=()=>openPhoto(p,items,tile);
     const caption=el('div','caption'),label=el('div'),like=el('button','like');
-    label.append(el('h3','',p.title),el('p','category-name',p.category+(names[p.category]?' / '+names[p.category]:'')));
+    label.append(el('h3','',p.title),el('p','category-name',p.category));
     renderLike(like,p);like.dataset.focus='like-'+p.id;like.onclick=()=>changeLike(p,!summary(p).liked);
     caption.append(label,like);card.append(tile,caption);frag.append(card);
   });
   $('grid').replaceChildren(frag);
   if(focused)document.querySelector('[data-focus="'+CSS.escape(focused)+'"]')?.focus({preventScroll:true});
 }
-for(const c of ['全部',...categoryNames]){
+for(const c of ['All',...categoryNames]){
   const b=el('button','filter',c);b.setAttribute('aria-pressed',String(c===category));
   b.onclick=()=>{category=c;for(const node of $('categories').children)node.setAttribute('aria-pressed',String(node===b));renderGrid();};
   $('categories').append(b);
@@ -62,7 +61,7 @@ async function loadLikes(){
     const res=await fetch('/api/likes',{cache:'no-store'});
     if(!res.ok)throw Error();
     votes=await res.json();ready=true;
-  }catch{status('暫時無法載入按讚數，請稍後重新整理。');}
+  }catch{status('Could not load likes. Refresh the page to try again.');}
   renderGrid();if(current)renderLike($('picture-like'),current);
 }
 async function changeLike(p,liked){
@@ -73,21 +72,21 @@ async function changeLike(p,liked){
     if(!res.ok)throw Error();
     votes[p.id]=await res.json();status('');
     if(liked&&viewer.open&&current===p){const heart=document.querySelector('.burst');heart.classList.remove('flash');void heart.offsetWidth;heart.classList.add('flash');}
-  }catch{status('按讚沒有儲存成功，請再試一次。');}
+  }catch{status('Could not save your like. Please try again.');}
   finally{pending.delete(p.id);renderGrid();if(current)renderLike($('picture-like'),current);}
 }
 features.forEach((p,n)=>{const img=el('img','hero-image');img.src=path(p);img.alt='';img.fetchPriority=n===0?'high':'low';$('hero-images').append(img);});
 function restart(){
   clearInterval(timer);
   if(features.length>1&&playing&&!document.hidden&&!document.querySelector('dialog[open]'))timer=setInterval(()=>showSlide(slide+1),8500);
-  $('pause').innerHTML=icon(playing?'pause':'play');$('pause').setAttribute('aria-label',playing?'暫停輪播':'播放輪播');
+  $('pause').innerHTML=icon(playing?'pause':'play');$('pause').setAttribute('aria-label',playing?'Pause slideshow':'Play slideshow');
 }
 function showSlide(index){
   if(!features.length){document.querySelector('.hero').hidden=true;return;}
   slide=(index+features.length)%features.length;const p=features[slide];
   [...$('hero-images').children].forEach((img,i)=>img.classList.toggle('current',i===slide));
-  $('hero-title').textContent=p.title;$('hero-en').textContent=p.english||'';$('hero-category').textContent=p.category;
-  $('hero-collection').textContent=names[p.category]||'';$('slide-number').textContent=String(slide+1).padStart(2,'0');$('slide-total').textContent=String(features.length).padStart(2,'0');
+  $('hero-title').textContent=p.title;$('hero-category').textContent=p.category;
+  $('slide-number').textContent=String(slide+1).padStart(2,'0');$('slide-total').textContent=String(features.length).padStart(2,'0');
 }
 function selectSlide(step){showSlide(slide+step);restart();}
 $('previous').onclick=()=>selectSlide(-1);$('next').onclick=()=>selectSlide(1);$('pause').onclick=()=>{playing=!playing;restart();};

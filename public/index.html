@@ -1,36 +1,36 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f6f4ed"><meta name="description" content="墨光攝影集，收藏風景、日常、人物與相聚的片刻。">
-<title>墨光 Ink &amp; Light｜攝影作品集</title>
+<meta name="theme-color" content="#f6f4ed"><meta name="description" content="A photography collection of landscapes, portraits, and moments from everyday life.">
+<title>Ink &amp; Light | Photography</title>
 <link rel="preload" as="image" href="/photos/mist-ridges.webp" fetchpriority="high"><link rel="icon" href="/seal.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
 <script type="module" src="/gallery.js"></script>
 </head>
 <body>
 <header class="masthead"><div class="frame topbar">
-<a class="identity" href="#top" aria-label="墨光首頁"><span class="seal" aria-hidden="true">墨<br>光</span><span class="logotype"><b>墨光</b><small>INK &amp; LIGHT</small></span></a>
-<nav aria-label="主選單"><a class="nav-active" href="#collection">作品集</a><button id="about-open">關於</button><span class="nav-rule"></span><span class="camera"><i data-icon="camera"></i> Canon EOS R8</span></nav>
+<a class="identity" href="#top" aria-label="Ink &amp; Light home"><span class="seal" aria-hidden="true">IL</span><span class="logotype"><b>Ink &amp; Light</b></span></a>
+<nav aria-label="Main navigation"><a class="nav-active" href="#collection">Collection</a><button id="about-open">About</button><span class="nav-rule"></span><span class="camera"><i data-icon="camera"></i> Canon EOS R8</span></nav>
 </div></header>
 <main id="top">
-<section class="hero" aria-label="精選輪播" aria-roledescription="輪播">
+<section class="hero" aria-label="Featured photographs" aria-roledescription="carousel">
 <div id="hero-images"></div><div class="hero-shade"></div>
 <div class="frame hero-inner">
-<div class="hero-story"><div class="hero-label"><span></span> 精選影像 <em>/</em> FEATURED</div><h1><button id="hero-open" aria-label="放大觀看精選影像"><span id="hero-title">山有霧時</span></button></h1><p lang="en" id="hero-en">Mountains in Mist</p><div class="hero-meta"><span id="hero-category">風景</span><span class="thinrule"></span><span id="hero-collection">Landscape</span></div></div>
-<div class="hero-bottom"><div class="slide-index"><b id="slide-number">01</b><span class="index-rule"></span><span id="slide-total">03</span></div><div class="slide-controls"><button id="previous" aria-label="上一張精選"><i data-icon="left"></i></button><button id="pause" aria-label="暫停輪播"><i data-icon="pause"></i></button><button id="next" aria-label="下一張精選"><i data-icon="right"></i></button></div></div>
+<div class="hero-story"><div class="hero-label"><span></span> FEATURED</div><h1><button id="hero-open"><span id="hero-title">Mountains in Mist</span></button></h1><div class="hero-meta"><span id="hero-category">Landscape</span></div></div>
+<div class="hero-bottom"><div class="slide-index"><b id="slide-number">01</b><span class="index-rule"></span><span id="slide-total">03</span></div><div class="slide-controls"><button id="previous" aria-label="Previous featured photo"><i data-icon="left"></i></button><button id="pause" aria-label="Pause slideshow"><i data-icon="pause"></i></button><button id="next" aria-label="Next featured photo"><i data-icon="right"></i></button></div></div>
 </div></section>
-<section class="collection frame" id="collection"><div class="collection-top"><div><div class="section-label"><span></span> PHOTO ARCHIVE</div><h2>作品選集 <em lang="en">The Collection</em></h2></div><label class="sorting"><i data-icon="sort"></i><select id="sort" aria-label="作品排序"><option value="curated">策展排序</option><option value="likes">最多讚</option></select><i data-icon="down"></i></label></div>
-<div class="filter-row"><div id="categories" aria-label="作品分類"></div><span id="photo-count" aria-live="polite"></span></div>
+<section class="collection frame" id="collection"><div class="collection-top"><div><div class="section-label"><span></span> PHOTO ARCHIVE</div><h2>The Collection</h2></div><label class="sorting"><i data-icon="sort"></i><select id="sort" aria-label="Sort photos"><option value="curated">Curated order</option><option value="likes">Most liked</option></select><i data-icon="down"></i></label></div>
+<div class="filter-row"><div id="categories" aria-label="Photo categories"></div><span id="photo-count" aria-live="polite"></span></div>
 <div class="grid" id="grid"></div>
 </section>
 </main>
-<footer class="frame"><span>墨光 <em>Ink &amp; Light</em></span><button id="credits-open">示範影像與出處</button></footer>
+<footer class="frame"><span>Ink &amp; Light</span><button id="credits-open">Photo credits</button></footer>
 <dialog id="viewer" aria-labelledby="picture-title">
-<div class="viewer-head"><span id="position"></span><button class="round" data-close aria-label="關閉大圖"><i data-icon="close"></i></button></div>
-<div class="viewer-stage"><button id="vprev" class="round" aria-label="上一張照片"><i data-icon="left"></i></button><div id="picture-wrap"><img id="picture" draggable="false" alt=""><span class="burst" aria-hidden="true">♥</span></div><button id="vnext" class="round" aria-label="下一張照片"><i data-icon="right"></i></button></div>
+<div class="viewer-head"><span id="position"></span><button class="round" data-close aria-label="Close photo viewer"><i data-icon="close"></i></button></div>
+<div class="viewer-stage"><button id="vprev" class="round" aria-label="Previous photo"><i data-icon="left"></i></button><div id="picture-wrap"><img id="picture" draggable="false" alt=""><span class="burst" aria-hidden="true">♥</span></div><button id="vnext" class="round" aria-label="Next photo"><i data-icon="right"></i></button></div>
 <div class="viewer-foot"><div><span id="picture-category"></span><h2 id="picture-title"></h2></div><button id="picture-like" class="like"></button></div>
-<p class="gesture-hint">滑動換張 · 輕點兩下按讚 · 點空白處關閉</p></dialog>
-<dialog class="sheet" id="about" aria-labelledby="about-title"><button class="sheet-close" data-close aria-label="關閉"><i data-icon="close"></i></button><div class="section-label"><span></span> ABOUT</div><h2 id="about-title">關於墨光</h2><p>這是一本用 Canon EOS R8 慢慢寫下的攝影集。從遠山到餐桌，從教會的光線到家人相聚的片刻，每個系列都留給一種觀看的方式。</p><p class="note">目前展出的是網站設計示範影像。照片來源收錄於頁尾。</p></dialog>
-<dialog class="sheet" id="credits" aria-labelledby="credits-title"><button class="sheet-close" data-close aria-label="關閉"><i data-icon="close"></i></button><h2 id="credits-title">示範影像出處</h2><p>本版採用授權示範照片呈現編排，作品名稱為展示用標題。</p><ul id="credit-list"></ul></dialog>
+<p class="gesture-hint">Swipe to browse · Double-tap to like · Tap outside the photo to close</p></dialog>
+<dialog class="sheet" id="about" aria-labelledby="about-title"><button class="sheet-close" data-close aria-label="Close"><i data-icon="close"></i></button><div class="section-label"><span></span> ABOUT</div><h2 id="about-title">About Ink &amp; Light</h2><p>Ink &amp; Light is a photography journal for the Canon EOS R8. Its collections follow the light from distant ridges to the dinner table, through church windows and into family gatherings.</p><p class="note">This edition features sample photographs. Open Photo credits in the footer to see their sources.</p></dialog>
+<dialog class="sheet" id="credits" aria-labelledby="credits-title"><button class="sheet-close" data-close aria-label="Close"><i data-icon="close"></i></button><h2 id="credits-title">Photo credits</h2><p>The titles in this gallery were written for this collection. Each photographer’s name links to the original image.</p><ul id="credit-list"></ul></dialog>
 <div id="status" role="status"></div>
 </body></html>
