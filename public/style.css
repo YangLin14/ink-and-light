@@ -14,3 +14,42 @@ dialog{border:0;color:var(--ink)}body:has(dialog[open]){overflow:hidden}dialog::
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after{transition:none!important;animation:none!important}}
 #hero-open{letter-spacing:inherit}
 .hero{touch-action:pan-y}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog {
+    opacity: 0;
+    transform: translateY(6px) scale(.99);
+    transition: opacity 160ms ease-in, transform 160ms ease-in,
+                display 160ms allow-discrete, overlay 160ms allow-discrete;
+  }
+
+  dialog[open] {
+    opacity: 1;
+    transform: none;
+    transition-duration: 240ms;
+    transition-timing-function: cubic-bezier(.2,.75,.25,1);
+  }
+
+  dialog::backdrop {
+    opacity: 0;
+    transition: opacity 160ms ease-in,
+                display 160ms allow-discrete, overlay 160ms allow-discrete;
+  }
+
+  dialog[open]::backdrop {
+    opacity: 1;
+    transition-duration: 240ms;
+    transition-timing-function: ease-out;
+  }
+
+  @starting-style {
+    dialog[open] {
+      opacity: 0;
+      transform: translateY(6px) scale(.99);
+    }
+
+    dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}
