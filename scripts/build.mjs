@@ -1,3 +1,4 @@
+import {existsSync} from 'node:fs';
 import {readdir,readFile,writeFile,mkdir,cp} from 'node:fs/promises';
 import {join,extname} from 'node:path';
 const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.json':'application/json','.woff':'font/woff','.webp':'image/webp','.svg':'image/svg+xml','.txt':'text/plain'};
@@ -28,5 +29,5 @@ export default {async fetch(request,env) {
 `;
 await mkdir('dist/server',{recursive:true});
 await writeFile('dist/server/index.js',worker);
-await cp('.openai','dist/.openai',{recursive:true});
+if (existsSync('.openai')) await cp('.openai','dist/.openai',{recursive:true});
 await cp('drizzle','dist/drizzle',{recursive:true});
