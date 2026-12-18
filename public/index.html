@@ -73,12 +73,17 @@
 <div class="viewer-head"><span id="position"></span><button class="round" id="photo-link" aria-label="複製照片連結 / Copy photo link"><i data-icon="link"></i></button><button class="round" autofocus data-close aria-label="關閉大圖 / Close photo viewer"><i data-icon="close"></i></button></div>
 <span id="copy-note" role="status"></span>
 <div class="viewer-stage"><button id="vprev" class="round" aria-label="上一張照片 / Previous photo"><i data-icon="left"></i></button><div id="picture-wrap"><img id="picture" draggable="false" alt=""><span class="burst" aria-hidden="true">♥</span></div><button id="vnext" class="round" aria-label="下一張照片 / Next photo"><i data-icon="right"></i></button></div>
+<div id="compare-grid" hidden aria-label="並排比較 / Compare frames"></div>
 <div class="viewer-foot">
   <div>
     <span class="picture-meta"><span id="picture-category"></span><time id="picture-date" hidden></time></span>
     <h2 id="picture-title"></h2>
   </div>
   <button id="picture-like" class="like"></button>
+</div>
+<div id="filmstrip" hidden>
+  <div id="frames" role="group" aria-label="同組照片 / Other frames"></div>
+  <button id="compare" aria-pressed="false" aria-label="並排比較 / Compare frames" title="並排比較 / Compare frames"><i data-icon="grid"></i></button>
 </div>
 <p class="gesture-hint">滑動換張 · 輕點兩下按讚 · 點空白處關閉<br><span lang="en">Swipe to browse · Double-tap to like · Tap outside the photo to close</span></p></dialog>
 <dialog class="sheet" id="about" aria-labelledby="about-title"><button class="sheet-close" data-close aria-label="關閉 / Close"><i data-icon="close"></i></button><div class="section-label"><span></span> ABOUT</div><h2 id="about-title">關於墨光 <em lang="en">Ink &amp; Light</em></h2><p>墨光是一本攝影日記。從球場邊的笑臉、琴蓋下的倒影，到山上等待流星的人，這裡收著我想記住的片刻。<br><span lang="en">Ink &amp; Light is my photo journal. A laugh in the stands, a reflection in the lid of a piano, a night spent waiting for meteors in the hills. These are the moments I want to remember.</span></p><p class="note">本輯以 Canon EOS R8 與 iPhone 15 Plus 拍攝。<br><span lang="en">Photographed with a Canon EOS R8 and an iPhone 15 Plus.</span></p></dialog>

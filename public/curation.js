@@ -47,3 +47,27 @@ export function findPhotos(photos,{series,category,period,q='',sort},likes=()=>0
   if(sort==='oldest') results.sort((a,b)=>a.date.localeCompare(b.date));
   return results;
 }
+
+// Keep individual photo IDs intact. Frame 1 leads each group unless a filter
+// excludes it or the visitor explicitly sorts by likes or date.
+export function indexFrames(photos){
+  const groups=new Map();
+  for(const p of photos){
+    if(!p.stack)continue;
+    if(!groups.has(p.stack))groups.set(p.stack,[]);
+    groups.get(p.stack).push(p);
+  }
+  for(const frames of groups.values())frames.sort((a,b)=>a.frame-b.frame);
+  const framesOf=p=>groups.get(p.stack)||[p];
+  function covers(matches,sort='curated'){
+    const available=new Set(matches),seen=new Set(),items=[];
+    for(const p of matches){
+      if(!p.stack){items.push(p);continue;}
+      if(seen.has(p.stack))continue;
+      seen.add(p.stack);
+      items.push(sort==='curated'?framesOf(p).find(x=>available.has(x)):p);
+    }
+    return items;
+  }
+  return {framesOf,covers};
+}

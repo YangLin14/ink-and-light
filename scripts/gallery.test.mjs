@@ -65,7 +65,7 @@ test('the gallery ships a complete set of responsive WebPs for each photo',async
   assert.ok(page.includes('href="photos/medium/'+hero.file+'"'));
 });
 
-import {collections,findPhotos} from '../public/curation.js';
+import {collections,findPhotos,indexFrames} from '../public/curation.js';
 import {readFile} from 'node:fs/promises';
 const visible=JSON.parse(await readFile(new URL('../public/photos/credits.json',import.meta.url),'utf8')).filter(p=>!p.hidden);
 
@@ -116,4 +116,30 @@ test('first visitor initializes a fresh D1 table and untrusted votes fail',async
   const cookie=result.headers.get('set-cookie').split(';')[0];
   const vote=new Request(origin+'/api/likes/mist',{method:'PUT',headers:{cookie,origin:'https://elsewhere.test'},body:'{"liked":true}'});
   assert.equal((await likes(vote,db,ids,schema)).status,403);
+});
+
+test('each group has one ordered cover and every visible frame can be reached',()=>{
+  const {framesOf,covers}=indexFrames(visible);
+  const entries=covers(visible);
+  const reached=entries.flatMap(framesOf);
+  assert.equal(reached.length,visible.length);
+  assert.deepEqual(new Set(reached),new Set(visible));
+  for(const p of entries.filter(p=>p.stack)){
+    const group=framesOf(p);
+    assert.equal(p,group[0]);
+    assert.ok(group.length>=2 && group.length<=5,p.stack);
+    assert.deepEqual(group.map(x=>x.frame),group.map((_,i)=>i+1));
+    assert.ok(group.slice(1).every(x=>!x.highlight&&!x.featured),p.stack);
+  }
+});
+
+test('an alternate can lead a search result or a sorted group without losing its other frames',()=>{
+  const cover={stack:'m',frame:1},single={},other={stack:'m',frame:2};
+  const photos=[other,single,cover];
+  const {framesOf,covers}=indexFrames(photos);
+  assert.deepEqual(covers(photos),[cover,single]);
+  assert.deepEqual(covers([other]),[other]);
+  assert.deepEqual(covers(photos,'likes'),[other,single]);
+  assert.deepEqual(framesOf(other),[cover,other]);
+  assert.deepEqual(framesOf(single),[single]);
 });

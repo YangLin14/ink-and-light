@@ -25,7 +25,7 @@ async function library(){
   const imports=existsSync('.local/imports.json')?JSON.parse(await readFile('.local/imports.json','utf8')):{};
   const ids=new Set(JSON.parse(data[2]).map(p=>p.id));
   for(const item of inbox)item.used=ids.has(imports[item.key]);
-  return {photos:JSON.parse(data[2]),version:version(data),inbox};
+  return {photos:JSON.parse(data[2]),version:version(data),inbox,groups:true};
 }
 
 function updateHome(html,photos,previous){
@@ -65,6 +65,12 @@ async function save(input){
       if(Number.isInteger(item[rank])&&item[rank]>0)p[rank]=item[rank];
       else delete p[rank];
     }
+    if(item.stack){
+      check(/^[a-z0-9-]{1,80}$/.test(item.stack)&&Number.isInteger(item.frame)&&item.frame>=1&&item.frame<=5,'Invalid group for '+p.title);
+      p.stack=item.stack;p.frame=item.frame;
+    }else{
+      delete p.stack;delete p.frame;
+    }
     check(!(p.highlight&&p.featured),'Choose either highlight or slideshow.');
     if(item.source){
       const entry=inbox.find(x=>x.key===item.source);
@@ -78,6 +84,11 @@ async function save(input){
     const ranked=photos.filter(x=>x[rank]).sort((a,b)=>a[rank]-b[rank]);
     check(ranked.length,'Keep at least one photo in '+rank);
     ranked.forEach((p,i)=>p[rank]=i+1);
+  }
+  for(const key of new Set(photos.map(p=>p.stack).filter(Boolean))){
+    const list=photos.filter(p=>p.stack===key).sort((a,b)=>a.frame-b.frame);
+    check(list.length>=2&&list.length<=5,'Keep 2–5 photos in a group.');
+    check(list.every((p,i)=>p.frame===i+1 && (!i||(!p.highlight&&!p.featured))),'Check the group cover for '+list[0].title);
   }
   let curation=originals[1];
   for(const s of collections){
@@ -164,6 +175,7 @@ createServer(async(req,res)=>{
       }finally{busy=false;}
     }
     if(req.method!=='GET')return send('text/plain','Method not allowed',405);
+    if(path==='/studio-version')return send('text/plain','frames-v1');
     if(path==='/library')return send(mime.json,JSON.stringify(await library()));
     const entry=inbox.find(x=>'/inbox/'+x.key===path);
     if(entry)return send('image/jpeg',await convert('preview',entry.name));

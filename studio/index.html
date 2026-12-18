@@ -5,11 +5,21 @@
 <title>墨光 Studio · Local editor</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#26352f;font:14px -apple-system,BlinkMacSystemFont,sans-serif}button,input,select,textarea,a{font:inherit;color:inherit;border:1px solid #c9cfc4;border-radius:6px;padding:9px 12px;background:#fffefa;text-decoration:none}button,a,select{cursor:pointer}button:hover,a:hover{border-color:#637a67}button:disabled{opacity:.5;cursor:default}header,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:15px 3vw;border-bottom:1px solid #d9d9ce;background:#f7f6f0;position:sticky;top:0;z-index:3}h1{font:26px Georgia,serif;margin:0}h1 b{background:#9f4836;color:white;padding:3px 6px;font-size:18px}#status{margin-right:auto;max-width:45vw;white-space:pre-wrap;overflow-wrap:anywhere}main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;padding:22px 3vw}aside{position:sticky;top:90px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;padding:0 8px 15px}#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:18px 12px}#cards button{text-align:left;padding:4px;min-width:0;background:none;border:2px solid transparent}#cards button:hover,#cards button.active{border-color:#ab5843}img{display:block;width:100%;aspect-ratio:1.45;object-fit:cover;border-radius:3px;background:#e4e6df}#large{object-fit:contain;background:#232f2a}strong,small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:7px 0 0}small,p{color:#626c64;font-size:13px;line-height:1.5}label{display:block;font-size:13px;margin-top:10px}label input,label select,textarea{display:block;width:100%;margin-top:4px;font-size:14px}.row>*{min-width:0}.fields label,#q{flex:1}#sets{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0}#sets label{margin:0;cursor:pointer;padding:6px 8px;border:1px solid #c9cfc4;border-radius:5px}#sets input{width:auto;display:inline;margin:0 4px 0 0}#sets label:has(:checked),.primary{color:white;background:#354c3f}.danger{color:#983b28}#add,#replace{max-width:100%}#tips{margin:15px 0}.row.actions{margin:14px 0}#count{color:#667166}summary{cursor:pointer}summary:hover{text-decoration:underline}[hidden]{display:none!important}@media(max-width:800px){main{grid-template-columns:1fr 270px;gap:12px}#cards{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}}
+#group { border-block: 1px solid #d1d3c8; padding: 10px 0; margin: 12px 0; }
+#group button { padding: 6px 8px; font-size: 13px; }
+#group .row { gap: 6px; }
+#members { display:flex; gap:4px; margin:8px 0; }
+#members button { min-width:0; width:20%; padding:2px; }
+#members button.active { outline: 2px solid #a64c39; }
+#members img { aspect-ratio: 1.1; }
+#members button:first-child::after { content:"Cover"; font-size:11px; }
+#cards button.member { background:#e0e8dd; }
+#group b { margin-right:auto; font-size:13px; }
 </style>
 <header><h1><b>墨光</b> Studio</h1><span id="status" role="status">Opening your gallery…</span><button id="reload">Reload</button><a href="/preview/" target="_blank" rel="noopener">Preview saved</a><button class="primary" id="save" disabled>Save locally</button></header>
 <main>
 <section>
-<div class="row"><input type="search" id="q" placeholder="Find a title, tag or date"><select id="filter"><option value="">Archive</option><option value="featured">Slideshow</option><option value="highlight">Highlights</option></select><span id="count"></span></div>
+<div class="row"><input type="search" id="q" placeholder="Find a title, tag or date"><select id="filter"><option value="">Archive</option><option value="featured">Slideshow</option><option value="highlight">Highlights</option><option value="stack">Grouped photos</option></select><span id="count"></span></div>
 <details id="tips"><summary id="inbox">＋ Add from folder</summary>
 <p>Put finished JPEG, PNG, TIFF or WebP files in Documents/Photography/墨光. Use subfolders for shoots. Reload after adding files. Select a file, then add it or replace the selected photo. For a batch, choose a collection above and select any file in a shoot. Add this folder skips files already imported. Check marks indicate previous imports.</p>
 <div class="row"><select id="source" aria-label="Original file"></select><button id="add" class="primary">Add new photo</button><button id="batch">Add this folder</button><button id="replace">Replace selected</button></div>
@@ -20,12 +30,23 @@
 <aside id="panel" hidden>
 <img id="large" alt="Selected photo">
 <div class="row actions"><button id="swap">Swap positions</button><button id="remove" class="danger">Remove</button></div>
+<div id="group">
+  <div class="row"><b id="group-title">Photo group</b><button id="attach">＋ Add frame</button></div>
+  <div id="members"></div>
+  <div id="group-tools" class="row">
+    <button id="lead">Set cover</button>
+    <button id="earlier" title="Move earlier" aria-label="Move earlier">←</button>
+    <button id="later" title="Move later" aria-label="Move later">→</button>
+    <button id="detach">Separate</button>
+    <button id="ungroup">Ungroup</button>
+  </div>
+</div>
 <div class="row fields"><label>標題 · Title<input id="title"></label><label>English<input id="english"></label></div>
 <label>Image description<textarea id="alt" rows="2"></textarea></label>
 <div class="row fields"><label>Capture date<input type="date" id="date"></label><label>Subject<select id="category"></select></label></div>
 <label>Collections</label><div id="sets"></div>
 <label>Tags · comma separated<input id="tags"></label>
-<div class="row fields"><label>Show in<select id="placement"><option value="">Archive only</option><option value="highlight">Highlights</option><option value="featured">Slideshow</option></select></label><label>Position<input type="number" id="position" min="1"></label><button id="move">Move</button></div>
+<div class="row fields"><label>Show in<select id="placement"><option value="">Archive only</option><option value="highlight">Highlights</option><option value="stack">Grouped photos</option><option value="featured">Slideshow</option></select></label><label>Position<input type="number" id="position" min="1"></label><button id="move">Move</button></div>
 <p>Position follows the selected list above. Archive order also controls collections. Swap exchanges two photos’ positions, including their slideshow and highlight slots.</p>
 <p>Changes stay on this Mac until you run <b>Publish Gallery.command</b>. Removing a photo keeps a local backup. Replacing it keeps the same link and likes.</p>
 </aside>
@@ -40,9 +61,56 @@ const url=(p,dir='thumb')=>p.source?'/inbox/'+p.source:'/preview/photos/'+dir+'/
 function changed(){
  dirty=true;$('save').disabled=false;note('Unsaved changes');
 }
+let attaching=false;
+const members=p=>p.stack?photos.filter(x=>x.stack===p.stack).sort((a,b)=>a.frame-b.frame):[p];
+function setGroup(list){
+ const key=list.find(p=>p.stack)?.stack||crypto.randomUUID();
+ list.forEach((p,i)=>{
+   if(list.length<2){delete p.stack;delete p.frame;}
+   else {p.stack=key;p.frame=i+1;}
+ });
+}
+function orderFrames(index){
+ const list=members(current),cover=list[0];
+ list.splice(list.indexOf(current),1);list.splice(index,0,current);
+ if(cover!==list[0])for(const key of ['highlight','featured']){
+   if(cover[key]){list[0][key]=cover[key];delete cover[key];}
+ }
+ setGroup(list);changed();select(current);
+}
+function renderGroup(){
+ const list=members(current),i=list.indexOf(current);
+ $('group-title').textContent=list.length===1?'Photo group':'Group · '+list.length+' frames';
+ $('members').replaceChildren();
+ $('group-tools').hidden=$('members').hidden=list.length===1;
+ $('attach').disabled=list.length>=5;
+ $('attach').textContent=attaching?'Cancel':'＋ Add frame';
+ $('lead').disabled=$('earlier').disabled=i===0;
+ $('later').disabled=i===list.length-1;
+ $('placement').disabled=$('move').disabled=$('position').disabled=i>0;
+ for(const p of list){
+   const btn=document.createElement('button'),img=new Image();
+   img.src=url(p);img.alt=p.title;btn.title=p.title;btn.classList.toggle('active',p===current);
+   btn.append(img);btn.onclick=()=>select(p);$('members').append(btn);
+ }
+}
+$('attach').onclick=()=>{
+ swapping=false;$('swap').textContent='Swap positions';
+ attaching=!attaching;renderGroup();
+ note(attaching?'Click a photo to group with '+current.title:dirty?'Unsaved changes':'Local gallery');
+};
+$('lead').onclick=()=>orderFrames(0);
+$('earlier').onclick=()=>orderFrames(current.frame-2);
+$('later').onclick=()=>orderFrames(current.frame);
+$('detach').onclick=()=>{
+ setGroup(members(current).filter(x=>x!==current));setGroup([current]);
+ changed();select(current);
+};
+$('ungroup').onclick=()=>{members(current).forEach(p=>setGroup([p]));changed();select(current)};
 function draw(){
  const f=$('filter').value,q=$('q').value.trim().toLowerCase();
  const items=photos.filter(p=>(!f||p[f]||p.collections.includes(f))&&[p.title,p.english,p.alt,p.date,p.category,...p.tags].join(' ').toLowerCase().includes(q));
+ if(f==='stack')items.sort((a,b)=>a.stack.localeCompare(b.stack)||a.frame-b.frame);
  if(['highlight','featured'].includes(f))items.sort((a,b)=>a[f]-b[f]);
  $('count').textContent=items.length+' photos';
  const frag=document.createDocumentFragment();
@@ -50,9 +118,22 @@ function draw(){
    const btn=document.createElement('button'),im=new Image(),name=document.createElement('strong'),caption=document.createElement('small');
    im.loading='lazy';im.src=url(p);im.alt='';name.textContent=p.title||'Untitled';
    caption.textContent=(p.source?'New · ':'')+(p.featured?'Slide '+p.featured+' · ':p.highlight?'Pick '+p.highlight+' · ':'')+p.english;
+   if(p.stack){
+     caption.textContent=(p.frame===1?'Cover':'Frame '+p.frame)+' · '+caption.textContent;
+     btn.classList.toggle('member',p.stack===current?.stack);
+   }
    btn.classList.toggle('active',p===current);btn.append(im,name,caption);
    btn.onclick=()=>{
+     if(attaching){
+       if(p===current||p.stack)return note('Choose a separate photo. Use Separate first if it is already grouped.',true);
+       if(rank(p)){
+         if(!confirm('This will remove '+p.title+' from its '+rank(p)+' slot and place it behind '+current.title+'. Continue?'))return;
+         delete p.highlight;delete p.featured;normalize();
+       }
+       setGroup([...members(current),p]);changed();select(current);return;
+     }
      if(swapping){
+       if(current.frame>1||p.frame>1)return note('Swap covers, or use the arrows to reorder a group.',true);
        const i=photos.indexOf(current),j=photos.indexOf(p);
        [photos[i],photos[j]]=[p,current];
        for(const k of ['featured','highlight'])[current[k],p[k]]=[p[k],current[k]];
@@ -64,9 +145,9 @@ function draw(){
  $('cards').replaceChildren(frag);
 }
 function select(p){
- current=p;$('panel').hidden=!p;$('swap').textContent='Swap positions';
+ attaching=false;swapping=false;current=p;$('panel').hidden=!p;$('swap').textContent='Swap positions';
  if(p){
-   $('large').src=url(p,'medium');
+   renderGroup();$('large').src=url(p,'medium');
    for(const key of ['title','english','alt','date','category'])$(key).value=p[key]||'';
    $('tags').value=p.tags.join(', ');
    for(const box of $('sets').querySelectorAll('input'))box.checked=p.collections.includes(box.value);
@@ -90,11 +171,14 @@ $('move').onclick=()=>place(Number($('position').value));
 $('position').onkeydown=e=>{if(e.key==='Enter')$('move').click()};
 $('placement').onchange=()=>place($('placement').value?photos.length:photos.indexOf(current)+1);
 $('swap').onclick=()=>{
- swapping=!swapping;$('swap').textContent=swapping?'Cancel swap':'Swap positions';
+ attaching=false;renderGroup();swapping=!swapping;$('swap').textContent=swapping?'Cancel swap':'Swap positions';
  note(swapping?'Click a second photo to swap with '+current.title:dirty?'Unsaved changes':'Local gallery');
 };
 $('remove').onclick=()=>{
  if(!confirm('Remove '+current.title+' from the gallery on save? Your original stays on disk.'))return;
+ const remaining=members(current).filter(p=>p!==current);
+ if(remaining.length&&rank(current))remaining[0][rank(current)]=current[rank(current)];
+ setGroup(remaining);
  const i=photos.indexOf(current);photos.splice(i,1);swapping=false;normalize();changed();select(photos[i]||photos.at(-1));
 };
 for(const [name,en] of Object.entries(names))$('category').add(new Option(name+' / '+en,name));
@@ -161,7 +245,9 @@ $('save').onclick=async()=>{
 };
 try{
  const res=await fetch('/library');if(!res.ok)throw Error(await res.text());
- ({photos,version,inbox:entries}=await res.json());
+ const library=await res.json();
+ if(!library.groups)throw Error('Reopen Edit Gallery.command to use photo groups. This older session cannot save groups.');
+ ({photos,version,inbox:entries}=library);
  $('inbox').textContent='＋ Add or replace from 墨光 · '+entries.length+' files';
  $('source').add(new Option('Choose an original…',''));
  for(const x of entries)$('source').add(new Option((x.used?'✓ ':'')+x.name,x.key));

@@ -1,6 +1,9 @@
-import {collections,findPhotos,names} from './curation.js';
+import {collections,findPhotos,names,indexFrames} from './curation.js';
 const $ = id => document.getElementById(id);
 const paths = {
+  stack:'<rect x="7" y="4" width="14" height="13" rx="2"/><path d="M3 8v10a3 3 0 0 0 3 3h11"/>',
+  grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  single:'<rect x="3" y="4" width="18" height="16" rx="2"/>',
   search:'<circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/>',
   link:'<path d="m9 15 6-6m-3 8-2 2a5 5 0 0 1-7-7l3-3m6-2 2-2a5 5 0 0 1 7 7l-3 3"/>',
   up:'<path d="m5 12 7-7 7 7M12 5v15"/>',
@@ -13,6 +16,7 @@ const icon = name => '<svg aria-hidden="true" viewBox="0 0 24 24">'+paths[name]+
 document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML=icon(el.dataset.icon); });
 const catalog = await fetch('photos/credits.json');
 const photos = (await catalog.json()).filter(p=>!p.hidden);
+const {framesOf,covers}=indexFrames(photos);
 // Only the Worker advertises shared likes. Static previews keep their own votes.
 const likesApi = catalog.headers.get('X-Likes-API');
 const localKey = p => 'ink-and-light:like:'+p.id;
@@ -60,7 +64,15 @@ function appendCards(container,items,start,end,buttons){
     card.style.setProperty('--ratio',p.width/p.height);
     img.alt=p.alt;img.width=p.width;img.height=p.height;img.decoding='async';
     img.dataset.src=path(p,'thumb/');thumbs.observe(img);
-    tile.append(img);tile.onclick=()=>openPhoto(p,items,tile);
+    tile.append(img);
+    const n=framesOf(p).length;
+    if(n>1){
+      const badge=el('span','frame-count');
+      badge.innerHTML=icon('stack')+n;
+      tile.append(badge);
+      tile.setAttribute('aria-label',tile.getAttribute('aria-label')+' · '+n+' 張 / '+n+' frames');
+    }
+    tile.onclick=()=>openPhoto(p,items,tile);
     const caption=el('div','caption'),label=el('div'),like=el('button','like');
     const title=el('h3','',p.title);
     if(p.english)title.append(el('small','english-title',p.english));
@@ -75,7 +87,7 @@ function showUntil(limit){
   const end=Math.min(limit,results.length);
   appendCards($('grid'),results,shown,end,cards);
   shown=end;
-  $('progress').textContent=shown+' / '+results.length;
+  $('progress').textContent=shown+' / '+results.length+' 組及單張 · Entries';
   $('more-row').hidden=shown===results.length;
 }
 $('more').onclick=e=>{
@@ -98,10 +110,11 @@ function renderGrid(limit=batch){
   for(const img of $('grid').querySelectorAll('img'))thumbs.unobserve(img);
   $('grid').replaceChildren();
   cards.clear();
-  results=findPhotos(photos,filters(),p=>summary(p).count);
+  const matches=findPhotos(photos,filters(),p=>summary(p).count);
+  results=covers(matches,$('sort').value);
   shown=0;
   showUntil(limit);
-  $('photo-count').textContent=results.length+' 幅 / '+(results.length===1?'Photo':'Photos');
+  $('photo-count').textContent=matches.length+' 幅 / '+(matches.length===1?'Photo':'Photos');
   for(const select of document.querySelectorAll('.archive-tools select')){
     const [title,english]=select.selectedOptions[0].text.split(' / ');
     const caption=select.nextElementSibling;
@@ -233,7 +246,7 @@ function restore(){
   }
   if(photo){
     const list=state?.source==='picks'?picks:state?.source==='hero'?features:results;
-    openPhoto(photo,list.includes(photo)?list:photos,null);
+    openPhoto(photo,list.some(p=>framesOf(p).includes(photo))?list:covers(photos),null);
   }else if(hash.startsWith('#archive')||hash==='#collection')jump('archive');
   else if(hash==='#collections'||hash==='#highlights'||hash==='#top')jump(hash.slice(1));
 }
@@ -365,14 +378,67 @@ function openPhoto(p,list,source){
   }
   opener=source;sequence=list.slice();current=p;renderViewer();viewer.showModal();restart();
 }
+const strip=$('filmstrip'),frames=$('frames'),comparison=$('compare-grid');
+const stage=viewer.querySelector('.viewer-stage');
+function compare(show){
+  stage.hidden=show;
+  comparison.hidden=!show;
+  $('compare').setAttribute('aria-pressed',String(show));
+  $('compare').innerHTML=icon(show?'single':'grid');
+  const label=show?'單張觀看 / Single photo':'並排比較 / Compare frames';
+  $('compare').title=label;
+  $('compare').setAttribute('aria-label',label);
+  comparison.replaceChildren();
+  if(show){
+    const list=framesOf(current);
+    comparison.dataset.count=list.length;
+    for(const p of list)comparison.append(frameButton(p,true));
+  }
+}
+function frameButton(p,big){
+  const button=el('button'),img=el('img');
+  button.setAttribute('aria-label',photoTitle(p));
+  button.setAttribute('aria-pressed',String(p===current));
+  img.alt=p.alt;img.decoding='async';img.src=path(p,big&&!navigator.connection?.saveData?'medium/':'thumb/');
+  button.append(img);
+  button.onclick=()=>{
+    current=p;lastTap=null;renderViewer();
+    if(big)frames.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+  };
+  return button;
+}
+$('compare').onclick=()=>compare(comparison.hidden);
+function renderFrames(){
+  const list=framesOf(current);
+  compare(false);
+  strip.hidden=list.length<2;
+  viewer.classList.toggle('grouped',!strip.hidden);
+  if(strip.hidden)frames.replaceChildren();
+  else if(frames.dataset.cover!==list[0].id){
+    frames.replaceChildren(...list.map(p=>frameButton(p,false)));
+  }else{
+    [...frames.children].forEach((button,i)=>button.setAttribute('aria-pressed',String(list[i]===current)));
+  }
+  frames.dataset.cover=strip.hidden?'':list[0].id;
+  const i=sequence.findIndex(p=>list.includes(p));
+  $('position').textContent=(i+1)+' / '+sequence.length;
+  if(!strip.hidden){
+    const counter=el('span','frame-number');
+    counter.innerHTML=icon('stack')+(list.indexOf(current)+1)+' / '+list.length;
+    $('position').append(counter);
+  }
+  return !strip.hidden;
+}
 function renderViewer(){
   $('copy-note').textContent='';
   history.replaceState(history.state,'','#photo/'+current.id);
   const p=current;
+  const grouped=renderFrames();
+  const reserved=grouped?254:190;
   const ratio=p.width/p.height;
   $('picture-wrap').style.setProperty('--ratio',ratio);
-  $('picture-wrap').style.setProperty('--picture-width','min('+p.width+'px, calc((100dvh - 190px) * '+ratio+'))');
-  const width=Math.min(innerWidth,(innerHeight-190)*ratio);
+  $('picture-wrap').style.setProperty('--picture-width','min('+p.width+'px, calc((100dvh - '+reserved+'px) * '+ratio+'))');
+  const width=Math.min(innerWidth,(innerHeight-reserved)*ratio);
   const mediumWidth=1440*Math.min(1,ratio);
   const full=new Image();
   full.src=path(p,width*devicePixelRatio<=mediumWidth||navigator.connection?.saveData?'medium/':'');
@@ -386,18 +452,37 @@ function renderViewer(){
   date.hidden=!p.date;
   date.dateTime=p.date||'';
   date.textContent=date.dateTime.replaceAll('-','.');
-  $('position').textContent=(sequence.indexOf(p)+1)+' / '+sequence.length;renderLike($('picture-like'),p);
+  renderLike($('picture-like'),p);
   $('vprev').disabled=$('vnext').disabled=sequence.length<2;
 }
-function advance(delta){current=sequence[(sequence.indexOf(current)+delta+sequence.length)%sequence.length];renderViewer();}
+function advance(delta){
+  const list=framesOf(current);
+  const i=sequence.findIndex(p=>list.includes(p));
+  current=sequence[(i+delta+sequence.length)%sequence.length];
+  renderViewer();
+}
 $('vprev').onclick=()=>advance(-1);$('vnext').onclick=()=>advance(1);$('picture-like').onclick=()=>changeLike(current,!summary(current).liked);
-viewer.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();advance(e.key==='ArrowLeft'?-1:1);}};
-viewer.onclick=e=>{if(!e.target.closest('button,#picture-wrap,.viewer-foot h2,.viewer-foot span'))viewer.close();};
+viewer.onkeydown=e=>{
+  if(e.key==='Escape'&&!comparison.hidden){e.preventDefault();compare(false);$('compare').focus();return;}
+  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+  e.preventDefault();
+  const step=e.key==='ArrowLeft'?-1:1;
+  if(frames.contains(e.target)){
+    const list=framesOf(current);
+    const next=frames.children[(list.indexOf(current)+step+list.length)%list.length];
+    next.click();next.focus({preventScroll:true});
+  }else advance(step);
+};
+// A like or a comparison can replace its own icon during the click.
+viewer.onclick=e=>{
+  if(!e.composedPath().some(node=>node.matches?.('button,#picture-wrap,#filmstrip,#compare-grid,.viewer-foot h2,.viewer-foot span')))viewer.close();
+};
 viewer.onclose=()=>{
   if(location.hash.startsWith('#photo/')){
     if(history.state?.viewer)history.back();
     else history.replaceState(null,'','#top');
   }
+  frames.replaceChildren();frames.dataset.cover='';comparison.replaceChildren();
   current=null;lastTap=null;
   const target=opener?.isConnected?opener:document.querySelector('[data-focus="'+CSS.escape(opener?.dataset.focus||'')+'"]');
   target?.focus({preventScroll:true});
