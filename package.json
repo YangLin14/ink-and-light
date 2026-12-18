@@ -7,5 +7,10 @@
     "build": "node scripts/build.mjs",
     "test": "node --test scripts/gallery.test.mjs"
   },
-  "engines": { "node": ">=22.13" }
+  "engines": {
+    "node": ">=22.13"
+  },
+  "devDependencies": {
+    "wrangler": "4.176.0"
+  }
 }

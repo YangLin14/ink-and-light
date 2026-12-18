@@ -1,10 +1,12 @@
-# Ink & Light
+# 墨光 Ink & Light
 
-Ink & Light is a photography portfolio with a featured slideshow, category filters, a full-screen photo viewer, and shared like counts. The gallery includes nine licensed sample photographs. Photographer credits and source links appear in the footer dialog and in `public/photos/credits.json`.
+Ink & Light is a bilingual photography portfolio with a featured slideshow, category filters, a full-screen photo viewer, and shared like counts. The gallery combines the 墨光 album with the December night-sky shoot.
 
 ## Run locally
 
-Use Node.js 22.13 or later. The project has no npm package dependencies.
+Open `public/index.html` with VS Code Live Server for a static preview. Likes in this preview stay in your browser.
+
+For shared likes, use Node.js 22.13 or later. The gallery has no runtime package dependencies.
 
 ```sh
 npm run dev
@@ -12,18 +14,52 @@ npm run dev
 
 Open [the local gallery](http://localhost:3000). The development server stores likes in `.local/gallery.db`. Run `npm test` to check that visitors share the same totals, repeated likes count once, and removing a like updates the count.
 
+## Browsing
+
+Highlights, Collections and Archive share one page. The header search jumps straight to the archive and searches titles, descriptions, subjects, tags, collection names and capture dates in both languages. Combine words and dates such as `剪影 2026.12`. The archive starts with 30 tiles and the viewer can advance through every matching photo. Back returns to the previous scroll position.
+
+Copy link in the archive shares the selected filters and sort order, for example `#archive?series=stars`. The viewer shares a single photo with `#photo/meteors-3052`. Use the deployed site's address when sharing externally.
+
 ## Edit the collection
 
-1. Put your WebP images in `public/photos/` and update `credits.json` in that directory.
-2. Give each photo a permanent, unique `id`, plus a `file`, `title`, `alt` description, `category`, `width`, and `height`. Assign a new ID when replacing a photo with a different work so the new work starts with its own likes.
-3. List the photos in your preferred display order. Each distinct category gets a filter button. Use `photographer` and `source` for attribution.
-4. To include a photo in the slideshow, set `featured` to its position, starting at 1. When replacing the first slide, update the image preload link in `public/index.html`. After replacing the sample photos, review the About and Photo credits dialogs.
-5. Set the optional `position` field to a CSS `object-position` value to adjust the thumbnail crop. The full-screen viewer shows the entire image.
+1. Export each photograph as three WebPs with the same filename and framing. Use lowercase letters, digits, and hyphens for the filename stem. Keep the full camera files outside the website. Apply orientation before removing EXIF and location metadata. For Display P3 images, preserve the original ICC profile at every size. Untagged WebPs should contain sRGB pixels.
+
+   Prefer the matching 墨光 export when available. Use the original color space when resizing, then encode with `cwebp -sharp_yuv -metadata icc -m 5`. The slideshow uses shadows on the text and controls so the photo keeps its original colors.
+
+   | Category | Thumbnail quality | Medium quality | Large quality |
+   | --- | ---: | ---: | ---: |
+   | 星空 | 90 | 92 | 94 |
+   | 風景、人物、動漫展、舞台 | 81 | 88 | 92 |
+   | 日常、靜物 | 79 | 85 | 90 |
+
+   | Directory | Long edge | Use |
+   | --- | ---: | --- |
+   | `public/photos/thumb/` | 720 px | Gallery tiles and instant viewer previews |
+   | `public/photos/medium/` | 1440 px | Slideshow and smaller viewer displays |
+   | `public/photos/` | 2400 px | Larger or high-density displays |
+
+   Add the image to `public/photos/credits.json`. Record the original local capture date in `date` as `YYYY-MM-DD` before stripping metadata. The date appears only when the photo is open. When updating an image, change its filename so cached copies expire independently.
+2. Give each photo a permanent, unique `id`, plus a `file`, `title`, `alt` description, `category`, `width`, and `height`. Use Traditional Chinese for `title` and put the English title in `english` so both appear together. Assign a new ID when replacing a photo with a different work so the new work starts with its own likes.
+3. List the photos in your preferred display order. Each distinct category gets a filter button. Add its English name to `names` in `public/curation.js`. Add other subjects and keywords in `tags`, with translations in the same module.
+4. Choose landscape photos for the slideshow. Set `featured` to the slide position, starting at 1. When replacing the first slide, update the image preload and opening title in `public/index.html`.
+5. Set `heroPosition` to a CSS `object-position` value to adjust the slideshow crop. Thumbnails and the viewer use the original aspect ratio.
+6. Give each photo one or more series IDs in `collections`. The order, bilingual names, cover photo IDs and optional cover crop positions live in `public/curation.js`. The first six are initially visible. One catalog entry can appear in multiple series and shares its files and likes everywhere.
+7. Use consecutive `highlight` ranks starting at 1 to choose the photos following the slideshow. Use different photos for `featured` and `highlight`. Set `hidden` to true to exclude a work from the gallery and production build.
 
 ## Deploy
 
-Run `npm run build` to generate `dist/server/index.js`, an ES module Worker that includes the static assets. Deploy it to a Cloudflare Workers-compatible environment, bind a D1 database as `DB`, and apply `drizzle/0001_photo_likes.sql`. The Sites configuration lives in `.openai/hosting.json`. Use your own Site ID when creating an independent copy. GitHub Pages alone cannot run the Worker.
+Cloudflare Workers builds the `ink-and-light` project from `main` with `npx wrangler deploy`. The configuration in `wrangler.jsonc` runs `npm run build` and serves only `dist/public`. Leave the separate dashboard build command empty. To check the deployment locally, run `npm ci`, `npm test` and `npx wrangler deploy --dry-run`.
+
+The GitHub repository is public. Keep unpublished files and their metadata outside `public/`, for example in the ignored `.local/` directory. The `hidden` flag excludes a photo from the build but leaves any committed files visible on GitHub.
+
+Run `npm run build` to generate the static gallery in `dist/public` and the likes Worker in `dist/server/index.js`. Static hosting alone supports browser-local likes.
+
+For shared likes, bind `dist/public` as `ASSETS` and a D1 database as `DB`. Apply `drizzle/0001_photo_likes.sql`. Route `/api/*` and `/photos/credits.json` through the Worker so it can advertise the shared API on the catalog response. Image requests can go directly to static hosting. The Sites project ID lives in `.openai/hosting.json`. Use your own Site ID when creating an independent copy.
 
 ## How likes work
 
 A first-party anonymous cookie identifies each browser. The database uses the photo ID and visitor ID as a composite primary key, so each browser can like a photo once. Clearing the cookie or switching browsers creates a new visitor identity. The gallery opens in curated order. Sorting by likes preserves that order for photos with equal counts.
+
+## Collection controls
+
+Apply `collection-control` to the interactive element for each new archive filter, sort selector, or similar toolbar action. Its shared rules in `public/style.css` define height, type, spacing, border, hover, and keyboard focus. Use `aria-pressed` for toggle buttons. Keep component-specific styles limited to layout and icon spacing. Check that bilingual labels fit and controls wrap on narrow screens.

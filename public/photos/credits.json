@@ -1,114 +1,6619 @@
 [
   {
-    "id": "silent-water",
-    "file": "silent-water.webp",
-    "title": "A Stillness on the Water",
-    "alt": "A small boat rests in white mist on a dark green lake.",
-    "category": "Landscape",
-    "photographer": "Onur Katı",
-    "source": "https://www.pexels.com/photo/8390141/",
-    "license": "https://www.pexels.com/license/",
-    "width": 1600,
-    "height": 1067,
-    "featured": 2
-  },
-  {
-    "id": "lantern-lane",
-    "file": "lantern-lane.webp",
-    "title": "Lantern Lane",
-    "alt": "Warm lights glow under wooden eaves along a cobbled alley at dusk.",
-    "category": "Everyday",
-    "photographer": "Satoshi Hirayama",
-    "source": "https://www.pexels.com/photo/16096343/",
-    "license": "https://www.pexels.com/license/",
-    "width": 1600,
-    "height": 2396
-  },
-  {
-    "id": "window-portrait",
-    "file": "window-portrait.webp",
-    "title": "Window Portrait",
-    "alt": "Window light traces a face in profile in this black-and-white portrait.",
-    "category": "Portrait",
-    "photographer": "Speak Media Uganda",
-    "source": "https://www.pexels.com/photo/35643769/",
-    "license": "https://www.pexels.com/license/",
-    "width": 1600,
-    "height": 2133,
-    "position": "50% 33%"
-  },
-  {
-    "id": "mist-ridges",
-    "file": "mist-ridges.webp",
-    "title": "Mountains in Mist",
-    "alt": "Morning fog drifts between dark conifers and layers of mountain ridges.",
-    "category": "Landscape",
-    "photographer": "Wilson Rodriguez",
-    "source": "https://www.pexels.com/photo/6078836/",
-    "license": "https://www.pexels.com/license/",
+    "id": "diverging-wakes",
+    "file": "diverging-wakes-f23d7d9e.webp",
+    "date": "2026-08-06",
+    "title": "分流",
+    "english": "Diverging Wakes",
+    "alt": "兩艘紅色小艇在綠色海面上劃出白浪。 Two red boats leave curving white wakes.",
+    "category": "風景",
     "width": 2400,
     "height": 1600,
-    "featured": 1
+    "featured": 4,
+    "heroPosition": "56% 47%",
+    "collections": [
+      "coast"
+    ],
+    "tags": [
+      "風景",
+      "海岸",
+      "旅遊"
+    ]
   },
   {
-    "id": "church-light",
-    "file": "church-light.webp",
-    "title": "Where the Light Falls",
-    "alt": "Sunlight streams through tall church windows, catching dust in the air.",
-    "category": "Church",
-    "photographer": "cottonbro studio",
-    "source": "https://www.pexels.com/photo/7566183/",
-    "license": "https://www.pexels.com/license/",
-    "width": 1600,
-    "height": 2400
-  },
-  {
-    "id": "family-shore",
-    "file": "family-shore.webp",
-    "title": "Walking Together",
-    "alt": "A family of three walks hand in hand along the shore.",
-    "category": "Family",
-    "photographer": "MATEO BASTIDAS",
-    "source": "https://www.pexels.com/photo/11889771/",
-    "license": "https://www.pexels.com/license/",
-    "width": 1600,
-    "height": 1068
-  },
-  {
-    "id": "forest-path",
-    "file": "forest-path.webp",
-    "title": "Forest Path",
-    "alt": "A wooden suspension bridge leads into dense green forest.",
-    "category": "Landscape",
-    "photographer": "Kaique Rocha",
-    "source": "https://www.pexels.com/photo/775201/",
-    "license": "https://www.pexels.com/license/",
-    "width": 1600,
-    "height": 2400
-  },
-  {
-    "id": "morning-cup",
-    "file": "morning-cup.webp",
-    "title": "Morning Cup",
-    "alt": "A cup of coffee sits on a wooden windowsill beside dappled shadows.",
-    "category": "Everyday",
-    "photographer": "Esra Afşar",
-    "source": "https://www.pexels.com/photo/27164221/",
-    "license": "https://www.pexels.com/license/",
-    "width": 1600,
-    "height": 2400
-  },
-  {
-    "id": "alpine-rock",
-    "file": "alpine-rock.webp",
-    "title": "Contour of a Mountain",
-    "alt": "Bare rock peaks rise against a pale pink sky.",
-    "category": "Landscape",
-    "photographer": "eberhard grossgasteiger",
-    "source": "https://www.pexels.com/photo/1366909/",
-    "license": "https://www.pexels.com/license/",
+    "id": "facing-the-tide",
+    "file": "facing-the-tide-4dd410c7.webp",
+    "date": "2026-11-27",
+    "title": "洞口",
+    "english": "Facing the Tide",
+    "alt": "人影立在海蝕洞口，面向水平線。 A figure faces the sea in a cave opening.",
+    "category": "人物",
     "width": 1600,
     "height": 2400,
-    "featured": 3
+    "highlight": 1,
+    "collections": [
+      "coast"
+    ],
+    "tags": [
+      "人物",
+      "風景",
+      "剪影",
+      "海岸",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "piano-and-ink",
+    "file": "piano-and-ink-cf549df7.webp",
+    "date": "2026-11-16",
+    "title": "琴與墨",
+    "english": "Piano and Ink",
+    "alt": "白衣琴手在兩幅動物畫之間彈奏。 A pianist in white plays beneath two animal paintings.",
+    "category": "舞台",
+    "width": 1600,
+    "height": 2400,
+    "highlight": 8,
+    "collections": [
+      "piano"
+    ],
+    "tags": [
+      "人物",
+      "音樂",
+      "舞台",
+      "鋼琴"
+    ]
+  },
+  {
+    "id": "meteors-3052",
+    "file": "meteors-3052-86e4ca68.webp",
+    "date": "2026-12-14",
+    "title": "指向星空",
+    "english": "There, Among the Stars",
+    "alt": "山脊上，一個人舉手指向星空，身後是淡藍色的天光。 A silhouette points up at the stars above a ridge edged in blue light.",
+    "category": "星空",
+    "width": 2400,
+    "height": 1600,
+    "featured": 1,
+    "heroPosition": "50% 94%",
+    "collections": [
+      "stars"
+    ],
+    "tags": [
+      "人物",
+      "風景",
+      "夜景",
+      "剪影",
+      "星空"
+    ]
+  },
+  {
+    "id": "blue-hour",
+    "file": "blue-hour-6b723c9e.webp",
+    "date": "2026-07-29",
+    "title": "藍色時分",
+    "english": "Blue Hour",
+    "alt": "白衣男子坐在藍色燈條前。 A man in white sits against horizontal bars of blue light.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1347,
+    "featured": 2,
+    "heroPosition": "43% 45%",
+    "collections": [
+      "neon"
+    ],
+    "tags": [
+      "人物",
+      "夜景"
+    ]
+  },
+  {
+    "id": "a-figure-in-red",
+    "file": "a-figure-in-red-2c6e09c1.webp",
+    "date": "2026-10-04",
+    "title": "階間紅影",
+    "english": "A Figure in Red",
+    "alt": "一抹紅色身影走過昏暗的樓梯。 A figure in red walks down a dim staircase.",
+    "category": "日常",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "neon",
+      "city"
+    ],
+    "tags": [
+      "夜景",
+      "剪影",
+      "城市",
+      "日常"
+    ]
+  },
+  {
+    "id": "summer-in-miniature",
+    "file": "summer-in-miniature-f015ad98.webp",
+    "date": "2026-07-27",
+    "title": "藍白夏日",
+    "english": "Summer in Miniature",
+    "alt": "藍白服飾的模型身後散落著光斑。 A blue and white figurine stands before blurred lights.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1347,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "模型"
+    ]
+  },
+  {
+    "id": "adrift",
+    "file": "adrift-cc9f0966.webp",
+    "date": "2026-08-02",
+    "title": "漂浮",
+    "english": "Adrift",
+    "alt": "水母的觸鬚在深藍水中彎成弧形。 A jellyfish trails curling tentacles through deep blue water.",
+    "category": "風景",
+    "width": 1600,
+    "height": 2400,
+    "highlight": 3,
+    "collections": [
+      "aquarium"
+    ],
+    "tags": [
+      "風景",
+      "旅遊",
+      "水族館"
+    ]
+  },
+  {
+    "id": "from-the-piano-bench",
+    "file": "from-the-piano-bench-70fe1d40.webp",
+    "date": "2026-11-16",
+    "title": "琴鍵旁的背影",
+    "english": "From the Piano Bench",
+    "alt": "從斜後方看見白衣演奏者與琴鍵。 A pianist in white is seen from behind at the keyboard.",
+    "category": "舞台",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "piano"
+    ],
+    "tags": [
+      "人物",
+      "音樂",
+      "舞台",
+      "鋼琴"
+    ]
+  },
+  {
+    "id": "a-bowl-of-congee",
+    "file": "a-bowl-of-congee-b4be6050.webp",
+    "date": "2026-08-07",
+    "title": "一碗熱粥",
+    "english": "A Bowl of Congee",
+    "alt": "白粥上撒著幾片青蔥。 Green onions float on a bowl of rice porridge.",
+    "category": "靜物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "hongkong",
+      "table"
+    ],
+    "tags": [
+      "香港",
+      "旅遊",
+      "美食",
+      "靜物"
+    ]
+  },
+  {
+    "id": "under-a-pink-sky",
+    "file": "under-a-pink-sky-9c1b2105.webp",
+    "date": "2026-11-27",
+    "title": "晚霞下",
+    "english": "Under a Pink Sky",
+    "alt": "粉紅雲帶下，草叢間站著一個人。 A small silhouette stands under streaks of pink cloud.",
+    "category": "風景",
+    "width": 1600,
+    "height": 2400,
+    "highlight": 14,
+    "collections": [
+      "coast"
+    ],
+    "tags": [
+      "風景",
+      "剪影",
+      "夕陽",
+      "海岸",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "under-the-basket",
+    "file": "under-the-basket-543abf7d.webp",
+    "date": "2026-10-14",
+    "title": "籃框前",
+    "english": "Under the Basket",
+    "alt": "球員在籃框前舉起雙手。 A player raises both hands in front of a basketball hoop.",
+    "category": "日常",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友",
+      "體育",
+      "日常"
+    ]
+  },
+  {
+    "id": "over-the-rocks",
+    "file": "over-the-rocks-0411b932.webp",
+    "date": "2026-09-20",
+    "title": "石間流泉",
+    "english": "Over the Rocks",
+    "alt": "瀑布在巨石間分成數道白練。 Silky water spills between boulders.",
+    "category": "風景",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "garden"
+    ],
+    "tags": [
+      "風景"
+    ]
+  },
+  {
+    "id": "convention-finds",
+    "file": "convention-finds-251baaa9.webp",
+    "date": "2026-07-23",
+    "title": "滿載而歸",
+    "english": "Convention Finds",
+    "alt": "畫冊與角色周邊排滿桌面。 Illustrated books and character merchandise cover a table.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "anime",
+      "objects"
+    ],
+    "tags": [
+      "動漫展"
+    ]
+  },
+  {
+    "id": "high-note",
+    "file": "high-note-eb6326e2.webp",
+    "date": "2026-08-09",
+    "title": "唱到最高處",
+    "english": "High Note",
+    "alt": "手持麥克風的歌手高舉另一隻手。 A singer raises one hand while holding a microphone.",
+    "category": "舞台",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "stage"
+    ],
+    "tags": [
+      "人物",
+      "音樂",
+      "舞台"
+    ]
+  },
+  {
+    "id": "by-the-stands",
+    "file": "by-the-stands-81ea00c2.webp",
+    "date": "2026-07-29",
+    "title": "看台邊",
+    "english": "By the Stands",
+    "alt": "身穿球衣的女子在球場護網前微笑。 A woman in a jersey smiles in front of the backstop.",
+    "category": "人物",
+    "width": 1347,
+    "height": 2400,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友",
+      "體育"
+    ]
+  },
+  {
+    "id": "three-in-the-open",
+    "file": "three-in-the-open-fa7ad217.webp",
+    "date": "2026-11-22",
+    "title": "星夜同行",
+    "english": "Three in the Open",
+    "alt": "三個人並肩站在星光下的空地上。 Three friends stand together in an open field under the stars.",
+    "category": "星空",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "stars",
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "風景",
+      "夜景",
+      "剪影",
+      "星空",
+      "朋友"
+    ]
+  },
+  {
+    "id": "in-discussion",
+    "file": "in-discussion-dadd39fa.webp",
+    "date": "2026-11-17",
+    "title": "討論中",
+    "english": "In Discussion",
+    "alt": "兩人圍著桌上的電腦交談。 Two people talk over a laptop at a table.",
+    "category": "日常",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友",
+      "日常"
+    ]
+  },
+  {
+    "id": "at-the-landing",
+    "file": "at-the-landing-18150d50.webp",
+    "date": "2026-11-26",
+    "title": "門燈",
+    "english": "At the Landing",
+    "alt": "樓梯間的壁燈照亮了半張臉。 A stairwell lamp lights one side of a face.",
+    "category": "人物",
+    "width": 1600,
+    "height": 2400,
+    "highlight": 12,
+    "collections": [
+      "neon"
+    ],
+    "tags": [
+      "人物",
+      "夜景"
+    ]
+  },
+  {
+    "id": "this-way-please",
+    "file": "this-way-please-c3f3e123.webp",
+    "date": "2026-07-27",
+    "title": "請進",
+    "english": "This Way Please",
+    "alt": "黑白雙色頭髮的扮演者伸出一隻手。 A cosplayer with two-tone hair extends an open hand.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1347,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "strings-in-green-light",
+    "file": "strings-in-green-light-71f3c373.webp",
+    "date": "2026-08-06",
+    "title": "綠光下的琴弦",
+    "english": "Strings in Green Light",
+    "alt": "吉他手在綠色舞台燈下微笑。 A guitarist smiles in green stage light.",
+    "category": "舞台",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "stage"
+    ],
+    "tags": [
+      "人物",
+      "音樂",
+      "舞台",
+      "吉他"
+    ]
+  },
+  {
+    "id": "a-seat-in-the-hills",
+    "file": "a-seat-in-the-hills-8d45ff2c.webp",
+    "date": "2026-11-22",
+    "title": "遠山有座",
+    "english": "A Seat in the Hills",
+    "alt": "白衣人坐在長椅上眺望山巒。 A person in a white coat looks across the hills from a bench.",
+    "category": "風景",
+    "width": 2400,
+    "height": 1600,
+    "featured": 5,
+    "heroPosition": "50% 52%",
+    "collections": [
+      "friends",
+      "garden"
+    ],
+    "tags": [
+      "人物",
+      "風景",
+      "旅遊",
+      "朋友"
+    ]
+  },
+  {
+    "id": "reading-light",
+    "file": "reading-light-76eb2649.webp",
+    "date": "2026-08-02",
+    "title": "夜讀",
+    "english": "Reading Light",
+    "alt": "檯燈照亮書架與旁邊的綠葉。 A desk lamp lights a row of books beside a trailing plant.",
+    "category": "靜物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "objects"
+    ],
+    "tags": [
+      "靜物"
+    ]
+  },
+  {
+    "id": "between-classes",
+    "file": "between-classes-ff2f1c24.webp",
+    "date": "2026-10-04",
+    "title": "下課路上",
+    "english": "Between Classes",
+    "alt": "兩個人走過外牆的斜梯下方。 Two people walk beneath an exterior stairway.",
+    "category": "日常",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "city"
+    ],
+    "tags": [
+      "城市",
+      "日常"
+    ]
+  },
+  {
+    "id": "meteors-3011",
+    "file": "meteors-3011-d782c85a.webp",
+    "date": "2026-12-14",
+    "title": "雙星痕",
+    "english": "Twin Streaks",
+    "alt": "深藍的星空裡，兩道細長的光痕分別連著兩顆亮星。 Two fine streaks extend from bright stars in a deep blue sky.",
+    "category": "星空",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "stars"
+    ],
+    "tags": [
+      "風景",
+      "夜景",
+      "星空"
+    ]
+  },
+  {
+    "id": "jersey-in-violet",
+    "file": "jersey-in-violet-451e3b1e.webp",
+    "date": "2026-07-29",
+    "title": "霓虹球衣",
+    "english": "Jersey in Violet",
+    "alt": "紫色燈光落在手拿手機的女子身上。 Violet light falls on a woman holding a phone.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1347,
+    "collections": [
+      "neon"
+    ],
+    "tags": [
+      "人物",
+      "夜景"
+    ]
+  },
+  {
+    "id": "red-clouds",
+    "file": "red-clouds-fb2d0d64.webp",
+    "date": "2026-07-25",
+    "title": "紅雲",
+    "english": "Red Clouds",
+    "alt": "橘髮扮演者披著繡有紅雲的黑袍。 An orange-haired cosplayer wears a black cloak patterned with red clouds.",
+    "category": "動漫展",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "under-the-waves",
+    "file": "under-the-waves-ea90b7cd.webp",
+    "date": "2026-08-02",
+    "title": "海底隧道",
+    "english": "Under the Waves",
+    "alt": "兩個人抬頭望著水族館隧道上方的波浪。 Two visitors look up at a wave breaking over the aquarium tunnel.",
+    "category": "日常",
+    "width": 2400,
+    "height": 1600,
+    "highlight": 10,
+    "collections": [
+      "aquarium"
+    ],
+    "tags": [
+      "人物",
+      "旅遊",
+      "水族館",
+      "日常"
+    ]
+  },
+  {
+    "id": "an-orange-bloom",
+    "file": "an-orange-bloom-9102d613.webp",
+    "date": "2026-09-29",
+    "title": "一枝橙",
+    "english": "An Orange Bloom",
+    "alt": "街角的橘色花朵在樓房前盛開。 An orange flower blooms in front of distant buildings.",
+    "category": "風景",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "garden"
+    ],
+    "tags": [
+      "風景",
+      "花草"
+    ]
+  },
+  {
+    "id": "a-shaft-of-light",
+    "file": "a-shaft-of-light-29105bcb.webp",
+    "date": "2026-10-04",
+    "title": "一束光",
+    "english": "A Shaft of Light",
+    "alt": "金色的光線勾勒出仰起的側臉。 A face tilts up into a shaft of gold.",
+    "category": "人物",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "neon"
+    ],
+    "tags": [
+      "人物",
+      "夜景"
+    ]
+  },
+  {
+    "id": "horizon-glow",
+    "file": "horizon-glow-4bab74b1.webp",
+    "date": "2026-12-14",
+    "title": "地平線微光",
+    "english": "Horizon Glow",
+    "alt": "一道藍色微光沿著星空下的山稜延伸。 A pale blue glow follows the ridge beneath the stars.",
+    "category": "星空",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "stars"
+    ],
+    "tags": [
+      "風景",
+      "夜景",
+      "星空"
+    ]
+  },
+  {
+    "id": "follow-the-arrow",
+    "file": "follow-the-arrow-859e9228.webp",
+    "date": "2026-08-07",
+    "title": "轉向",
+    "english": "Follow the Arrow",
+    "alt": "一道斜陽落在石牆的指示箭頭上。 Diagonal sunlight falls across a sign on a stone wall.",
+    "category": "靜物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "hongkong",
+      "city",
+      "objects"
+    ],
+    "tags": [
+      "香港",
+      "城市",
+      "旅遊",
+      "建築",
+      "靜物"
+    ]
+  },
+  {
+    "id": "down-the-neck",
+    "file": "down-the-neck-f255a959.webp",
+    "date": "2026-08-06",
+    "title": "六弦",
+    "english": "Down the Neck",
+    "alt": "吉他手把琴頸指向鏡頭。 A guitarist points the neck of his instrument at the camera.",
+    "category": "舞台",
+    "width": 2400,
+    "height": 1600,
+    "highlight": 2,
+    "collections": [
+      "stage"
+    ],
+    "tags": [
+      "人物",
+      "音樂",
+      "舞台",
+      "吉他"
+    ]
+  },
+  {
+    "id": "harbour-sign",
+    "file": "harbour-sign-ecfbd410.webp",
+    "date": "2026-11-26",
+    "title": "港口招牌",
+    "english": "Harbour Sign",
+    "alt": "發光的圓形招牌懸在行人上方。 A round illuminated sign hangs above pedestrians.",
+    "category": "日常",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "neon",
+      "city"
+    ],
+    "tags": [
+      "夜景",
+      "城市",
+      "日常"
+    ]
+  },
+  {
+    "id": "raising-the-blade",
+    "file": "raising-the-blade-884a2284.webp",
+    "date": "2026-07-25",
+    "title": "舉劍",
+    "english": "Raising the Blade",
+    "alt": "金髮扮演者將長劍斜舉在身前。 A blond cosplayer holds a sword diagonally across her body.",
+    "category": "動漫展",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "petals-in-the-sun",
+    "file": "petals-in-the-sun-9acacf31.webp",
+    "date": "2026-09-07",
+    "title": "迎光",
+    "english": "Petals in the Sun",
+    "alt": "逆光映出粉色花瓣的輪廓。 Sunlight outlines pink petals.",
+    "category": "風景",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "garden"
+    ],
+    "tags": [
+      "風景",
+      "花草"
+    ]
+  },
+  {
+    "id": "the-patterned-chair",
+    "file": "the-patterned-chair-a35ba469.webp",
+    "date": "2026-08-08",
+    "title": "花椅",
+    "english": "The Patterned Chair",
+    "alt": "戴眼鏡的男子手拿飲料靠著椅背。 A man in glasses leans back with a drink.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友"
+    ]
+  },
+  {
+    "id": "beside-the-beacon",
+    "file": "beside-the-beacon-3c0eb9d4.webp",
+    "date": "2026-12-14",
+    "title": "紅燈旁的人",
+    "english": "Beside the Beacon",
+    "alt": "一個人的剪影與亮著紅燈的圓頂並列。 A silhouette stands beside a dome with a glowing red beacon.",
+    "category": "星空",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "stars"
+    ],
+    "tags": [
+      "人物",
+      "風景",
+      "夜景",
+      "剪影",
+      "星空"
+    ]
+  },
+  {
+    "id": "the-turn",
+    "file": "the-turn-7522cdd3.webp",
+    "date": "2026-08-07",
+    "title": "迴旋",
+    "english": "The Turn",
+    "alt": "木質扶手沿灰色旋梯向上延伸。 A wooden rail follows the curve of a concrete staircase.",
+    "category": "風景",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "hongkong",
+      "city"
+    ],
+    "tags": [
+      "風景",
+      "香港",
+      "城市",
+      "旅遊",
+      "建築"
+    ]
+  },
+  {
+    "id": "steak-dinner",
+    "file": "steak-dinner-7f3436cc.webp",
+    "date": "2026-11-26",
+    "title": "鐵板牛排",
+    "english": "Steak Dinner",
+    "alt": "牛排上放著一小塊奶油，旁邊配著蔬菜。 A pat of butter sits on a steak beside vegetables.",
+    "category": "靜物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "table"
+    ],
+    "tags": [
+      "美食",
+      "靜物"
+    ]
+  },
+  {
+    "id": "ruby-hilt",
+    "file": "ruby-hilt-5a10bea9.webp",
+    "date": "2026-07-25",
+    "title": "劍柄上的紅寶石",
+    "english": "Ruby Hilt",
+    "alt": "紅裙扮演者舉起鑲有紅色寶石的金劍。 A cosplayer in a red dress raises a gold sword with a red jewel.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "side-by-side",
+    "file": "side-by-side-724771a9.webp",
+    "date": "2026-07-29",
+    "title": "並肩",
+    "english": "Side by Side",
+    "alt": "俯瞰兩個人並肩走在綠色步道上。 Two people walk side by side along a green lane seen from above.",
+    "category": "日常",
+    "width": 2400,
+    "height": 1347,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友",
+      "體育",
+      "日常"
+    ]
+  },
+  {
+    "id": "the-whole-band",
+    "file": "the-whole-band-e543483c.webp",
+    "date": "2026-08-05",
+    "title": "台上樂隊",
+    "english": "The Whole Band",
+    "alt": "歌手與樂手站在亮起的階梯上方。 A singer and band perform above illuminated steps.",
+    "category": "舞台",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "stage"
+    ],
+    "tags": [
+      "人物",
+      "音樂",
+      "舞台"
+    ]
+  },
+  {
+    "id": "centered-under-the-stars",
+    "file": "centered-under-the-stars-8e6aaa9d.webp",
+    "date": "2026-11-22",
+    "title": "夜空正中",
+    "english": "Centered Under the Stars",
+    "alt": "一個人站在深藍星空下，遠處浮著一層薄雲。 A lone figure stands beneath stars and a low bank of clouds.",
+    "category": "星空",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "stars",
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "風景",
+      "夜景",
+      "剪影",
+      "星空",
+      "朋友"
+    ]
+  },
+  {
+    "id": "under-violet-water",
+    "file": "under-violet-water-013459be.webp",
+    "date": "2026-08-02",
+    "title": "紫色海底",
+    "english": "Under Violet Water",
+    "alt": "紫色枝條之間藏著一隻小生物。 A tiny sea creature hides among purple branches.",
+    "category": "風景",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "aquarium"
+    ],
+    "tags": [
+      "風景",
+      "旅遊",
+      "水族館"
+    ]
+  },
+  {
+    "id": "before-sunset",
+    "file": "before-sunset-d03927f0.webp",
+    "date": "2026-11-22",
+    "title": "趁日落前",
+    "english": "Before Sunset",
+    "alt": "夕陽從兩個相擁的人身旁透出。 Sunlight flares beside two people holding each other.",
+    "category": "日常",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "friends",
+      "garden"
+    ],
+    "tags": [
+      "人物",
+      "剪影",
+      "夕陽",
+      "朋友",
+      "日常"
+    ]
+  },
+  {
+    "id": "filming-the-display",
+    "file": "filming-the-display-fbb4c56c.webp",
+    "date": "2026-07-25",
+    "title": "展櫃取景",
+    "english": "Filming the Display",
+    "alt": "戴著耳機的攝影師把鏡頭對準模型。 A camera operator wearing a headset films a case of models.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展"
+    ]
+  },
+  {
+    "id": "golden-broth",
+    "file": "golden-broth-d4f84381.webp",
+    "date": "2026-08-07",
+    "title": "金湯",
+    "english": "Golden Broth",
+    "alt": "黑色砂鍋裡盛著金黃色的湯汁。 Golden broth fills a dark clay pot.",
+    "category": "靜物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "hongkong",
+      "table"
+    ],
+    "tags": [
+      "香港",
+      "旅遊",
+      "美食",
+      "靜物"
+    ]
+  },
+  {
+    "id": "meteors-3021",
+    "file": "meteors-3021-4feb8c57.webp",
+    "date": "2026-12-14",
+    "title": "穹頂紅燈",
+    "english": "Red Beacon",
+    "alt": "滿天星斗下，白色圓頂上亮著一盞紅燈。 A red beacon glows on a white dome beneath a field of stars.",
+    "category": "星空",
+    "width": 2400,
+    "height": 1600,
+    "highlight": 7,
+    "collections": [
+      "stars"
+    ],
+    "tags": [
+      "風景",
+      "夜景",
+      "星空"
+    ]
+  },
+  {
+    "id": "beside-the-pier",
+    "file": "beside-the-pier-d045d6ef.webp",
+    "date": "2026-11-26",
+    "title": "碼頭旁",
+    "english": "Beside the Pier",
+    "alt": "夕陽照在坐於海邊的男子臉上。 Evening sunlight falls across a man’s face by the pier.",
+    "category": "人物",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "coast"
+    ],
+    "tags": [
+      "人物",
+      "夕陽",
+      "海岸",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "terrace-pavilion",
+    "file": "terrace-pavilion-b38b5017.webp",
+    "date": "2026-07-29",
+    "title": "夜裡的涼亭",
+    "english": "Terrace Pavilion",
+    "alt": "夜空下的涼亭裡亮著一排吊燈。 Pendant lights glow beneath a rooftop pavilion.",
+    "category": "風景",
+    "width": 2400,
+    "height": 1347,
+    "collections": [
+      "neon"
+    ],
+    "tags": [
+      "風景",
+      "夜景",
+      "建築"
+    ]
+  },
+  {
+    "id": "along-the-eaves",
+    "file": "along-the-eaves-0f7ffb43.webp",
+    "date": "2026-09-20",
+    "title": "廊燈",
+    "english": "Along the Eaves",
+    "alt": "一排方燈沿著木廊向遠方延伸。 Square lanterns recede along a wooden corridor.",
+    "category": "日常",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "garden"
+    ],
+    "tags": [
+      "日常"
+    ]
+  },
+  {
+    "id": "at-the-dance-floor",
+    "file": "at-the-dance-floor-a81080a0.webp",
+    "date": "2026-08-08",
+    "title": "舞池邊",
+    "english": "At the Dance Floor",
+    "alt": "白衣女子在人群前伸出手臂。 A woman in white stretches an arm out in front of the crowd.",
+    "category": "舞台",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "stage"
+    ],
+    "tags": [
+      "人物",
+      "音樂",
+      "舞台"
+    ]
+  },
+  {
+    "id": "nap-time",
+    "file": "nap-time-be90972d.webp",
+    "date": "2026-08-02",
+    "title": "午睡",
+    "english": "Nap Time",
+    "alt": "布偶攤在樹幹上。 A plush toy lies across a branch.",
+    "category": "靜物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "aquarium",
+      "objects"
+    ],
+    "tags": [
+      "旅遊",
+      "水族館",
+      "靜物"
+    ]
+  },
+  {
+    "id": "blue-satin",
+    "file": "blue-satin-3d06dbb0.webp",
+    "date": "2026-07-25",
+    "title": "藍緞",
+    "english": "Blue Satin",
+    "alt": "金髮尖耳的表演者雙手靠近臉頰。 A performer in blue satin raises both hands beside her face.",
+    "category": "動漫展",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "arms-folded",
+    "file": "arms-folded-b66726fd.webp",
+    "date": "2026-11-22",
+    "title": "抱臂",
+    "english": "Arms Folded",
+    "alt": "穿著淺色外套的人在星光下抱著雙臂。 A person in a pale jacket folds their arms under the stars.",
+    "category": "星空",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "stars",
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "風景",
+      "夜景",
+      "剪影",
+      "星空",
+      "朋友"
+    ]
+  },
+  {
+    "id": "flag-on-the-pier",
+    "file": "flag-on-the-pier-8604f880.webp",
+    "date": "2026-11-28",
+    "title": "風中的旗",
+    "english": "Flag on the Pier",
+    "alt": "一面旗幟在長長的木棧橋上飄揚。 A flag flies above a long wooden pier.",
+    "category": "風景",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "coast"
+    ],
+    "tags": [
+      "風景",
+      "海岸",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "coastal-pause",
+    "file": "coastal-pause-7f1d996f.webp",
+    "date": "2026-11-26",
+    "title": "海岸停留",
+    "english": "Coastal Pause",
+    "alt": "一個人坐在海邊的樹樁上。 A man sits on a stump overlooking the beach.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1600,
+    "featured": 3,
+    "heroPosition": "50% 55%",
+    "collections": [
+      "coast"
+    ],
+    "tags": [
+      "人物",
+      "海岸",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "piano-in-the-light",
+    "file": "piano-in-the-light-4ae9df56.webp",
+    "date": "2026-11-16",
+    "title": "琴邊的光",
+    "english": "Piano in the Light",
+    "alt": "穿深色禮服的女子在畫作前彈奏鋼琴。 A pianist in a dark dress plays in front of a painting.",
+    "category": "舞台",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "piano"
+    ],
+    "tags": [
+      "人物",
+      "音樂",
+      "舞台",
+      "鋼琴"
+    ]
+  },
+  {
+    "id": "red-at-the-corner",
+    "file": "red-at-the-corner-9c919e13.webp",
+    "date": "2026-08-07",
+    "title": "街角的紅色",
+    "english": "Red at the Corner",
+    "alt": "紅色計程車駛過街角。 A red taxi passes a street corner.",
+    "category": "日常",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "hongkong",
+      "city"
+    ],
+    "tags": [
+      "香港",
+      "城市",
+      "旅遊",
+      "建築",
+      "日常"
+    ]
+  },
+  {
+    "id": "adjusting-the-collar",
+    "file": "adjusting-the-collar-d8977827.webp",
+    "date": "2026-07-25",
+    "title": "整衣",
+    "english": "Adjusting the Collar",
+    "alt": "黑袍扮演者側身拉起衣領。 A cosplayer turns sideways and raises the collar of a black cloak.",
+    "category": "動漫展",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "two-at-night",
+    "file": "two-at-night-0490d408.webp",
+    "date": "2026-12-14",
+    "title": "兩個人的夜",
+    "english": "Two at Night",
+    "alt": "兩個小小的身影站在遠處的城市燈光前。 Two small silhouettes stand in front of distant city lights.",
+    "category": "星空",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "stars"
+    ],
+    "tags": [
+      "人物",
+      "風景",
+      "夜景",
+      "剪影",
+      "星空"
+    ]
+  },
+  {
+    "id": "by-the-window",
+    "file": "by-the-window-cdaab5ff.webp",
+    "date": "2026-08-07",
+    "title": "窗邊花束",
+    "english": "By the Window",
+    "alt": "玻璃瓶裡的鉤織花映著明亮的拱窗。 Crocheted flowers in a glass vase stand before an arched window.",
+    "category": "靜物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "hongkong",
+      "objects"
+    ],
+    "tags": [
+      "香港",
+      "旅遊",
+      "花草",
+      "靜物"
+    ]
+  },
+  {
+    "id": "swimming-in-tandem",
+    "file": "swimming-in-tandem-02eafc22.webp",
+    "date": "2026-08-02",
+    "title": "並游",
+    "english": "Swimming in Tandem",
+    "alt": "兩隻企鵝在水面並排游泳。 Two penguins swim side by side at the surface.",
+    "category": "風景",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "aquarium"
+    ],
+    "tags": [
+      "風景",
+      "旅遊",
+      "水族館"
+    ]
+  },
+  {
+    "id": "front-row",
+    "file": "front-row-47bd089b.webp",
+    "date": "2026-11-16",
+    "title": "前排",
+    "english": "Front Row",
+    "alt": "前排觀眾的剪影襯著台上的鋼琴家。 An audience silhouette frames a pianist onstage.",
+    "category": "舞台",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "piano"
+    ],
+    "tags": [
+      "人物",
+      "音樂",
+      "舞台",
+      "鋼琴"
+    ]
+  },
+  {
+    "id": "sea-breeze",
+    "file": "sea-breeze-35c73637.webp",
+    "date": "2026-08-06",
+    "title": "海風",
+    "english": "Sea Breeze",
+    "alt": "戴眼鏡的男子靠在船邊望海。 A man with glasses leans on the ship’s railing.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "coast"
+    ],
+    "tags": [
+      "人物",
+      "風景",
+      "海岸",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "down-the-arbor",
+    "file": "down-the-arbor-115704bb.webp",
+    "date": "2026-11-26",
+    "title": "拱廊深處",
+    "english": "Down the Arbor",
+    "alt": "一條狹長的小路通向綠蔭下的拱門。 A narrow path leads through a series of leafy arches.",
+    "category": "日常",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "city"
+    ],
+    "tags": [
+      "城市",
+      "旅遊",
+      "建築",
+      "日常"
+    ]
+  },
+  {
+    "id": "lantern-walk",
+    "file": "lantern-walk-8a9cfc61.webp",
+    "date": "2026-11-27",
+    "title": "燈籠長廊",
+    "english": "Lantern Walk",
+    "alt": "一排吊燈沿著有蓋的走廊延伸。 Hanging lanterns lead through a covered walkway.",
+    "category": "風景",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "city"
+    ],
+    "tags": [
+      "風景",
+      "城市",
+      "旅遊",
+      "建築"
+    ]
+  },
+  {
+    "id": "drawn-blade",
+    "file": "drawn-blade-d0b9bae9.webp",
+    "date": "2026-07-27",
+    "title": "出鞘",
+    "english": "Drawn Blade",
+    "alt": "金色面具下，劍鋒直指鏡頭。 A performer in a gold mask holds a sword toward the lens.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1347,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "bedside-companion",
+    "file": "bedside-companion-1420dcd9.webp",
+    "date": "2026-08-02",
+    "title": "床頭夥伴",
+    "english": "Bedside Companion",
+    "alt": "垂耳布偶靠在小燈和書堆旁。 A floppy-eared plush toy rests beside a lamp and books.",
+    "category": "靜物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "objects"
+    ],
+    "tags": [
+      "靜物"
+    ]
+  },
+  {
+    "id": "allegro",
+    "file": "allegro-124eb284.webp",
+    "date": "2026-11-16",
+    "title": "急板",
+    "english": "Allegro",
+    "alt": "黑西裝演奏者的手在琴鍵上留下動態模糊。 The pianist’s hands blur as they move over the keys.",
+    "category": "舞台",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "piano"
+    ],
+    "tags": [
+      "人物",
+      "音樂",
+      "舞台",
+      "鋼琴"
+    ]
+  },
+  {
+    "id": "victoria-harbour",
+    "file": "victoria-harbour-203b1860.webp",
+    "date": "2026-08-07",
+    "title": "維港",
+    "english": "Victoria Harbour",
+    "alt": "從山上俯瞰密集的高樓和港灣。 A view over Hong Kong’s towers and harbor from the hillside.",
+    "category": "風景",
+    "width": 2400,
+    "height": 1600,
+    "highlight": 6,
+    "collections": [
+      "hongkong",
+      "city"
+    ],
+    "tags": [
+      "風景",
+      "香港",
+      "城市",
+      "旅遊",
+      "建築"
+    ]
+  },
+  {
+    "id": "mid-story",
+    "file": "mid-story-5110996d.webp",
+    "date": "2026-07-22",
+    "title": "說到一半",
+    "english": "Mid-Story",
+    "alt": "黑衣男生笑著抬起手臂。 A smiling young man raises an arm across his chest.",
+    "category": "日常",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友",
+      "日常"
+    ]
+  },
+  {
+    "id": "taking-flight",
+    "file": "taking-flight-17cba44a.webp",
+    "date": "2026-10-15",
+    "title": "振翅",
+    "english": "Taking Flight",
+    "alt": "金色機甲在暖光裡張開紫色羽翼。 Warm light catches the purple wings of a gold robot.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "模型"
+    ]
+  },
+  {
+    "id": "under-the-branches",
+    "file": "under-the-branches-0004ab77.webp",
+    "date": "2026-11-26",
+    "title": "樂逍遙",
+    "english": "Under the Branches",
+    "alt": "一個人在樹下向後仰，伸出手臂。 A figure stretches back beneath dark branches.",
+    "category": "人物",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友"
+    ]
+  },
+  {
+    "id": "a-green-arch",
+    "file": "a-green-arch-9fb32c61.webp",
+    "date": "2026-08-02",
+    "title": "綠色拱門",
+    "english": "A Green Arch",
+    "alt": "枝葉與花飾圍成入口拱門。 Leaves and flowers form an arch over an entrance.",
+    "category": "風景",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "aquarium"
+    ],
+    "tags": [
+      "風景",
+      "旅遊",
+      "水族館"
+    ]
+  },
+  {
+    "id": "on-the-griddle",
+    "file": "on-the-griddle-c5c5590d.webp",
+    "date": "2026-11-28",
+    "title": "鐵板上",
+    "english": "On the Griddle",
+    "alt": "一排干貝在鐵板上煎得金黃。 Scallops brown on a hot griddle.",
+    "category": "靜物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "table"
+    ],
+    "tags": [
+      "美食",
+      "靜物"
+    ]
+  },
+  {
+    "id": "guitar-in-neon",
+    "file": "guitar-in-neon-dfa73348.webp",
+    "date": "2026-08-06",
+    "title": "花影吉他",
+    "english": "Guitar in Neon",
+    "alt": "吉他手站在發亮的花形圖案前。 A guitarist stands in front of glowing floral patterns.",
+    "category": "舞台",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "stage"
+    ],
+    "tags": [
+      "人物",
+      "音樂",
+      "舞台",
+      "吉他"
+    ]
+  },
+  {
+    "id": "presenting",
+    "file": "presenting-7d0f5b44.webp",
+    "date": "2026-11-17",
+    "title": "台前分享",
+    "english": "Presenting",
+    "alt": "一名女子站在投影幕旁舉手說明。 A woman gestures as she speaks beside a projection screen.",
+    "category": "日常",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友",
+      "日常"
+    ]
+  },
+  {
+    "id": "through-the-trees",
+    "file": "through-the-trees-3527518d.webp",
+    "date": "2026-08-07",
+    "title": "穿林",
+    "english": "Through the Trees",
+    "alt": "從上方看一列車穿過濃密樹林。 A train cuts through dense foliage seen from above.",
+    "category": "風景",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "hongkong",
+      "city"
+    ],
+    "tags": [
+      "風景",
+      "香港",
+      "城市",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "beneath-the-tricorn",
+    "file": "beneath-the-tricorn-bcc9afc5.webp",
+    "date": "2026-07-25",
+    "title": "帽簷下的笑",
+    "english": "Beneath the Tricorn",
+    "alt": "紅髮扮演者戴著三角帽向前傾身。 A red-haired cosplayer leans forward under a tricorn hat.",
+    "category": "動漫展",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "cutlet-curry",
+    "file": "cutlet-curry-2c16bdf6.webp",
+    "date": "2026-07-23",
+    "title": "咖哩豬排",
+    "english": "Cutlet Curry",
+    "alt": "切好的炸豬排鋪在咖哩飯上。 Sliced breaded cutlet sits on rice and curry.",
+    "category": "靜物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "table"
+    ],
+    "tags": [
+      "美食",
+      "靜物"
+    ]
+  },
+  {
+    "id": "a-good-laugh",
+    "file": "a-good-laugh-eeff0d62.webp",
+    "date": "2026-07-29",
+    "title": "開懷",
+    "english": "A Good Laugh",
+    "alt": "白衣男子在球場邊仰頭大笑。 A man in white laughs beside a baseball field.",
+    "category": "人物",
+    "width": 1347,
+    "height": 2400,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友",
+      "體育"
+    ]
+  },
+  {
+    "id": "in-black-and-white",
+    "file": "in-black-and-white-9c0e58a1.webp",
+    "date": "2026-11-16",
+    "title": "黑白之間",
+    "english": "In Black and White",
+    "alt": "穿白裙的女子側坐在黑色平台鋼琴前。 A woman in white is framed in profile at a black grand piano.",
+    "category": "舞台",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "piano"
+    ],
+    "tags": [
+      "人物",
+      "音樂",
+      "舞台",
+      "鋼琴"
+    ]
+  },
+  {
+    "id": "on-the-court",
+    "file": "on-the-court-f0caf5c6.webp",
+    "date": "2026-11-22",
+    "title": "場上背影",
+    "english": "On the Court",
+    "alt": "紅衣球員背對鏡頭走過球場。 A player in red walks away across the court.",
+    "category": "日常",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友",
+      "體育",
+      "日常"
+    ]
+  },
+  {
+    "id": "meteors-3053",
+    "file": "meteors-3053-a8da1eb1.webp",
+    "date": "2026-12-14",
+    "title": "城光之上",
+    "english": "Above the City Glow",
+    "alt": "遠方的燈火在地平線上連成一線，一顆亮星懸在右方。 A bright star hangs above a thin band of city lights on the right.",
+    "category": "星空",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "stars"
+    ],
+    "tags": [
+      "風景",
+      "夜景",
+      "星空",
+      "城市"
+    ]
+  },
+  {
+    "id": "a-spiral-overhead",
+    "file": "a-spiral-overhead-f0e604b9.webp",
+    "date": "2026-08-07",
+    "title": "迴旋之上",
+    "english": "A Spiral Overhead",
+    "alt": "彎曲的水泥樓梯盤旋在黑衣人頭頂。 A concrete staircase spirals above a figure in black.",
+    "category": "風景",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "hongkong",
+      "city"
+    ],
+    "tags": [
+      "風景",
+      "香港",
+      "城市",
+      "旅遊",
+      "建築"
+    ]
+  },
+  {
+    "id": "within-reach",
+    "file": "within-reach-bdf0360c.webp",
+    "date": "2026-07-25",
+    "title": "伸手",
+    "english": "Within Reach",
+    "alt": "金髮扮演者將手伸向鏡頭。 A blond cosplayer reaches toward the lens.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "through-the-glass",
+    "file": "through-the-glass-4e8836cd.webp",
+    "date": "2026-08-02",
+    "title": "隔著玻璃",
+    "english": "Through the Glass",
+    "alt": "女子舉起手機拍下水中的魚。 A visitor photographs fish through aquarium glass.",
+    "category": "日常",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "aquarium"
+    ],
+    "tags": [
+      "旅遊",
+      "水族館",
+      "日常"
+    ]
+  },
+  {
+    "id": "stained-glass-light",
+    "file": "stained-glass-light-4d28781e.webp",
+    "date": "2026-11-26",
+    "title": "彩玻璃燈",
+    "english": "Stained Glass Light",
+    "alt": "女子坐在綠色玻璃燈罩旁托著下巴。 A woman rests her chin on her hand beside a green stained glass lamp.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友"
+    ]
+  },
+  {
+    "id": "a-face-in-yarn",
+    "file": "a-face-in-yarn-4bc5e98b.webp",
+    "date": "2026-10-11",
+    "title": "毛線小臉",
+    "english": "A Face in Yarn",
+    "alt": "圓滾滾的毛線小物有兩個深色眼睛。 Two dark eyes peer out from a round piece of crochet.",
+    "category": "靜物",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "objects"
+    ],
+    "tags": [
+      "靜物"
+    ]
+  },
+  {
+    "id": "under-the-lid",
+    "file": "under-the-lid-3e458422.webp",
+    "date": "2026-11-16",
+    "title": "三角構圖",
+    "english": "Under the Lid",
+    "alt": "三角鋼琴的琴蓋框住了低頭的琴手。 A raised piano lid frames the pianist’s lowered head.",
+    "category": "舞台",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "piano"
+    ],
+    "tags": [
+      "人物",
+      "音樂",
+      "舞台",
+      "鋼琴"
+    ]
+  },
+  {
+    "id": "along-the-railings",
+    "file": "along-the-railings-13edff89.webp",
+    "date": "2026-08-07",
+    "title": "沿街",
+    "english": "Along the Railings",
+    "alt": "黑衣行人沿著石牆與欄杆向前走。 A pedestrian in black walks between railings and a stone wall.",
+    "category": "日常",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "hongkong",
+      "city"
+    ],
+    "tags": [
+      "香港",
+      "城市",
+      "旅遊",
+      "建築",
+      "日常"
+    ]
+  },
+  {
+    "id": "stone-lantern",
+    "file": "stone-lantern-3458c376.webp",
+    "date": "2026-09-20",
+    "title": "池畔石燈",
+    "english": "Stone Lantern",
+    "alt": "樹影間的石燈籠探向池面。 A stone lantern reaches over a shaded pond.",
+    "category": "風景",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "garden"
+    ],
+    "tags": [
+      "風景"
+    ]
+  },
+  {
+    "id": "lavender-wand",
+    "file": "lavender-wand-f57aaab6.webp",
+    "date": "2026-07-25",
+    "title": "淡紫色的魔杖",
+    "english": "Lavender Wand",
+    "alt": "淡紫色裙裝的扮演者手持淺藍魔杖。 A cosplayer in lavender holds a blue wand.",
+    "category": "動漫展",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "beneath-the-eaves",
+    "file": "beneath-the-eaves-1f97cb4f.webp",
+    "date": "2026-11-27",
+    "title": "屋簷下",
+    "english": "Beneath the Eaves",
+    "alt": "灰衣男子在紅瓦屋簷下調整墨鏡。 A man adjusts his sunglasses beneath a tiled roof.",
+    "category": "人物",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "city"
+    ],
+    "tags": [
+      "人物",
+      "城市",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "out-to-sea",
+    "file": "out-to-sea-f37b588b.webp",
+    "date": "2026-11-28",
+    "title": "棧橋",
+    "english": "Out to Sea",
+    "alt": "岸邊的棧橋伸入藍色海面。 A pier reaches into the blue sea.",
+    "category": "風景",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "coast"
+    ],
+    "tags": [
+      "風景",
+      "海岸",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "double-image",
+    "file": "double-image-7e96f1a7.webp",
+    "date": "2026-11-16",
+    "title": "重影",
+    "english": "Double Image",
+    "alt": "鋼琴家與琴蓋的輪廓在反光中重疊。 Reflections overlap the pianist and the piano lid.",
+    "category": "舞台",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "piano"
+    ],
+    "tags": [
+      "人物",
+      "音樂",
+      "舞台",
+      "鋼琴"
+    ]
+  },
+  {
+    "id": "ticket-in-hand",
+    "file": "ticket-in-hand-5db03845.webp",
+    "date": "2026-08-07",
+    "title": "車票",
+    "english": "Ticket in Hand",
+    "alt": "一隻手在車站月台前舉著紅色卡片。 A hand holds a red card up on a train platform.",
+    "category": "日常",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "hongkong",
+      "city"
+    ],
+    "tags": [
+      "香港",
+      "城市",
+      "旅遊",
+      "日常"
+    ]
+  },
+  {
+    "id": "white-scooter",
+    "file": "white-scooter-722c9471.webp",
+    "date": "2026-08-08",
+    "title": "白色機車",
+    "english": "White Scooter",
+    "alt": "白色機車停在紅色階梯前。 A white scooter stands at the foot of red stairs.",
+    "category": "靜物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "objects"
+    ],
+    "tags": [
+      "靜物"
+    ]
+  },
+  {
+    "id": "hands-on-hips",
+    "file": "hands-on-hips-dfcfe8a0.webp",
+    "date": "2026-07-25",
+    "title": "雙手叉腰",
+    "english": "Hands on Hips",
+    "alt": "戴紅黑帽子的扮演者雙手叉腰微笑。 A cosplayer in a red and black hat smiles with hands on hips.",
+    "category": "動漫展",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "pilot-boat",
+    "file": "pilot-boat-15961a57.webp",
+    "date": "2026-08-06",
+    "title": "引水船",
+    "english": "Pilot Boat",
+    "alt": "從上方看見綠色甲板與紅色船艙。 An overhead view shows a green deck and red cabin.",
+    "category": "風景",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "coast"
+    ],
+    "tags": [
+      "風景",
+      "海岸",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "at-home",
+    "file": "at-home-478add6b.webp",
+    "date": "2026-07-24",
+    "title": "沙發一角",
+    "english": "At Home",
+    "alt": "女子靠著沙發扶手微笑。 A smiling woman rests her elbow on the sofa.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友"
+    ]
+  },
+  {
+    "id": "the-audience",
+    "file": "the-audience-66c760e2.webp",
+    "date": "2026-11-16",
+    "title": "聽眾",
+    "english": "The Audience",
+    "alt": "聽眾坐在演奏者與黑色鋼琴後方。 An audience sits behind a pianist and a black grand piano.",
+    "category": "舞台",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "piano"
+    ],
+    "tags": [
+      "人物",
+      "音樂",
+      "舞台",
+      "鋼琴"
+    ]
+  },
+  {
+    "id": "working-it-out",
+    "file": "working-it-out-285257b7.webp",
+    "date": "2026-11-17",
+    "title": "一起想",
+    "english": "Working It Out",
+    "alt": "兩名男子坐在電腦前比手勢討論。 Two men gesture as they discuss something at a laptop.",
+    "category": "日常",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友",
+      "日常"
+    ]
+  },
+  {
+    "id": "the-passage",
+    "file": "the-passage-147d9d14.webp",
+    "date": "2026-11-22",
+    "title": "長廊",
+    "english": "The Passage",
+    "alt": "走廊的暖色燈光延伸到戴毛帽的男子身後。 Warm lights recede behind a man in a knit cap.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "friends",
+      "city"
+    ],
+    "tags": [
+      "人物",
+      "城市",
+      "朋友",
+      "建築"
+    ]
+  },
+  {
+    "id": "straw-hat",
+    "file": "straw-hat-23ca20aa.webp",
+    "date": "2026-08-07",
+    "title": "草帽",
+    "english": "Straw Hat",
+    "alt": "紅衣公仔一手按著草帽帽簷。 A figure in red holds down the brim of a straw hat.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "hongkong",
+      "anime"
+    ],
+    "tags": [
+      "香港",
+      "旅遊",
+      "動漫展",
+      "模型"
+    ]
+  },
+  {
+    "id": "moon-on-the-water",
+    "file": "moon-on-the-water-8805fff8.webp",
+    "date": "2026-11-26",
+    "title": "月色入海",
+    "english": "Moon on the Water",
+    "alt": "月亮穿過薄雲，在海上留下橘色倒影。 The moon shines through clouds and leaves an orange reflection on the sea.",
+    "category": "風景",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "coast"
+    ],
+    "tags": [
+      "風景",
+      "夜景",
+      "夕陽",
+      "海岸",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "lamplight",
+    "file": "lamplight-d2bc6b75.webp",
+    "date": "2026-10-04",
+    "title": "暖光",
+    "english": "Lamplight",
+    "alt": "暖燈、方鏡與桌上的小擺飾。 Warm light falls on a mirror and a small tabletop ornament.",
+    "category": "靜物",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "neon",
+      "objects"
+    ],
+    "tags": [
+      "夜景",
+      "靜物"
+    ]
+  },
+  {
+    "id": "midday-reading",
+    "file": "midday-reading-3274f70f.webp",
+    "date": "2026-09-29",
+    "title": "午間閱讀",
+    "english": "Midday Reading",
+    "alt": "一個人坐在戶外長桌旁看書。 A reader sits at an outdoor table in the afternoon light.",
+    "category": "日常",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "garden"
+    ],
+    "tags": [
+      "日常"
+    ]
+  },
+  {
+    "id": "fieldside-smile",
+    "file": "fieldside-smile-4f38fde5.webp",
+    "date": "2026-07-29",
+    "title": "場邊笑容",
+    "english": "Fieldside Smile",
+    "alt": "穿著白色制服的啦啦隊員在護網前微笑。 A cheerleader in white smiles in front of the backstop.",
+    "category": "舞台",
+    "width": 1347,
+    "height": 2400,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友",
+      "舞台",
+      "體育"
+    ]
+  },
+  {
+    "id": "in-the-wicker-chair",
+    "file": "in-the-wicker-chair-904f1a37.webp",
+    "date": "2026-07-23",
+    "title": "藤椅上",
+    "english": "In the Wicker Chair",
+    "alt": "穿花衣的長者靠坐藤椅望向一旁。 An older woman in a floral shirt looks to the side from a wicker chair.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友"
+    ]
+  },
+  {
+    "id": "two-behind-a-fan",
+    "file": "two-behind-a-fan-2bd55d0e.webp",
+    "date": "2026-07-25",
+    "title": "一扇二人",
+    "english": "Two Behind a Fan",
+    "alt": "兩名古裝扮演者一前一後望向鏡頭。 Two costumed figures face the camera behind an open fan.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "the-shot",
+    "file": "the-shot-98d0baba.webp",
+    "date": "2026-07-20",
+    "title": "瞄準",
+    "english": "The Shot",
+    "alt": "球桌上方的燈光照著俯身瞄準的球員。 A pool player leans over the table under hanging lights.",
+    "category": "日常",
+    "width": 1800,
+    "height": 2400,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友",
+      "體育",
+      "日常"
+    ]
+  },
+  {
+    "id": "harbour-after-dark",
+    "file": "harbour-after-dark-5999b2cd.webp",
+    "date": "2026-08-07",
+    "title": "入夜的港灣",
+    "english": "Harbour After Dark",
+    "alt": "樓群的燈光從黝黑的山坡後方透出。 City lights shine beyond a dark hillside.",
+    "category": "風景",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "hongkong",
+      "neon",
+      "city"
+    ],
+    "tags": [
+      "風景",
+      "夜景",
+      "香港",
+      "城市",
+      "旅遊",
+      "建築"
+    ]
+  },
+  {
+    "id": "after-sunset",
+    "file": "after-sunset-7d0b783d.webp",
+    "date": "2026-11-26",
+    "title": "日落以後",
+    "english": "After Sunset",
+    "alt": "男子靠著海邊欄杆對著鏡頭微笑。 A smiling man leans against a railing at dusk.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "coast"
+    ],
+    "tags": [
+      "人物",
+      "夕陽",
+      "海岸",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "sashimi",
+    "file": "sashimi-6b19ef7d.webp",
+    "date": "2026-08-04",
+    "title": "魚生",
+    "english": "Sashimi",
+    "alt": "俯拍盛放各色生魚片的圓盤。 An overhead view of a round platter of sliced fish.",
+    "category": "靜物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "table"
+    ],
+    "tags": [
+      "美食",
+      "靜物"
+    ]
+  },
+  {
+    "id": "from-print-to-sculpture",
+    "file": "from-print-to-sculpture-35f77523.webp",
+    "date": "2026-07-23",
+    "title": "從畫到模型",
+    "english": "From Print to Sculpture",
+    "alt": "灰色人物雕塑與彩色插畫並列。 An unpainted figure stands beside its colorful illustration.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "模型"
+    ]
+  },
+  {
+    "id": "walking-together",
+    "file": "walking-together-6afa7c1e.webp",
+    "date": "2026-08-02",
+    "title": "同行",
+    "english": "Walking Together",
+    "alt": "兩名行人走在日照下的商店街。 Two people walk down a sunlit shopping street.",
+    "category": "日常",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友",
+      "日常"
+    ]
+  },
+  {
+    "id": "willow-garden",
+    "file": "willow-garden-8b4dd1f7.webp",
+    "date": "2026-09-20",
+    "title": "垂柳",
+    "english": "Willow Garden",
+    "alt": "柳枝垂落在池塘和木屋前。 Willow branches hang over a garden pond and wooden pavilion.",
+    "category": "風景",
+    "width": 2400,
+    "height": 1600,
+    "highlight": 4,
+    "collections": [
+      "garden"
+    ],
+    "tags": [
+      "風景",
+      "花草"
+    ]
+  },
+  {
+    "id": "above-the-harbour",
+    "file": "above-the-harbour-8b449309.webp",
+    "date": "2026-08-07",
+    "title": "海港微笑",
+    "english": "Above the Harbour",
+    "alt": "短髮男子對著鏡頭微笑，遠處是模糊的海港。 A smiling man is framed by the soft outline of the harbour.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "hongkong",
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "香港",
+      "城市",
+      "旅遊",
+      "朋友"
+    ]
+  },
+  {
+    "id": "whose-turn",
+    "file": "whose-turn-ce891788.webp",
+    "date": "2026-11-21",
+    "title": "輪到誰",
+    "english": "Whose Turn",
+    "alt": "幾張卡牌和手機放在木桌上。 Playing cards lie beside a phone on a wooden table.",
+    "category": "靜物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "friends",
+      "objects"
+    ],
+    "tags": [
+      "人物",
+      "朋友",
+      "靜物"
+    ]
+  },
+  {
+    "id": "taking-aim",
+    "file": "taking-aim-dd7fc9b1.webp",
+    "date": "2026-07-25",
+    "title": "拉弓",
+    "english": "Taking Aim",
+    "alt": "穿白金色服裝的表演者拉開弓弦。 An archer in white and gold draws a bow.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1600,
+    "highlight": 13,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "a-painted-dream",
+    "file": "a-painted-dream-55f7f40b.webp",
+    "date": "2026-08-04",
+    "title": "牆上的夢",
+    "english": "A Painted Dream",
+    "alt": "路燈照著綠髮女子的牆繪。 A streetlamp lights a mural of a woman with green hair.",
+    "category": "日常",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "neon",
+      "city"
+    ],
+    "tags": [
+      "夜景",
+      "城市",
+      "日常"
+    ]
+  },
+  {
+    "id": "the-red-brim",
+    "file": "the-red-brim-6bee0004.webp",
+    "date": "2026-07-25",
+    "title": "紅帽簷",
+    "english": "The Red Brim",
+    "alt": "紅髮表演者雙手扶著帽簷。 A red-haired performer holds both sides of a hat.",
+    "category": "動漫展",
+    "width": 1600,
+    "height": 2400,
+    "highlight": 5,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "path-by-the-pond",
+    "file": "path-by-the-pond-5f878dc2.webp",
+    "date": "2026-09-20",
+    "title": "池邊小徑",
+    "english": "Path by the Pond",
+    "alt": "石板路繞過池畔的垂柳與木屋。 A stone path curves past a willow and a wooden pavilion.",
+    "category": "風景",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "garden"
+    ],
+    "tags": [
+      "風景",
+      "花草",
+      "建築"
+    ]
+  },
+  {
+    "id": "deep-red",
+    "file": "deep-red-05a1b643.webp",
+    "date": "2026-07-29",
+    "title": "暗紅",
+    "english": "Deep Red",
+    "alt": "紅光勾出深色衣服上的花紋。 Red light picks out a pattern on a dark shirt.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1347,
+    "collections": [
+      "neon"
+    ],
+    "tags": [
+      "人物",
+      "夜景"
+    ]
+  },
+  {
+    "id": "meteors-3064",
+    "file": "meteors-3064-6c58c484.webp",
+    "date": "2026-12-14",
+    "title": "樹梢上的獵戶",
+    "english": "Orion Above the Trees",
+    "alt": "獵戶座斜掛在山谷上方，兩側是深黑的樹影。 Orion hangs at an angle above a valley framed by dark trees.",
+    "category": "星空",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "stars"
+    ],
+    "tags": [
+      "風景",
+      "夜景",
+      "星空"
+    ]
+  },
+  {
+    "id": "the-blue-panel",
+    "file": "the-blue-panel-aa50dff8.webp",
+    "date": "2026-08-07",
+    "title": "藍色展牆",
+    "english": "The Blue Panel",
+    "alt": "金屬細件在藍色展牆前投下長影。 Slender metal pieces cast shadows on a blue panel.",
+    "category": "靜物",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "hongkong",
+      "objects"
+    ],
+    "tags": [
+      "香港",
+      "旅遊",
+      "靜物"
+    ]
+  },
+  {
+    "id": "heart-on-the-griddle",
+    "file": "heart-on-the-griddle-c634b33d.webp",
+    "date": "2026-11-28",
+    "title": "鐵板上的心",
+    "english": "Heart on the Griddle",
+    "alt": "蛋白在鐵板上勾出愛心的形狀。 Egg white traces a heart on a hot griddle.",
+    "category": "日常",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "table"
+    ],
+    "tags": [
+      "美食",
+      "日常"
+    ]
+  },
+  {
+    "id": "sunset-on-the-rocks",
+    "file": "sunset-on-the-rocks-836a094a.webp",
+    "date": "2026-11-27",
+    "title": "落日岩岸",
+    "english": "Sunset on the Rocks",
+    "alt": "太陽貼近海平面，岸邊岩石映著微光。 The setting sun glints on rocks along the water.",
+    "category": "風景",
+    "width": 2400,
+    "height": 1600,
+    "highlight": 16,
+    "collections": [
+      "coast"
+    ],
+    "tags": [
+      "風景",
+      "夕陽",
+      "海岸",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "black-parasol",
+    "file": "black-parasol-21413231.webp",
+    "date": "2026-07-25",
+    "title": "黑傘",
+    "english": "Black Parasol",
+    "alt": "撐黑傘的扮演者站在展廳走道上。 A cosplayer holds a black parasol in an exhibition hall.",
+    "category": "動漫展",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "blue-on-yellow",
+    "file": "blue-on-yellow-c60c1d33.webp",
+    "date": "2026-08-02",
+    "title": "藍與黃",
+    "english": "Blue on Yellow",
+    "alt": "藍色小玩偶探出兩個黃色靠墊之間。 A blue toy peeks between two yellow cushions.",
+    "category": "靜物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "objects"
+    ],
+    "tags": [
+      "靜物"
+    ]
+  },
+  {
+    "id": "looking-up",
+    "file": "looking-up-17fee50c.webp",
+    "date": "2026-11-26",
+    "title": "抬頭",
+    "english": "Looking Up",
+    "alt": "一個人從木拱廊下仰望。 A man looks up beneath a timber archway.",
+    "category": "人物",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "coast"
+    ],
+    "tags": [
+      "人物",
+      "剪影",
+      "海岸",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "night-bend",
+    "file": "night-bend-d9ff2f60.webp",
+    "date": "2026-08-07",
+    "title": "夜彎",
+    "english": "Night Bend",
+    "alt": "車燈沿著林蔭下的彎道前進。 A car rounds a bend beneath the trees at night.",
+    "category": "風景",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "hongkong",
+      "neon",
+      "city"
+    ],
+    "tags": [
+      "風景",
+      "夜景",
+      "香港",
+      "城市",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "round-fan",
+    "file": "round-fan-f8c3b887.webp",
+    "date": "2026-07-27",
+    "title": "團扇",
+    "english": "Round Fan",
+    "alt": "紅白古裝的女子在台上舉著團扇。 A woman onstage holds a red fan against her flowing sleeves.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1347,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "舞台",
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "on-one-finger",
+    "file": "on-one-finger-11e74f63.webp",
+    "date": "2026-11-21",
+    "title": "指尖球技",
+    "english": "On One Finger",
+    "alt": "一個人用指尖頂著排球。 A player balances a volleyball on one finger.",
+    "category": "日常",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友",
+      "體育",
+      "日常"
+    ]
+  },
+  {
+    "id": "eyes-on-the-field",
+    "file": "eyes-on-the-field-bd3660e7.webp",
+    "date": "2026-07-29",
+    "title": "望向場內",
+    "english": "Eyes on the Field",
+    "alt": "穿球衣的女子側頭望向場內。 A woman in a jersey turns toward the field.",
+    "category": "人物",
+    "width": 1347,
+    "height": 2400,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友",
+      "體育"
+    ]
+  },
+  {
+    "id": "stones-in-the-stream",
+    "file": "stones-in-the-stream-50d5d68f.webp",
+    "date": "2026-09-20",
+    "title": "溪石",
+    "english": "Stones in the Stream",
+    "alt": "淺溪在庭園裡的石塊之間流過。 A shallow stream winds between garden stones.",
+    "category": "風景",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "garden"
+    ],
+    "tags": [
+      "風景",
+      "花草"
+    ]
+  },
+  {
+    "id": "at-the-table",
+    "file": "at-the-table-e791e60b.webp",
+    "date": "2026-11-26",
+    "title": "上桌",
+    "english": "At the Table",
+    "alt": "一盤紅醬海鮮義大利麵。 Shellfish and pasta in red sauce on a white plate.",
+    "category": "靜物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "table"
+    ],
+    "tags": [
+      "美食",
+      "靜物"
+    ]
+  },
+  {
+    "id": "orange-pigtails",
+    "file": "orange-pigtails-80d5ad85.webp",
+    "date": "2026-07-25",
+    "title": "橘色雙馬尾",
+    "english": "Orange Pigtails",
+    "alt": "橘髮扮演者舉起戴手套的雙手。 A cosplayer with orange pigtails lifts both gloved hands.",
+    "category": "動漫展",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "twin-moons",
+    "file": "twin-moons-2ec814a7.webp",
+    "date": "2026-08-02",
+    "title": "雙月",
+    "english": "Twin Moons",
+    "alt": "兩盞圓紙燈籠一前一後懸掛著。 Two round paper lanterns hang at different distances.",
+    "category": "靜物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "objects"
+    ],
+    "tags": [
+      "靜物"
+    ]
+  },
+  {
+    "id": "a-moment-at-the-peak",
+    "file": "a-moment-at-the-peak-f9c55413.webp",
+    "date": "2026-08-07",
+    "title": "山頂留念",
+    "english": "A Moment at the Peak",
+    "alt": "男子在城市天際線前張開雙臂。 A man spreads both arms above the city skyline.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "hongkong",
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "香港",
+      "城市",
+      "旅遊",
+      "朋友"
+    ]
+  },
+  {
+    "id": "golden-path",
+    "file": "golden-path-52a6a6e4.webp",
+    "date": "2026-11-27",
+    "title": "金色水路",
+    "english": "Golden Path",
+    "alt": "夕陽在岸邊礁石之間映出金色水光。 The setting sun casts a gold reflection between coastal rocks.",
+    "category": "風景",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "coast"
+    ],
+    "tags": [
+      "風景",
+      "夕陽",
+      "海岸",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "shared-laughter",
+    "file": "shared-laughter-45cee725.webp",
+    "date": "2026-07-24",
+    "title": "笑成一團",
+    "english": "Shared Laughter",
+    "alt": "兩個人拿著抱枕和飲料窩在沙發上笑。 Two people laugh together on a sofa.",
+    "category": "日常",
+    "width": 2400,
+    "height": 1600,
+    "highlight": 11,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友",
+      "日常"
+    ]
+  },
+  {
+    "id": "silver-wings",
+    "file": "silver-wings-ed1cd889.webp",
+    "date": "2026-07-23",
+    "title": "銀翼",
+    "english": "Silver Wings",
+    "alt": "粉紅色機甲模型在展櫃裡展開雙翼。 A pink model robot spreads its wings in a display case.",
+    "category": "動漫展",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "模型"
+    ]
+  },
+  {
+    "id": "in-the-doorway",
+    "file": "in-the-doorway-1c23d5d5.webp",
+    "date": "2026-11-26",
+    "title": "門邊暗影",
+    "english": "In the Doorway",
+    "alt": "黑衣男子在門框的明暗交界處站著。 A man in black stands between light and shadow at a doorway.",
+    "category": "人物",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "neon"
+    ],
+    "tags": [
+      "人物",
+      "夜景"
+    ]
+  },
+  {
+    "id": "a-garden-wedding",
+    "file": "a-garden-wedding-54f988a5.webp",
+    "date": "2026-09-07",
+    "title": "樹下婚紗",
+    "english": "A Garden Wedding",
+    "alt": "兩個人和一隻小狗站在草地上，白色婚紗垂落。 A couple and a small dog stand under a tree, a white bridal gown trailing on the grass.",
+    "category": "日常",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "garden"
+    ],
+    "tags": [
+      "人物",
+      "日常"
+    ]
+  },
+  {
+    "id": "clay-pot-rice",
+    "file": "clay-pot-rice-db996748.webp",
+    "date": "2026-08-07",
+    "title": "煲仔飯",
+    "english": "Clay Pot Rice",
+    "alt": "黑色砂鍋裡的米飯鋪著肉塊與蔥花。 Meat and chopped scallions top rice in a black clay pot.",
+    "category": "靜物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "hongkong",
+      "table"
+    ],
+    "tags": [
+      "香港",
+      "旅遊",
+      "美食",
+      "靜物"
+    ]
+  },
+  {
+    "id": "pointing-at-you",
+    "file": "pointing-at-you-ad0770f3.webp",
+    "date": "2026-07-25",
+    "title": "指向你",
+    "english": "Pointing at You",
+    "alt": "紅衣扮演者伸手指向觀眾。 A cosplayer in red points straight toward the viewer.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "pastel-bay",
+    "file": "pastel-bay-56358c6f.webp",
+    "date": "2026-11-27",
+    "title": "海灣暮色",
+    "english": "Pastel Bay",
+    "alt": "細長的粉色雲帶掠過海灣。 Long pink clouds stretch above the bay.",
+    "category": "風景",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "coast"
+    ],
+    "tags": [
+      "風景",
+      "夕陽",
+      "海岸",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "a-forest-meeting",
+    "file": "a-forest-meeting-3649136f.webp",
+    "date": "2026-11-23",
+    "title": "林中碰面",
+    "english": "A Forest Meeting",
+    "alt": "幾個朋友在高大的樹木之間聊天。 Friends talk among tall trees in the sunlight.",
+    "category": "日常",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "friends",
+      "garden"
+    ],
+    "tags": [
+      "人物",
+      "朋友",
+      "日常"
+    ]
+  },
+  {
+    "id": "little-blue-shark",
+    "file": "little-blue-shark-1d84bfec.webp",
+    "date": "2026-08-02",
+    "title": "小藍鯊",
+    "english": "Little Blue Shark",
+    "alt": "藍色鯊魚玩偶掛在貨架上。 A blue plush shark hangs from a display.",
+    "category": "靜物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "aquarium",
+      "objects"
+    ],
+    "tags": [
+      "旅遊",
+      "水族館",
+      "靜物"
+    ]
+  },
+  {
+    "id": "camera-in-the-dark",
+    "file": "camera-in-the-dark-e5d8a400.webp",
+    "date": "2026-08-04",
+    "title": "暗處的相機",
+    "english": "Camera in the Dark",
+    "alt": "男子雙手握著相機，燈光落在臉上。 Light catches the face of a man holding a camera in the dark.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "neon"
+    ],
+    "tags": [
+      "人物",
+      "夜景",
+      "剪影"
+    ]
+  },
+  {
+    "id": "tiny-guitarist",
+    "file": "tiny-guitarist-6a3bce3f.webp",
+    "date": "2026-07-27",
+    "title": "小小吉他手",
+    "english": "Tiny Guitarist",
+    "alt": "吉他手模型單腳站在格紋底座上。 A model guitarist balances on a checkered base.",
+    "category": "動漫展",
+    "width": 1347,
+    "height": 2400,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "音樂",
+      "吉他",
+      "動漫展",
+      "模型"
+    ]
+  },
+  {
+    "id": "night-entrance",
+    "file": "night-entrance-4c02be61.webp",
+    "date": "2026-08-07",
+    "title": "牌匾",
+    "english": "Night Entrance",
+    "alt": "夜裡的燈光照亮屋簷下的牌匾。 Lights illuminate a sign beneath dark eaves.",
+    "category": "日常",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "hongkong",
+      "neon",
+      "city"
+    ],
+    "tags": [
+      "夜景",
+      "香港",
+      "城市",
+      "旅遊",
+      "建築",
+      "日常"
+    ]
+  },
+  {
+    "id": "opening-number",
+    "file": "opening-number-03cb38e9.webp",
+    "date": "2026-08-05",
+    "title": "開場",
+    "english": "Opening Number",
+    "alt": "樂手站在弧形舞台的彩燈中。 Musicians stand on a curved stage under colored lights.",
+    "category": "舞台",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "stage"
+    ],
+    "tags": [
+      "人物",
+      "音樂",
+      "舞台"
+    ]
+  },
+  {
+    "id": "under-the-pine",
+    "file": "under-the-pine-7af37536.webp",
+    "date": "2026-09-20",
+    "title": "松下石燈",
+    "english": "Under the Pine",
+    "alt": "石燈籠立在傾斜的松樹旁。 A stone lantern stands beside a leaning pine.",
+    "category": "風景",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "garden"
+    ],
+    "tags": [
+      "風景",
+      "花草"
+    ]
+  },
+  {
+    "id": "the-next-line",
+    "file": "the-next-line-82306c89.webp",
+    "date": "2026-08-05",
+    "title": "下一句",
+    "english": "The Next Line",
+    "alt": "女歌手站在綠色燈光下的麥克風前。 A singer stands at the microphone under green light.",
+    "category": "舞台",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "stage"
+    ],
+    "tags": [
+      "人物",
+      "音樂",
+      "舞台"
+    ]
+  },
+  {
+    "id": "tea-break",
+    "file": "tea-break-da3cd0d0.webp",
+    "date": "2026-08-02",
+    "title": "午茶時分",
+    "english": "Tea Break",
+    "alt": "條紋上衣的女子在藍牆旁托腮。 A woman leans on her hand beside a blue wall.",
+    "category": "人物",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "friends",
+      "table"
+    ],
+    "tags": [
+      "人物",
+      "美食",
+      "朋友"
+    ]
+  },
+  {
+    "id": "split-in-two",
+    "file": "split-in-two-54d8eb79.webp",
+    "date": "2026-07-27",
+    "title": "黑白分界",
+    "english": "Split in Two",
+    "alt": "黑白髮色的扮演者戴著眼鏡望向鏡頭。 A bespectacled cosplayer with black and white hair faces the camera.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1347,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "meteors-3051",
+    "file": "meteors-3051-ececda1e.webp",
+    "date": "2026-12-14",
+    "title": "獨望",
+    "english": "Alone on the Ridge",
+    "alt": "一個人背對鏡頭站在山脊上，身影映著藍色的夜空。 A lone figure stands with their back to the camera, silhouetted against the blue night sky.",
+    "category": "星空",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "stars"
+    ],
+    "tags": [
+      "人物",
+      "風景",
+      "夜景",
+      "剪影",
+      "星空"
+    ]
+  },
+  {
+    "id": "a-wave-hello",
+    "file": "a-wave-hello-c905aeec.webp",
+    "date": "2026-08-07",
+    "title": "揮手",
+    "english": "A Wave Hello",
+    "alt": "戴眼鏡的男子在樓梯前抬手打招呼。 A man in glasses waves in front of a staircase.",
+    "category": "日常",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "hongkong",
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "香港",
+      "旅遊",
+      "朋友",
+      "日常"
+    ]
+  },
+  {
+    "id": "a-line-in-the-sky",
+    "file": "a-line-in-the-sky-e2aa98a8.webp",
+    "date": "2026-11-27",
+    "title": "一線晴空",
+    "english": "A Line in the Sky",
+    "alt": "一道纖細的白色航跡直上藍天。 A fine white contrail runs vertically across a blue sky.",
+    "category": "風景",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "city"
+    ],
+    "tags": [
+      "風景",
+      "城市"
+    ]
+  },
+  {
+    "id": "behind-the-camera",
+    "file": "behind-the-camera-d7d05ef9.webp",
+    "date": "2026-11-22",
+    "title": "鏡頭背後",
+    "english": "Behind the Camera",
+    "alt": "紅衣女子在綠牆前查看相機。 A woman in red checks her camera against a green wall.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友"
+    ]
+  },
+  {
+    "id": "otter-postcard",
+    "file": "otter-postcard-c8f94954.webp",
+    "date": "2026-11-26",
+    "title": "海獺明信片",
+    "english": "Otter Postcard",
+    "alt": "架上的明信片畫著兩隻海獺。 A postcard on a rack shows two sea otters.",
+    "category": "靜物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "coast",
+      "objects"
+    ],
+    "tags": [
+      "海岸",
+      "旅遊",
+      "靜物"
+    ]
+  },
+  {
+    "id": "ice-blue-armor",
+    "file": "ice-blue-armor-2b799514.webp",
+    "date": "2026-07-23",
+    "title": "冰藍裝甲",
+    "english": "Ice Blue Armor",
+    "alt": "白色機甲模型的肩甲點綴著冰藍色。 Blue accents stand out on a white robot model.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "模型"
+    ]
+  },
+  {
+    "id": "neon-tea-house",
+    "file": "neon-tea-house-8c9b979f.webp",
+    "date": "2026-08-07",
+    "title": "百寶堂",
+    "english": "Neon Tea House",
+    "alt": "紅綠霓虹的茶餐廳招牌在夜色中發亮。 A red and green neon café sign glows at night.",
+    "category": "日常",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "hongkong",
+      "neon",
+      "city"
+    ],
+    "tags": [
+      "夜景",
+      "香港",
+      "城市",
+      "旅遊",
+      "建築",
+      "日常"
+    ]
+  },
+  {
+    "id": "listening",
+    "file": "listening-9c86c48b.webp",
+    "date": "2026-11-17",
+    "title": "聽講",
+    "english": "Listening",
+    "alt": "窗前的男子轉頭看向一側。 A man turns to one side in front of a window.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友"
+    ]
+  },
+  {
+    "id": "coral-garden",
+    "file": "coral-garden-6775f2c4.webp",
+    "date": "2026-08-02",
+    "title": "珊瑚花園",
+    "english": "Coral Garden",
+    "alt": "黃尾藍魚游過發亮的珊瑚叢。 A blue fish with a yellow tail passes luminous coral.",
+    "category": "風景",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "aquarium"
+    ],
+    "tags": [
+      "風景",
+      "旅遊",
+      "水族館"
+    ]
+  },
+  {
+    "id": "beckoning",
+    "file": "beckoning-51651052.webp",
+    "date": "2026-07-27",
+    "title": "招手",
+    "english": "Beckoning",
+    "alt": "白色招財貓在陳列架上並排而坐。 White lucky cats sit on a shelf.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1346,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "at-the-desk",
+    "file": "at-the-desk-a95719a4.webp",
+    "date": "2026-10-11",
+    "title": "書桌一角",
+    "english": "At the Desk",
+    "alt": "一盞小燈照亮筆電與滑鼠。 A small lamp lights a laptop and mouse.",
+    "category": "靜物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "objects"
+    ],
+    "tags": [
+      "靜物"
+    ]
+  },
+  {
+    "id": "souvenir-street",
+    "file": "souvenir-street-eb5f604b.webp",
+    "date": "2026-11-26",
+    "title": "紀念品街",
+    "english": "Souvenir Street",
+    "alt": "街上的兩個人停在商店招牌前。 Two people pause beneath the signs of a shopping street.",
+    "category": "日常",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "city"
+    ],
+    "tags": [
+      "城市",
+      "旅遊",
+      "日常"
+    ]
+  },
+  {
+    "id": "on-the-curve",
+    "file": "on-the-curve-767d2bd3.webp",
+    "date": "2026-08-07",
+    "title": "轉角",
+    "english": "On the Curve",
+    "alt": "一個人站在混凝土旋梯的弧線中。 A man stands within the curve of a spiral staircase.",
+    "category": "人物",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "hongkong",
+      "city"
+    ],
+    "tags": [
+      "人物",
+      "香港",
+      "城市",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "on-patrol",
+    "file": "on-patrol-04d67be9.webp",
+    "date": "2026-07-25",
+    "title": "前線",
+    "english": "On Patrol",
+    "alt": "持槍的裝甲模型身後還站著另一名士兵。 A second figure stands behind an armored model soldier carrying a rifle.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "模型"
+    ]
+  },
+  {
+    "id": "on-the-steps",
+    "file": "on-the-steps-f470d1b9.webp",
+    "date": "2026-08-07",
+    "title": "拾級",
+    "english": "On the Steps",
+    "alt": "樹下的長階梯上有一名行人。 A solitary pedestrian on a long staircase beneath trees.",
+    "category": "日常",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "hongkong",
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "香港",
+      "旅遊",
+      "朋友",
+      "日常"
+    ]
+  },
+  {
+    "id": "a-corner-of-glass",
+    "file": "a-corner-of-glass-4e0f7f82.webp",
+    "date": "2026-09-29",
+    "title": "玻璃轉角",
+    "english": "A Corner of Glass",
+    "alt": "草葉上方的玻璃大樓映出藍天。 A glass building reflects blue sky above the grass.",
+    "category": "風景",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "city"
+    ],
+    "tags": [
+      "風景",
+      "城市",
+      "建築"
+    ]
+  },
+  {
+    "id": "under-a-golden-ceiling",
+    "file": "under-a-golden-ceiling-ad58e233.webp",
+    "date": "2026-06-28",
+    "title": "金色穹頂",
+    "english": "Under a Golden Ceiling",
+    "alt": "男子在金色天花板下舉杯。 A man lifts his drink beneath a curved gold ceiling.",
+    "category": "人物",
+    "width": 1800,
+    "height": 2400,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友"
+    ]
+  },
+  {
+    "id": "light-in-a-jar",
+    "file": "light-in-a-jar-023f687a.webp",
+    "date": "2026-07-29",
+    "title": "瓶中燈",
+    "english": "Light in a Jar",
+    "alt": "桌上裝著軟木塞的玻璃罐發出微光。 A jar of corks casts a soft light across the table.",
+    "category": "靜物",
+    "width": 1347,
+    "height": 2400,
+    "collections": [
+      "neon"
+    ],
+    "tags": [
+      "夜景",
+      "靜物"
+    ]
+  },
+  {
+    "id": "four-drinks",
+    "file": "four-drinks-9c6fd0ca.webp",
+    "date": "2026-11-17",
+    "title": "四杯甜",
+    "english": "Four Drinks",
+    "alt": "四杯不同顏色的飲料排在白衣女子面前。 Four colorful drinks line up in front of a woman in white.",
+    "category": "日常",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "friends",
+      "table"
+    ],
+    "tags": [
+      "人物",
+      "美食",
+      "朋友",
+      "日常"
+    ]
+  },
+  {
+    "id": "a-window-to-the-sea",
+    "file": "a-window-to-the-sea-36400fe7.webp",
+    "date": "2026-11-27",
+    "title": "海的窗口",
+    "english": "A Window to the Sea",
+    "alt": "漆黑的岩壁框出一小片淡色海平線。 Dark rock frames a pale horizon over the sea.",
+    "category": "風景",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "coast"
+    ],
+    "tags": [
+      "風景",
+      "夕陽",
+      "海岸",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "violet-spell",
+    "file": "violet-spell-6b854911.webp",
+    "date": "2026-07-25",
+    "title": "紫色魔法",
+    "english": "Violet Spell",
+    "alt": "黑帽表演者舉著法杖，伸出一隻手。 A performer in a dark hat holds a staff and reaches forward.",
+    "category": "動漫展",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "screen-light",
+    "file": "screen-light-497339a1.webp",
+    "date": "2026-11-21",
+    "title": "螢幕微光",
+    "english": "Screen Light",
+    "alt": "暗室裡的男子低頭望向手中的手機。 A man in a dim room looks down at his phone.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友"
+    ]
+  },
+  {
+    "id": "through-blue-glass",
+    "file": "through-blue-glass-7f78fe41.webp",
+    "date": "2026-08-02",
+    "title": "玻璃兩邊",
+    "english": "Through Blue Glass",
+    "alt": "戴紙帽的參觀者湊近藍色水缸。 A visitor in a paper hat peers into a blue aquarium.",
+    "category": "日常",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "aquarium"
+    ],
+    "tags": [
+      "人物",
+      "旅遊",
+      "水族館",
+      "日常"
+    ]
+  },
+  {
+    "id": "striped-facade",
+    "file": "striped-facade-d28542e2.webp",
+    "date": "2026-08-07",
+    "title": "紅白街角",
+    "english": "Striped Facade",
+    "alt": "紅白條紋的建築沿著街角轉彎。 A striped red and white building curves around a corner.",
+    "category": "風景",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "hongkong",
+      "city"
+    ],
+    "tags": [
+      "風景",
+      "香港",
+      "城市",
+      "旅遊",
+      "建築"
+    ]
+  },
+  {
+    "id": "onstage-together",
+    "file": "onstage-together-88950496.webp",
+    "date": "2026-07-27",
+    "title": "台前合影",
+    "english": "Onstage Together",
+    "alt": "兩名扮演者在深色舞台上靠在一起。 Two cosplayers lean together on a dark stage.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1347,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "舞台",
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "shoulder-to-shoulder",
+    "file": "shoulder-to-shoulder-95274ddb.webp",
+    "date": "2026-07-29",
+    "title": "靠肩",
+    "english": "Shoulder to Shoulder",
+    "alt": "女子靠著身穿深色上衣的男子微笑。 A smiling woman leans close to a man in a dark shirt.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1347,
+    "collections": [
+      "friends",
+      "neon"
+    ],
+    "tags": [
+      "人物",
+      "夜景",
+      "朋友"
+    ]
+  },
+  {
+    "id": "above-the-street",
+    "file": "above-the-street-4a32823a.webp",
+    "date": "2026-10-04",
+    "title": "高架線",
+    "english": "Above the Street",
+    "alt": "列車穿過高樓前的高架軌道。 A train passes a glass tower on elevated tracks.",
+    "category": "風景",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "city"
+    ],
+    "tags": [
+      "風景",
+      "城市",
+      "建築"
+    ]
+  },
+  {
+    "id": "coat-on-display",
+    "file": "coat-on-display-dac958ed.webp",
+    "date": "2026-08-07",
+    "title": "燈下的外套",
+    "english": "Coat on Display",
+    "alt": "一件棕色外套懸掛在暖色燈下。 An amber light falls on a brown jacket.",
+    "category": "靜物",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "hongkong",
+      "objects"
+    ],
+    "tags": [
+      "香港",
+      "旅遊",
+      "靜物"
+    ]
+  },
+  {
+    "id": "palm-avenue",
+    "file": "palm-avenue-e3cfdc4c.webp",
+    "date": "2026-11-28",
+    "title": "棕櫚大道",
+    "english": "Palm Avenue",
+    "alt": "黑衣男子靠在一排棕櫚樹旁。 A man in black leans against a palm in a long row of trees.",
+    "category": "人物",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "coast"
+    ],
+    "tags": [
+      "人物",
+      "海岸",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "outside-the-lodge",
+    "file": "outside-the-lodge-bbec0600.webp",
+    "date": "2026-11-22",
+    "title": "屋前合影",
+    "english": "Outside the Lodge",
+    "alt": "一大群人在樹木與屋舍前合照。 A large group poses by a lodge among the trees.",
+    "category": "日常",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友",
+      "日常"
+    ]
+  },
+  {
+    "id": "cat-ears",
+    "file": "cat-ears-2f1dbe0d.webp",
+    "date": "2026-07-23",
+    "title": "貓耳帽",
+    "english": "Cat Ears",
+    "alt": "戴貓耳帽的角色扮演者一手叉腰。 A cosplayer in a cat-eared hood poses with a hand on her hip.",
+    "category": "動漫展",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "meteors-3029",
+    "file": "meteors-3029-95451fde.webp",
+    "date": "2026-12-14",
+    "title": "山下萬家燈火",
+    "english": "City Lights Below",
+    "alt": "三個人影並立在山上，遠處的燈火沿地平線延伸。 Three figures stand on a hill overlooking a ribbon of city lights.",
+    "category": "星空",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "stars"
+    ],
+    "tags": [
+      "人物",
+      "風景",
+      "夜景",
+      "剪影",
+      "星空",
+      "城市"
+    ]
+  },
+  {
+    "id": "clownfish-in-formation",
+    "file": "clownfish-in-formation-ec18a080.webp",
+    "date": "2026-08-02",
+    "title": "小丑魚群",
+    "english": "Clownfish in Formation",
+    "alt": "幾尾橘白相間的小丑魚游向同一側。 Orange and white clownfish swim in formation.",
+    "category": "風景",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "aquarium"
+    ],
+    "tags": [
+      "風景",
+      "旅遊",
+      "水族館"
+    ]
+  },
+  {
+    "id": "golden-skin",
+    "file": "golden-skin-b1dff7c6.webp",
+    "date": "2026-08-07",
+    "title": "蔥香油雞",
+    "english": "Golden Skin",
+    "alt": "金黃色的切雞旁圍著翠綠蔥花。 Chopped scallions surround slices of golden chicken.",
+    "category": "靜物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "hongkong",
+      "table"
+    ],
+    "tags": [
+      "香港",
+      "旅遊",
+      "美食",
+      "靜物"
+    ]
+  },
+  {
+    "id": "in-the-glass",
+    "file": "in-the-glass-5c803ecd.webp",
+    "date": "2026-11-26",
+    "title": "櫥窗內外",
+    "english": "In the Glass",
+    "alt": "相機和人影映在陳列櫃上。 Glass reflects a photographer among display pieces.",
+    "category": "日常",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "city"
+    ],
+    "tags": [
+      "城市",
+      "旅遊",
+      "日常"
+    ]
+  },
+  {
+    "id": "looking-back-at-night",
+    "file": "looking-back-at-night-d5e70c2a.webp",
+    "date": "2026-07-29",
+    "title": "夜色回望",
+    "english": "Looking Back at Night",
+    "alt": "女子在露台欄杆前回頭。 A woman turns beside a terrace railing.",
+    "category": "人物",
+    "width": 1347,
+    "height": 2400,
+    "collections": [
+      "neon"
+    ],
+    "tags": [
+      "人物",
+      "夜景",
+      "剪影"
+    ]
+  },
+  {
+    "id": "a-raised-palm",
+    "file": "a-raised-palm-d0b9bb5c.webp",
+    "date": "2026-07-25",
+    "title": "舉掌",
+    "english": "A Raised Palm",
+    "alt": "戴著頭飾的角色扮演者在人群前舉手。 A cosplayer in an ornate headdress raises a hand above the crowd.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "across-the-lawn",
+    "file": "across-the-lawn-3bf36125.webp",
+    "date": "2026-09-29",
+    "title": "草地那端",
+    "english": "Across the Lawn",
+    "alt": "一片綠地延伸到逆光的樓群前。 A green lawn stretches toward backlit buildings.",
+    "category": "風景",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "garden"
+    ],
+    "tags": [
+      "風景"
+    ]
+  },
+  {
+    "id": "at-dusk",
+    "file": "at-dusk-92125050.webp",
+    "date": "2026-11-27",
+    "title": "暮色裡的人",
+    "english": "At Dusk",
+    "alt": "一個人站在染上橘色的草坡上。 A lone figure stands among tall grasses at dusk.",
+    "category": "人物",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "coast"
+    ],
+    "tags": [
+      "人物",
+      "剪影",
+      "夕陽",
+      "海岸",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "a-curious-look",
+    "file": "a-curious-look-3133aa35.webp",
+    "date": "2026-08-02",
+    "title": "探頭",
+    "english": "A Curious Look",
+    "alt": "黑白山羊從木柵欄間探出頭。 A black and white goat peers through wooden rails.",
+    "category": "日常",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "aquarium"
+    ],
+    "tags": [
+      "旅遊",
+      "水族館",
+      "日常"
+    ]
+  },
+  {
+    "id": "chicken-in-chili-oil",
+    "file": "chicken-in-chili-oil-b371e3b0.webp",
+    "date": "2026-08-07",
+    "title": "紅油淋雞",
+    "english": "Chicken in Chili Oil",
+    "alt": "紅油與香菜鋪在切雞上。 Chili oil and fresh herbs cover sliced chicken.",
+    "category": "靜物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "hongkong",
+      "table"
+    ],
+    "tags": [
+      "香港",
+      "旅遊",
+      "美食",
+      "靜物"
+    ]
+  },
+  {
+    "id": "roses-in-the-sun",
+    "file": "roses-in-the-sun-d02f7cd9.webp",
+    "date": "2026-09-07",
+    "title": "玫瑰向陽",
+    "english": "Roses in the Sun",
+    "alt": "粉紅玫瑰朝著晴空盛開。 Pink roses open against a clear sky.",
+    "category": "風景",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "garden"
+    ],
+    "tags": [
+      "風景",
+      "花草"
+    ]
+  },
+  {
+    "id": "elfin-gesture",
+    "file": "elfin-gesture-6a75c6d4.webp",
+    "date": "2026-07-25",
+    "title": "精靈之舞",
+    "english": "Elfin Gesture",
+    "alt": "白髮尖耳的表演者伸出雙手。 A white-haired performer in green gestures with both hands.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1347,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "at-the-sideline",
+    "file": "at-the-sideline-78cdfbe4.webp",
+    "date": "2026-07-29",
+    "title": "球場邊線",
+    "english": "At the Sideline",
+    "alt": "白色球衣的女子在球場護網前叉腰微笑。 A woman in a white jersey smiles by the netting.",
+    "category": "人物",
+    "width": 1347,
+    "height": 2400,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友",
+      "體育"
+    ]
+  },
+  {
+    "id": "last-light-on-glass",
+    "file": "last-light-on-glass-b3912122.webp",
+    "date": "2026-11-27",
+    "title": "車窗餘暉",
+    "english": "Last Light on Glass",
+    "alt": "海上的晚霞映入車窗。 A car window reflects the coastal sunset.",
+    "category": "風景",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "coast"
+    ],
+    "tags": [
+      "風景",
+      "夕陽",
+      "海岸",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "two-prints-and-a-lamp",
+    "file": "two-prints-and-a-lamp-868bdb61.webp",
+    "date": "2026-08-10",
+    "title": "燈與畫",
+    "english": "Two Prints and a Lamp",
+    "alt": "竹編吊燈旁的木牆上掛著兩幅插畫。 Two illustrations hang on a wood wall beside a woven lamp.",
+    "category": "日常",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "city",
+      "objects"
+    ],
+    "tags": [
+      "城市",
+      "日常"
+    ]
+  },
+  {
+    "id": "roast-platter",
+    "file": "roast-platter-5f48cb48.webp",
+    "date": "2026-08-07",
+    "title": "燒味",
+    "english": "Roast Platter",
+    "alt": "焦紅色的燒肉盛在白盤裡。 A white plate holds pieces of dark glazed roast meat.",
+    "category": "靜物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "hongkong",
+      "table"
+    ],
+    "tags": [
+      "香港",
+      "旅遊",
+      "美食",
+      "靜物"
+    ]
+  },
+  {
+    "id": "verticals",
+    "file": "verticals-5720a3ab.webp",
+    "date": "2026-10-04",
+    "title": "直線",
+    "english": "Verticals",
+    "alt": "玻璃大樓的直線切入藍空。 The vertical lines of a glass building meet the clear sky.",
+    "category": "風景",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "city"
+    ],
+    "tags": [
+      "風景",
+      "城市",
+      "建築"
+    ]
+  },
+  {
+    "id": "three-in-miniature",
+    "file": "three-in-miniature-8c2b6f43.webp",
+    "date": "2026-07-27",
+    "title": "三色小隊",
+    "english": "Three in Miniature",
+    "alt": "三個不同髮色的小公仔一字排開。 Three small figures with colorful hair stand in a row.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1346,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "模型"
+    ]
+  },
+  {
+    "id": "chin-in-hand",
+    "file": "chin-in-hand-d8c4c883.webp",
+    "date": "2026-08-02",
+    "title": "托腮",
+    "english": "Chin in Hand",
+    "alt": "穿條紋上衣的女子在座位上托腮微笑。 A woman in a striped top rests her cheek on her hand.",
+    "category": "人物",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "friends",
+      "table"
+    ],
+    "tags": [
+      "人物",
+      "美食",
+      "朋友"
+    ]
+  },
+  {
+    "id": "solo",
+    "file": "solo-eb8cd609.webp",
+    "date": "2026-11-16",
+    "title": "獨奏",
+    "english": "Solo",
+    "alt": "深色禮服的琴手在畫作前演奏。 A pianist in a dark dress plays in a gallery.",
+    "category": "舞台",
+    "width": 1599,
+    "height": 2400,
+    "collections": [
+      "piano"
+    ],
+    "tags": [
+      "人物",
+      "音樂",
+      "舞台",
+      "鋼琴"
+    ]
+  },
+  {
+    "id": "rabbit-in-the-hall",
+    "file": "rabbit-in-the-hall-e11d34ba.webp",
+    "date": "2026-07-29",
+    "title": "走廊裡的兔子",
+    "english": "Rabbit in the Hall",
+    "alt": "兔子吉祥物站在藍光映照的走廊。 A rabbit mascot stands in a blue-lit hallway.",
+    "category": "日常",
+    "width": 2400,
+    "height": 1347,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友",
+      "日常"
+    ]
+  },
+  {
+    "id": "wok-fried-noodles",
+    "file": "wok-fried-noodles-89cb2c55.webp",
+    "date": "2026-08-07",
+    "title": "乾炒河粉",
+    "english": "Wok-Fried Noodles",
+    "alt": "扁平的河粉與豆芽炒在一起。 Flat rice noodles are tossed with bean sprouts.",
+    "category": "靜物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "hongkong",
+      "table"
+    ],
+    "tags": [
+      "香港",
+      "旅遊",
+      "美食",
+      "靜物"
+    ]
+  },
+  {
+    "id": "peace-sign",
+    "file": "peace-sign-380e84b1.webp",
+    "date": "2026-07-22",
+    "title": "剪刀手",
+    "english": "Peace Sign",
+    "alt": "黑衣少年笑著向鏡頭比出勝利手勢。 A smiling boy holds up a peace sign.",
+    "category": "人物",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友"
+    ]
+  },
+  {
+    "id": "woodland-falls",
+    "file": "woodland-falls-f09cadb2.webp",
+    "date": "2026-09-20",
+    "title": "林下小瀑",
+    "english": "Woodland Falls",
+    "alt": "水流從樹蔭下的岩石之間落下。 A small waterfall tumbles over rocks beneath the trees.",
+    "category": "風景",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "garden"
+    ],
+    "tags": [
+      "風景",
+      "花草"
+    ]
+  },
+  {
+    "id": "orange-blossoms",
+    "file": "orange-blossoms-211d98dc.webp",
+    "date": "2026-08-06",
+    "title": "橘色花衫",
+    "english": "Orange Blossoms",
+    "alt": "身穿橘色花襯衫的男子低頭看著雙手。 A man in a bright floral shirt looks down at his hands.",
+    "category": "日常",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "table"
+    ],
+    "tags": [
+      "美食",
+      "日常"
+    ]
+  },
+  {
+    "id": "in-costume",
+    "file": "in-costume-37edb759.webp",
+    "date": "2026-07-27",
+    "title": "護短",
+    "english": "Lycoris Recoil",
+    "alt": "兩位穿著戲服的人在明亮的背景前相擁。 Two costumed figures embrace against a bright backdrop.",
+    "category": "動漫展",
+    "width": 1347,
+    "height": 2400,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "sunset-silhouette",
+    "file": "sunset-silhouette-f04587ac.webp",
+    "date": "2026-11-27",
+    "title": "夕陽剪影",
+    "english": "Sunset Silhouette",
+    "alt": "洞口旁的人影抬手面向落日。 A silhouette raises a hand beside a cave opening at sunset.",
+    "category": "人物",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "coast"
+    ],
+    "tags": [
+      "人物",
+      "風景",
+      "剪影",
+      "夕陽",
+      "海岸",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "pavilion-on-the-slope",
+    "file": "pavilion-on-the-slope-9fa21b92.webp",
+    "date": "2026-08-07",
+    "title": "山中亭",
+    "english": "Pavilion on the Slope",
+    "alt": "山坡上的觀景亭旁有纜車穿過樹林。 A tram passes through the trees near a hillside lookout.",
+    "category": "風景",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "hongkong",
+      "city"
+    ],
+    "tags": [
+      "風景",
+      "香港",
+      "城市",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "arcade",
+    "file": "arcade-01227bd2.webp",
+    "date": "2026-08-09",
+    "title": "遊戲廳",
+    "english": "Arcade",
+    "alt": "紅色霓虹燈寫著 Arcade。 Red neon spells out the word Arcade.",
+    "category": "靜物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "neon",
+      "objects"
+    ],
+    "tags": [
+      "夜景",
+      "靜物"
+    ]
+  },
+  {
+    "id": "silver-plate",
+    "file": "silver-plate-644f949f.webp",
+    "date": "2026-07-25",
+    "title": "銀甲",
+    "english": "Silver Plate",
+    "alt": "白髮扮演者穿著肩甲站在紫色光帶前。 A white-haired cosplayer wears plate armor against violet light.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "twice-the-smile",
+    "file": "twice-the-smile-c6c18849.webp",
+    "date": "2026-07-22",
+    "title": "雙倍的耶",
+    "english": "Twice the Smile",
+    "alt": "一位長者笑著舉起雙手比出勝利手勢。 A smiling woman makes two peace signs.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友"
+    ]
+  },
+  {
+    "id": "a-patch-of-blue",
+    "file": "a-patch-of-blue-be9ac50a.webp",
+    "date": "2026-08-02",
+    "title": "深藍一隅",
+    "english": "A Patch of Blue",
+    "alt": "一尾條紋小魚游過深藍的水域。 A striped fish swims through dark blue water.",
+    "category": "風景",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "aquarium"
+    ],
+    "tags": [
+      "風景",
+      "旅遊",
+      "水族館"
+    ]
+  },
+  {
+    "id": "sheathing-the-sword",
+    "file": "sheathing-the-sword-f07a69c1.webp",
+    "date": "2026-07-27",
+    "title": "收刀",
+    "english": "Sheathing the Sword",
+    "alt": "金黑盔甲的扮演者低頭握住劍柄。 A cosplayer in gold and black armor looks down at a sword.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1347,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "up-the-incline",
+    "file": "up-the-incline-1ad7d36b.webp",
+    "date": "2026-08-07",
+    "title": "山路列車",
+    "english": "Up the Incline",
+    "alt": "深綠色列車沿著斜坡接近月台。 A dark green tram approaches the platform on a steep slope.",
+    "category": "日常",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "hongkong",
+      "city"
+    ],
+    "tags": [
+      "香港",
+      "城市",
+      "旅遊",
+      "日常"
+    ]
+  },
+  {
+    "id": "on-the-ridgeline",
+    "file": "on-the-ridgeline-e67faa19.webp",
+    "date": "2026-11-27",
+    "title": "稜線上的人",
+    "english": "On the Ridgeline",
+    "alt": "幾個人影坐在岩石稜線上。 Small figures sit on a rocky ridge against clear sky.",
+    "category": "風景",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "coast"
+    ],
+    "tags": [
+      "風景",
+      "剪影",
+      "海岸",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "coffee-corner",
+    "file": "coffee-corner-cc5693cc.webp",
+    "date": "2026-08-02",
+    "title": "咖啡角",
+    "english": "Coffee Corner",
+    "alt": "咖啡機和磨豆機並排放在木台上。 A coffee machine and grinder sit on a wooden counter.",
+    "category": "靜物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "table",
+      "objects"
+    ],
+    "tags": [
+      "美食",
+      "靜物"
+    ]
+  },
+  {
+    "id": "a-little-light",
+    "file": "a-little-light-e445259f.webp",
+    "date": "2026-07-29",
+    "title": "掌心燈",
+    "english": "A Little Light",
+    "alt": "戴眼鏡的人在藍色牆前托起一盞小燈。 A man with glasses holds up a small lamp against a blue wall.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1347,
+    "collections": [
+      "neon"
+    ],
+    "tags": [
+      "人物",
+      "夜景"
+    ]
+  },
+  {
+    "id": "over-the-high-collar",
+    "file": "over-the-high-collar-a900e99a.webp",
+    "date": "2026-07-25",
+    "title": "回眸橘影",
+    "english": "Over the High Collar",
+    "alt": "橘髮扮演者從高領上方望向鏡頭。 An orange-haired cosplayer looks over a high collar.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "painted-cowboy",
+    "file": "painted-cowboy-9fa4b67a.webp",
+    "date": "2026-11-26",
+    "title": "牛仔壁畫",
+    "english": "Painted Cowboy",
+    "alt": "木牆上的牛仔圖像旁掛著一面圓牌。 A cowboy mural and a round sign share a wooden wall.",
+    "category": "日常",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "city"
+    ],
+    "tags": [
+      "城市",
+      "旅遊",
+      "日常"
+    ]
+  },
+  {
+    "id": "on-deck",
+    "file": "on-deck-a1833696.webp",
+    "date": "2026-08-08",
+    "title": "甲板晨光",
+    "english": "On Deck",
+    "alt": "身著白色上衣的男子在甲板上抱著雙臂。 A man in a white shirt folds his arms on deck.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "coast"
+    ],
+    "tags": [
+      "人物",
+      "風景",
+      "海岸",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "the-approaching-tram",
+    "file": "the-approaching-tram-fcc36b7e.webp",
+    "date": "2026-08-07",
+    "title": "纜車將至",
+    "english": "The Approaching Tram",
+    "alt": "綠色纜車沿著陡峭的軌道駛向月台。 A green tram approaches the platform on steep tracks.",
+    "category": "風景",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "hongkong",
+      "city"
+    ],
+    "tags": [
+      "風景",
+      "香港",
+      "城市",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "a-perch-above",
+    "file": "a-perch-above-2a981e95.webp",
+    "date": "2026-08-02",
+    "title": "高處的小客人",
+    "english": "A Perch Above",
+    "alt": "小小的白色玩偶站在櫃子頂端。 A tiny white toy stands on top of a cabinet.",
+    "category": "靜物",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "objects"
+    ],
+    "tags": [
+      "靜物"
+    ]
+  },
+  {
+    "id": "between-innings",
+    "file": "between-innings-675b703b.webp",
+    "date": "2026-07-29",
+    "title": "球賽中場",
+    "english": "Between Innings",
+    "alt": "看台上的觀眾轉頭望向鏡頭。 A spectator turns toward the camera beside the field.",
+    "category": "日常",
+    "width": 2400,
+    "height": 1347,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友",
+      "體育",
+      "日常"
+    ]
+  },
+  {
+    "id": "violet-stage-lights",
+    "file": "violet-stage-lights-e4e4a1c8.webp",
+    "date": "2026-07-25",
+    "title": "紫光下的側影",
+    "english": "Violet Stage Lights",
+    "alt": "紫髮扮演者歪著頭舉起法杖。 A violet-haired cosplayer tilts her head beside a raised staff.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "steam",
+    "file": "steam-593d0a28.webp",
+    "date": "2026-11-28",
+    "title": "蒸騰",
+    "english": "Steam",
+    "alt": "一疊洋蔥圈冒出白煙。 A plume of steam rises from stacked onion rings.",
+    "category": "靜物",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "table"
+    ],
+    "tags": [
+      "美食",
+      "靜物"
+    ]
+  },
+  {
+    "id": "waiting-under-streetlights",
+    "file": "waiting-under-streetlights-5780c50d.webp",
+    "date": "2026-11-26",
+    "title": "街燈下的等候",
+    "english": "Waiting Under Streetlights",
+    "alt": "黑衣男子在夜裡的街角望向一旁。 A man in black looks to one side on a lit street corner.",
+    "category": "人物",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "neon",
+      "city"
+    ],
+    "tags": [
+      "人物",
+      "夜景",
+      "城市"
+    ]
+  },
+  {
+    "id": "harbour-haze",
+    "file": "harbour-haze-252ced58.webp",
+    "date": "2026-08-07",
+    "title": "暮靄中的港灣",
+    "english": "Harbour Haze",
+    "alt": "薄霧中一座高樓矗立在港灣對岸。 A tower rises through the haze across the harbour.",
+    "category": "風景",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "hongkong",
+      "city"
+    ],
+    "tags": [
+      "風景",
+      "夕陽",
+      "香港",
+      "城市",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "red-and-blue",
+    "file": "red-and-blue-ff32e57a.webp",
+    "date": "2026-07-25",
+    "title": "紅藍相間",
+    "english": "Red and Blue",
+    "alt": "紅髮和藍髮的表演者背靠背擺姿勢。 Two performers with red and blue hair pose together.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "mountain-trio",
+    "file": "mountain-trio-3ea6f8d1.webp",
+    "date": "2026-11-22",
+    "title": "山前合照",
+    "english": "Mountain Trio",
+    "alt": "三個人在陽光下的山林前合影。 Three people pose against sunlit hills.",
+    "category": "日常",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "friends",
+      "garden"
+    ],
+    "tags": [
+      "人物",
+      "朋友",
+      "日常"
+    ]
+  },
+  {
+    "id": "breaking-the-surface",
+    "file": "breaking-the-surface-6a5a9d62.webp",
+    "date": "2026-08-06",
+    "title": "破浪",
+    "english": "Breaking the Surface",
+    "alt": "紅色小艇在海上拖出狹長的白浪。 A red boat leaves a narrow wake across the water.",
+    "category": "風景",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "coast"
+    ],
+    "tags": [
+      "風景",
+      "海岸",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "by-the-jellyfish",
+    "file": "by-the-jellyfish-e7123440.webp",
+    "date": "2026-08-02",
+    "title": "水母缸旁",
+    "english": "By the Jellyfish",
+    "alt": "戴紙帽的女子靠著水母缸托腮。 A woman in a paper hat rests her chin in her hand beside a jellyfish tank.",
+    "category": "人物",
+    "width": 1800,
+    "height": 2400,
+    "collections": [
+      "aquarium"
+    ],
+    "tags": [
+      "人物",
+      "旅遊",
+      "水族館"
+    ]
+  },
+  {
+    "id": "framed-in-gold",
+    "file": "framed-in-gold-8b198726.webp",
+    "date": "2026-07-27",
+    "title": "畫框裡的故事",
+    "english": "Framed in Gold",
+    "alt": "人物插畫嵌在華麗的立體邊框裡。 An ornate frame surrounds illustrated characters.",
+    "category": "動漫展",
+    "width": 1347,
+    "height": 2400,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "模型"
+    ]
+  },
+  {
+    "id": "white-houses",
+    "file": "white-houses-4ef4a7fe.webp",
+    "date": "2026-11-27",
+    "title": "山腳白屋",
+    "english": "White Houses",
+    "alt": "山腳的幾棟白色房子映著夕陽。 White houses catch the evening light at the foot of a hill.",
+    "category": "風景",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "coast"
+    ],
+    "tags": [
+      "風景",
+      "海岸",
+      "旅遊",
+      "建築"
+    ]
+  },
+  {
+    "id": "flare",
+    "file": "flare-917217cc.webp",
+    "date": "2026-11-28",
+    "title": "爐火",
+    "english": "Flare",
+    "alt": "廚師面前竄起橘色火焰。 An orange flame rises in front of a cook.",
+    "category": "日常",
+    "width": 1600,
+    "height": 2400,
+    "highlight": 9,
+    "collections": [
+      "table"
+    ],
+    "tags": [
+      "美食",
+      "日常"
+    ]
+  },
+  {
+    "id": "firework-red",
+    "file": "firework-red-acf6dde4.webp",
+    "date": "2026-08-07",
+    "title": "煙火紅",
+    "english": "Firework Red",
+    "alt": "紅西裝人像背後綻放著粉色煙火。 Pink fireworks fill the backdrop behind a figure in a red suit.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "hongkong"
+    ],
+    "tags": [
+      "人物",
+      "香港",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "dark-and-light",
+    "file": "dark-and-light-26af0df5.webp",
+    "date": "2026-07-25",
+    "title": "一黑一白",
+    "english": "Dark and Light",
+    "alt": "一黑一白兩套裝甲在展場並肩入鏡。 Two cosplayers stand side by side in contrasting armor.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "meteors-3116",
+    "file": "meteors-3116-4bae4417.webp",
+    "date": "2026-12-14",
+    "title": "守夜人",
+    "english": "Night Watch",
+    "alt": "一個人坐在樹叢前仰望星空，紅光照亮了臉和外套。 Red light falls across the face and jacket of a seated stargazer.",
+    "category": "星空",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "stars"
+    ],
+    "tags": [
+      "人物",
+      "風景",
+      "夜景",
+      "星空"
+    ]
+  },
+  {
+    "id": "submerged-woods",
+    "file": "submerged-woods-033b1f0a.webp",
+    "date": "2026-08-02",
+    "title": "水下樹林",
+    "english": "Submerged Woods",
+    "alt": "小魚穿梭在水下的樹枝間。 Small fish weave between submerged branches.",
+    "category": "風景",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "aquarium"
+    ],
+    "tags": [
+      "風景",
+      "旅遊",
+      "水族館"
+    ]
+  },
+  {
+    "id": "hands-in-his-hair",
+    "file": "hands-in-his-hair-8c08b01a.webp",
+    "date": "2026-07-29",
+    "title": "揉髮",
+    "english": "Hands in His Hair",
+    "alt": "霓虹下的男子雙手撥著頭髮。 A man runs both hands through his hair in neon light.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1347,
+    "collections": [
+      "neon"
+    ],
+    "tags": [
+      "人物",
+      "夜景"
+    ]
+  },
+  {
+    "id": "city-traffic",
+    "file": "city-traffic-122e79db.webp",
+    "date": "2026-08-07",
+    "title": "巷口車潮",
+    "english": "City Traffic",
+    "alt": "高樓之間的街道擠滿車輛。 Traffic fills a narrow street between high-rises.",
+    "category": "日常",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "hongkong",
+      "city"
+    ],
+    "tags": [
+      "香港",
+      "城市",
+      "旅遊",
+      "日常"
+    ]
+  },
+  {
+    "id": "wing-joints",
+    "file": "wing-joints-5c7bfaba.webp",
+    "date": "2026-10-15",
+    "title": "翼骨",
+    "english": "Wing Joints",
+    "alt": "紫色羽翼在金色模型背後交會。 Purple wings meet at the back of a gold model.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "模型"
+    ]
+  },
+  {
+    "id": "on-the-books",
+    "file": "on-the-books-5dbcff4e.webp",
+    "date": "2026-08-02",
+    "title": "幾點了",
+    "english": "On the Books",
+    "alt": "黑色鬧鐘放在一疊白色書本上。 A black alarm clock rests on a stack of pale books.",
+    "category": "靜物",
+    "width": 1600,
+    "height": 2400,
+    "highlight": 15,
+    "collections": [
+      "objects"
+    ],
+    "tags": [
+      "靜物"
+    ]
+  },
+  {
+    "id": "under-the-neon-sign",
+    "file": "under-the-neon-sign-c7787dec.webp",
+    "date": "2026-06-28",
+    "title": "霓虹招牌",
+    "english": "Under the Neon Sign",
+    "alt": "黑衣男子在橘紅色招牌旁微笑。 A man in black smiles beside a glowing orange sign.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1800,
+    "collections": [
+      "friends",
+      "city"
+    ],
+    "tags": [
+      "人物",
+      "城市",
+      "朋友"
+    ]
+  },
+  {
+    "id": "the-garden-crossing",
+    "file": "the-garden-crossing-562ff102.webp",
+    "date": "2026-09-20",
+    "title": "曲橋與池塘",
+    "english": "The Garden Crossing",
+    "alt": "小橋穿過垂柳下的池塘通往木屋。 A walkway crosses the pond beside a wooden pavilion.",
+    "category": "風景",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "garden"
+    ],
+    "tags": [
+      "風景",
+      "花草",
+      "建築"
+    ]
+  },
+  {
+    "id": "clam-pasta",
+    "file": "clam-pasta-430ecce9.webp",
+    "date": "2026-11-26",
+    "title": "海味",
+    "english": "Clam Pasta",
+    "alt": "白盤中的義大利麵拌著蛤蜊和香草。 Clams and herbs top a plate of pasta.",
+    "category": "靜物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "table"
+    ],
+    "tags": [
+      "美食",
+      "靜物"
+    ]
+  },
+  {
+    "id": "at-the-crossing",
+    "file": "at-the-crossing-13cf328b.webp",
+    "date": "2026-08-07",
+    "title": "傘下",
+    "english": "At the Crossing",
+    "alt": "行人在街口撐起淺色的傘。 A pedestrian holds a pale umbrella at an intersection.",
+    "category": "日常",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "hongkong",
+      "city"
+    ],
+    "tags": [
+      "香港",
+      "城市",
+      "旅遊",
+      "日常"
+    ]
+  },
+  {
+    "id": "a-ballpark-portrait",
+    "file": "a-ballpark-portrait-89ee3cd4.webp",
+    "date": "2026-07-29",
+    "title": "球場留影",
+    "english": "A Ballpark Portrait",
+    "alt": "穿深色印花上衣的男子站在球場前。 A man in a patterned shirt stands beside the field.",
+    "category": "人物",
+    "width": 1347,
+    "height": 2400,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友",
+      "體育"
+    ]
+  },
+  {
+    "id": "folding-fans",
+    "file": "folding-fans-158cfce6.webp",
+    "date": "2026-07-25",
+    "title": "摺扇",
+    "english": "Folding Fans",
+    "alt": "兩位穿戲服的人在樹下手持摺扇。 Two costumed figures hold folding fans under a tree.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "free-floating",
+    "file": "free-floating-bd075cb2.webp",
+    "date": "2026-08-02",
+    "title": "漂游",
+    "english": "Free Floating",
+    "alt": "幾隻紫色水母漂浮在藍光裡。 Purple jellyfish drift in blue light.",
+    "category": "風景",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "aquarium"
+    ],
+    "tags": [
+      "風景",
+      "旅遊",
+      "水族館"
+    ]
+  },
+  {
+    "id": "a-shared-joke",
+    "file": "a-shared-joke-225684a0.webp",
+    "date": "2026-11-17",
+    "title": "聊到笑",
+    "english": "A Shared Joke",
+    "alt": "兩名女子面對面笑著說話。 Two women share a laugh face to face.",
+    "category": "日常",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友",
+      "日常"
+    ]
+  },
+  {
+    "id": "dressed-in-black",
+    "file": "dressed-in-black-34f54546.webp",
+    "date": "2026-07-25",
+    "title": "黑衣",
+    "english": "Dressed in Black",
+    "alt": "黑衣表演者站在淺色布景前。 A performer in dark robes poses against a pale backdrop.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "pink-horizon",
+    "file": "pink-horizon-5a578fc2.webp",
+    "date": "2026-11-26",
+    "title": "粉色海平線",
+    "english": "Pink Horizon",
+    "alt": "灰色連帽衫的男子身後是粉紫色海面。 A pink horizon stretches behind a man in a gray hoodie.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "coast"
+    ],
+    "tags": [
+      "人物",
+      "夕陽",
+      "海岸",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "streaks-of-pink",
+    "file": "streaks-of-pink-a8673172.webp",
+    "date": "2026-11-27",
+    "title": "雲的筆觸",
+    "english": "Streaks of Pink",
+    "alt": "粉紅色的雲從海面上方斜掠而過。 Pink clouds sweep diagonally over a dark coastline.",
+    "category": "風景",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "coast"
+    ],
+    "tags": [
+      "風景",
+      "夕陽",
+      "海岸",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "long-shadows",
+    "file": "long-shadows-4112b583.webp",
+    "date": "2026-11-28",
+    "title": "長影",
+    "english": "Long Shadows",
+    "alt": "斜陽把滑板少年的影子拉長。 A skateboarder casts a long shadow on the concrete.",
+    "category": "日常",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "coast",
+      "city"
+    ],
+    "tags": [
+      "人物",
+      "海岸",
+      "城市",
+      "旅遊",
+      "日常"
+    ]
+  },
+  {
+    "id": "a-shelf-of-characters",
+    "file": "a-shelf-of-characters-e1d3e641.webp",
+    "date": "2026-08-07",
+    "title": "群像",
+    "english": "A Shelf of Characters",
+    "alt": "色彩各異的人物模型佈滿展架。 Rows of character figures crowd a display shelf.",
+    "category": "動漫展",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "hongkong",
+      "anime"
+    ],
+    "tags": [
+      "香港",
+      "旅遊",
+      "動漫展",
+      "模型"
+    ]
+  },
+  {
+    "id": "a-cup-in-hand",
+    "file": "a-cup-in-hand-aabdf16d.webp",
+    "date": "2026-08-02",
+    "title": "手裡的杯子",
+    "english": "A Cup in Hand",
+    "alt": "女子在咖啡桌前捧著灰色杯子。 A woman holds a gray cup at a café table.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "friends",
+      "table"
+    ],
+    "tags": [
+      "人物",
+      "美食",
+      "朋友"
+    ]
+  },
+  {
+    "id": "meteors-3063",
+    "file": "meteors-3063-a617ef10.webp",
+    "date": "2026-12-14",
+    "title": "山谷星河",
+    "english": "A Sky Between the Hills",
+    "alt": "山谷兩側的樹影框住滿天星斗，天際泛著微光。 Dark trees frame a field of stars above the faint glow of the valley.",
+    "category": "星空",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "stars"
+    ],
+    "tags": [
+      "風景",
+      "夜景",
+      "星空"
+    ]
+  },
+  {
+    "id": "layers-of-hills",
+    "file": "layers-of-hills-a9dbd0bd.webp",
+    "date": "2026-11-22",
+    "title": "眺望群山",
+    "english": "Layers of Hills",
+    "alt": "兩個背影面向遠處層疊的群山。 Two figures look out across layers of hills.",
+    "category": "風景",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "friends",
+      "garden"
+    ],
+    "tags": [
+      "人物",
+      "風景",
+      "旅遊",
+      "朋友"
+    ]
+  },
+  {
+    "id": "night-walk",
+    "file": "night-walk-811a58da.webp",
+    "date": "2026-08-04",
+    "title": "夜行",
+    "english": "Night Walk",
+    "alt": "路燈下幾個人走過斑馬線。 A group crosses a street under purple light.",
+    "category": "日常",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "neon",
+      "city"
+    ],
+    "tags": [
+      "夜景",
+      "城市",
+      "日常"
+    ]
+  },
+  {
+    "id": "red-inscription",
+    "file": "red-inscription-e99d7076.webp",
+    "date": "2026-07-25",
+    "title": "岩上赤字",
+    "english": "Red Inscription",
+    "alt": "展場的深色岩石道具上寫著鮮紅大字。 Red lettering runs down a dark prop rock at the convention.",
+    "category": "動漫展",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展"
+    ]
+  },
+  {
+    "id": "between-the-trees",
+    "file": "between-the-trees-7d1823c1.webp",
+    "date": "2026-09-29",
+    "title": "樹幹之間",
+    "english": "Between the Trees",
+    "alt": "剝落的樹皮框住樹後的一角建築。 Peeling tree trunks frame a glimpse of a building.",
+    "category": "風景",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "garden"
+    ],
+    "tags": [
+      "風景",
+      "花草"
+    ]
+  },
+  {
+    "id": "red-steps",
+    "file": "red-steps-0e13215c.webp",
+    "date": "2026-11-26",
+    "title": "紅階",
+    "english": "Red Steps",
+    "alt": "綠外套的女子坐在紅磚樓梯上微笑。 A woman in green smiles on red steps.",
+    "category": "人物",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友"
+    ]
+  },
+  {
+    "id": "front-window",
+    "file": "front-window-2c5f6df8.webp",
+    "date": "2026-08-07",
+    "title": "前窗",
+    "english": "Front Window",
+    "alt": "從乘客肩頭之間望見前方的纜車。 A tram comes into view between passengers’ shoulders.",
+    "category": "日常",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "hongkong",
+      "city"
+    ],
+    "tags": [
+      "香港",
+      "城市",
+      "旅遊",
+      "日常"
+    ]
+  },
+  {
+    "id": "close-quarters",
+    "file": "close-quarters-c2504c74.webp",
+    "date": "2026-07-23",
+    "title": "近身",
+    "english": "Close Quarters",
+    "alt": "銀粉色機甲的手臂伸向鏡頭。 A silver and pink robot reaches toward the lens.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "模型"
+    ]
+  },
+  {
+    "id": "glazed-clay",
+    "file": "glazed-clay-dee9cfec.webp",
+    "date": "2026-08-02",
+    "title": "瓷與葉",
+    "english": "Glazed Clay",
+    "alt": "陶罐旁的小綠葉映著窗光。 A small sprig catches the light beside a glazed pot.",
+    "category": "靜物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "objects"
+    ],
+    "tags": [
+      "靜物"
+    ]
+  },
+  {
+    "id": "a-smile-by-the-window",
+    "file": "a-smile-by-the-window-e4e0a3f3.webp",
+    "date": "2026-07-27",
+    "title": "窗邊的笑",
+    "english": "A Smile by the Window",
+    "alt": "花衣長者在窗邊比出兩個勝利手勢。 An older woman flashes two peace signs by a window.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1347,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友"
+    ]
+  },
+  {
+    "id": "before-we-go",
+    "file": "before-we-go-93c3b0e0.webp",
+    "date": "2026-07-29",
+    "title": "散場前",
+    "english": "Before We Go",
+    "alt": "三個朋友站在場館走廊裡擺姿勢。 Three friends pose in a stadium corridor.",
+    "category": "日常",
+    "width": 2400,
+    "height": 1347,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友",
+      "體育",
+      "日常"
+    ]
+  },
+  {
+    "id": "electric",
+    "file": "electric-c30ee9c1.webp",
+    "date": "2026-08-06",
+    "title": "電吉他",
+    "english": "Electric",
+    "alt": "吉他手身後亮著彩色線條。 Bright colored lines glow behind a guitarist.",
+    "category": "舞台",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "stage"
+    ],
+    "tags": [
+      "人物",
+      "音樂",
+      "舞台",
+      "吉他"
+    ]
+  },
+  {
+    "id": "small-figures-in-color",
+    "file": "small-figures-in-color-c338de1b.webp",
+    "date": "2026-07-25",
+    "title": "彩筆雙人",
+    "english": "Small Figures in Color",
+    "alt": "橘髮與藍髮的小人物畫在牆上。 Two tiny figures with orange and blue hair are drawn on a wall.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展"
+    ]
+  },
+  {
+    "id": "on-the-sand",
+    "file": "on-the-sand-341285b8.webp",
+    "date": "2026-08-02",
+    "title": "沙上的海星",
+    "english": "On the Sand",
+    "alt": "一隻厚實的褐色海星伏在白沙上。 A thick brown sea star rests on white sand.",
+    "category": "風景",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "aquarium"
+    ],
+    "tags": [
+      "風景",
+      "旅遊",
+      "水族館"
+    ]
+  },
+  {
+    "id": "autumn-color",
+    "file": "autumn-color-a397e430.webp",
+    "date": "2026-11-23",
+    "title": "秋色",
+    "english": "Autumn Color",
+    "alt": "紅葉下的黑衣男子。 A man in black beneath autumn leaves.",
+    "category": "人物",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "friends",
+      "garden"
+    ],
+    "tags": [
+      "人物",
+      "朋友"
+    ]
+  },
+  {
+    "id": "dinner-at-home",
+    "file": "dinner-at-home-4960170f.webp",
+    "date": "2026-07-24",
+    "title": "飯桌前",
+    "english": "Dinner at Home",
+    "alt": "男子端著花碗低頭吃飯。 A man eats from a patterned bowl at the table.",
+    "category": "日常",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "friends",
+      "table"
+    ],
+    "tags": [
+      "人物",
+      "美食",
+      "朋友",
+      "日常"
+    ]
+  },
+  {
+    "id": "white-arches",
+    "file": "white-arches-55903017.webp",
+    "date": "2026-11-27",
+    "title": "白牆",
+    "english": "White Arches",
+    "alt": "陽光下的人影與白色拱門。 A man stands by white arches in sunlight.",
+    "category": "人物",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "city"
+    ],
+    "tags": [
+      "人物",
+      "城市",
+      "旅遊",
+      "建築"
+    ]
+  },
+  {
+    "id": "wings-by-lamplight",
+    "file": "wings-by-lamplight-67029a14.webp",
+    "date": "2026-10-15",
+    "title": "燈下展翼",
+    "english": "Wings by Lamplight",
+    "alt": "檯燈下的機甲模型張開紫色翅膀。 A winged model spreads purple wings under a desk lamp.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "模型"
+    ]
+  },
+  {
+    "id": "porch-light",
+    "file": "porch-light-5374816f.webp",
+    "date": "2026-11-26",
+    "title": "暖光門廊",
+    "english": "Porch Light",
+    "alt": "男子倚著橘色牆邊的欄杆微笑。 A man leans on a railing beside an orange wall.",
+    "category": "人物",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "neon"
+    ],
+    "tags": [
+      "人物",
+      "夜景"
+    ]
+  },
+  {
+    "id": "before-closing",
+    "file": "before-closing-9b0d6c51.webp",
+    "date": "2026-07-29",
+    "title": "打烊之前",
+    "english": "Before Closing",
+    "alt": "藍色和紅色的燈照亮空座位。 Blue and red lights spill over empty seats.",
+    "category": "日常",
+    "width": 2400,
+    "height": 1347,
+    "collections": [
+      "neon"
+    ],
+    "tags": [
+      "夜景",
+      "日常"
+    ]
+  },
+  {
+    "id": "a-downward-glance",
+    "file": "a-downward-glance-293893da.webp",
+    "date": "2026-07-25",
+    "title": "扇下低眉",
+    "english": "A Downward Glance",
+    "alt": "金色髮飾下的女子低頭看著紅扇。 A woman with gold hair ornaments looks down at a red fan.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "around-the-table",
+    "file": "around-the-table-26722a55.webp",
+    "date": "2026-11-17",
+    "title": "桌邊閒聊",
+    "english": "Around the Table",
+    "alt": "三個朋友在桌旁聊天。 Three friends chat around a table.",
+    "category": "日常",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友",
+      "日常"
+    ]
+  },
+  {
+    "id": "holiday-ride",
+    "file": "holiday-ride-47bb32c2.webp",
+    "date": "2026-11-23",
+    "title": "聖誕快車",
+    "english": "Holiday Ride",
+    "alt": "一個人坐在聖誕樹旁的紅色車廂裡。 A man sits in a red carriage beside a Christmas tree.",
+    "category": "人物",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友"
+    ]
+  },
+  {
+    "id": "neon-wall",
+    "file": "neon-wall-b15f5bd4.webp",
+    "date": "2026-08-07",
+    "title": "霓虹牆",
+    "english": "Neon Wall",
+    "alt": "各色霓虹圖案掛滿店面。 Multicolored neon shapes fill a storefront.",
+    "category": "日常",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "hongkong",
+      "neon",
+      "city"
+    ],
+    "tags": [
+      "夜景",
+      "香港",
+      "城市",
+      "旅遊",
+      "日常"
+    ]
+  },
+  {
+    "id": "across-the-tank",
+    "file": "across-the-tank-0fe879b1.webp",
+    "date": "2026-08-02",
+    "title": "隔著一層水",
+    "english": "Across the Tank",
+    "alt": "條紋上衣的女子靠近玻璃拍照。 A woman in stripes leans toward the glass to take a photo.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "aquarium"
+    ],
+    "tags": [
+      "人物",
+      "旅遊",
+      "水族館"
+    ]
+  },
+  {
+    "id": "in-miniature",
+    "file": "in-miniature-3e6ee65b.webp",
+    "date": "2026-07-23",
+    "title": "機甲",
+    "english": "In Miniature",
+    "alt": "機器人模型在玻璃櫃中舉起長刀。 A model robot raises a blade in a glass case.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "模型"
+    ]
+  },
+  {
+    "id": "after-dark-at-the-bar",
+    "file": "after-dark-at-the-bar-9322401d.webp",
+    "date": "2026-07-29",
+    "title": "吧台夜色",
+    "english": "After Dark at the Bar",
+    "alt": "紅色燈光照亮一排吧台座位。 Red light runs along a row of bar seats.",
+    "category": "日常",
+    "width": 2400,
+    "height": 1347,
+    "collections": [
+      "neon"
+    ],
+    "tags": [
+      "夜景",
+      "日常"
+    ]
+  },
+  {
+    "id": "seaside-shades",
+    "file": "seaside-shades-46e7f928.webp",
+    "date": "2026-11-26",
+    "title": "海邊的墨鏡",
+    "english": "Seaside Shades",
+    "alt": "戴墨鏡的男子坐在海邊的樹樁上。 A man in sunglasses sits on a stump above the beach.",
+    "category": "人物",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "coast"
+    ],
+    "tags": [
+      "人物",
+      "海岸",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "closing-time",
+    "file": "closing-time-f40fb663.webp",
+    "date": "2026-08-14",
+    "title": "小店打烊",
+    "english": "Closing Time",
+    "alt": "小人偶在暖色的迷你吧檯後探頭。 A miniature figure peers over a warmly lit counter.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "anime",
+      "objects"
+    ],
+    "tags": [
+      "動漫展",
+      "模型"
+    ]
+  },
+  {
+    "id": "beneath-the-wave",
+    "file": "beneath-the-wave-31d1d645.webp",
+    "date": "2026-08-02",
+    "title": "浪頂",
+    "english": "Beneath the Wave",
+    "alt": "兩人仰頭看水流湧過隧道頂端。 Two visitors watch water rush over the aquarium tunnel.",
+    "category": "日常",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "aquarium"
+    ],
+    "tags": [
+      "人物",
+      "旅遊",
+      "水族館",
+      "日常"
+    ]
+  },
+  {
+    "id": "elven-ears",
+    "file": "elven-ears-c04101ad.webp",
+    "date": "2026-07-25",
+    "title": "精靈耳",
+    "english": "Elven Ears",
+    "alt": "金髮扮演者抬手輕觸尖耳。 A blond cosplayer raises a hand to a pointed ear.",
+    "category": "動漫展",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "on-the-steps-together",
+    "file": "on-the-steps-together-f92be6b8.webp",
+    "date": "2026-08-07",
+    "title": "並坐",
+    "english": "On the Steps Together",
+    "alt": "兩個人坐在階梯上望向鏡頭。 Two people sit on steps facing the camera.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "hongkong",
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "香港",
+      "旅遊",
+      "朋友"
+    ]
+  },
+  {
+    "id": "on-the-sketch-wall",
+    "file": "on-the-sketch-wall-a6b42df9.webp",
+    "date": "2026-07-25",
+    "title": "牆上速寫",
+    "english": "On the Sketch Wall",
+    "alt": "棕色線條勾勒出漫畫人物的面孔。 Brown pen strokes outline a manga portrait.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展"
+    ]
+  },
+  {
+    "id": "one-red-light",
+    "file": "one-red-light-054feac7.webp",
+    "date": "2026-12-14",
+    "title": "一點紅",
+    "english": "One Red Light",
+    "alt": "三個人站在星空下，身前亮著紅光。 Three figures gather around a red light under the stars.",
+    "category": "星空",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "stars",
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "風景",
+      "夜景",
+      "剪影",
+      "星空",
+      "朋友"
+    ]
+  },
+  {
+    "id": "by-the-backstop",
+    "file": "by-the-backstop-7a65492e.webp",
+    "date": "2026-07-29",
+    "title": "看台上的白衣",
+    "english": "By the Backstop",
+    "alt": "白衣男子交叉雙臂抬頭微笑。 A man in white folds his arms and looks up with a smile.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1347,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友",
+      "體育"
+    ]
+  },
+  {
+    "id": "mask-on-a-chair",
+    "file": "mask-on-a-chair-4f60e3f5.webp",
+    "date": "2026-08-07",
+    "title": "椅上的面具",
+    "english": "Mask on a Chair",
+    "alt": "綠背心的人物模型坐著手持面具。 A seated figure in a green vest holds a mask.",
+    "category": "動漫展",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "hongkong",
+      "anime"
+    ],
+    "tags": [
+      "香港",
+      "旅遊",
+      "動漫展",
+      "模型"
+    ]
+  },
+  {
+    "id": "three-under-the-stars",
+    "file": "three-under-the-stars-b3145659.webp",
+    "date": "2026-12-14",
+    "title": "星下三人",
+    "english": "Three Under the Stars",
+    "alt": "三個人的剪影映在深藍色星空下。 Three silhouettes stand against a dark blue sky full of stars.",
+    "category": "星空",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "stars",
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "風景",
+      "夜景",
+      "剪影",
+      "星空",
+      "朋友"
+    ]
+  },
+  {
+    "id": "in-focus",
+    "file": "in-focus-27a903f9.webp",
+    "date": "2026-11-17",
+    "title": "專注",
+    "english": "In Focus",
+    "alt": "戴眼鏡的女子望著螢幕，耳機掛在頸間。 A woman with headphones around her neck studies a screen.",
+    "category": "人物",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友"
+    ]
+  },
+  {
+    "id": "silk-and-a-round-fan",
+    "file": "silk-and-a-round-fan-deafa38a.webp",
+    "date": "2026-07-25",
+    "title": "紅裳與團扇",
+    "english": "Silk and a Round Fan",
+    "alt": "紅白長裙的扮演者將圓扇舉到臉旁。 A cosplayer in red and white holds a round fan beside her face.",
+    "category": "動漫展",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "fox-mask",
+    "file": "fox-mask-5d105e5d.webp",
+    "date": "2026-07-27",
+    "title": "狐面",
+    "english": "Fox Mask",
+    "alt": "戴狐面的人偶肩上扛著刀。 A masked figurine rests a sword across its shoulders.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1347,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "模型"
+    ]
+  },
+  {
+    "id": "red-cap-at-night",
+    "file": "red-cap-at-night-4e674807.webp",
+    "date": "2026-07-29",
+    "title": "紅帽夜坐",
+    "english": "Red Cap at Night",
+    "alt": "反戴紅帽的男子在戶外座椅前坐著。 A man in a backward red cap sits on a terrace.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1347,
+    "collections": [
+      "friends",
+      "neon"
+    ],
+    "tags": [
+      "人物",
+      "夜景",
+      "朋友"
+    ]
+  },
+  {
+    "id": "the-wizard-hat",
+    "file": "the-wizard-hat-6e3a2b2e.webp",
+    "date": "2026-07-25",
+    "title": "巫師帽",
+    "english": "The Wizard Hat",
+    "alt": "戴黑色寬帽的扮演者手持長杖。 A cosplayer in a wide black hat holds a staff.",
+    "category": "動漫展",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "first-blossoms",
+    "file": "first-blossoms-a4db732d.webp",
+    "date": "2026-08-10",
+    "title": "初櫻",
+    "english": "First Blossoms",
+    "alt": "兩盞方燈照亮了窗邊的餐桌。 Two square lanterns illuminate a table by a window.",
+    "category": "日常",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "city"
+    ],
+    "tags": [
+      "城市",
+      "花草",
+      "日常"
+    ]
+  },
+  {
+    "id": "camera-in-the-mirror",
+    "file": "camera-in-the-mirror-5c5a0edf.webp",
+    "date": "2026-08-04",
+    "title": "鏡中自拍",
+    "english": "Camera in the Mirror",
+    "alt": "男子將相機舉到眼前拍下倒影。 A man raises a camera to photograph his reflection.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "neon",
+      "objects"
+    ],
+    "tags": [
+      "人物",
+      "夜景"
+    ]
+  },
+  {
+    "id": "little-elf",
+    "file": "little-elf-820efdef.webp",
+    "date": "2026-07-25",
+    "title": "小精靈",
+    "english": "Little Elf",
+    "alt": "白色雙馬尾的扮演者在暗處托著下巴。 A cosplayer with white pigtails rests her chin on one hand.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1347,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "a-spot-of-blue",
+    "file": "a-spot-of-blue-d2c78589.webp",
+    "date": "2026-08-02",
+    "title": "林中寶石",
+    "english": "A Spot of Blue",
+    "alt": "一隻藍色小蛙棲在深色樹幹上。 A tiny blue frog perches on a dark log.",
+    "category": "風景",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "aquarium"
+    ],
+    "tags": [
+      "風景",
+      "旅遊",
+      "水族館"
+    ]
+  },
+  {
+    "id": "high-above-town",
+    "file": "high-above-town-175d09ae.webp",
+    "date": "2026-08-07",
+    "title": "城市高處",
+    "english": "High Above Town",
+    "alt": "戴眼鏡的男子雙臂交叉站在觀景台上。 A man with glasses folds his arms on a viewing deck.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "hongkong",
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "香港",
+      "城市",
+      "旅遊",
+      "朋友"
+    ]
+  },
+  {
+    "id": "out-to-sea-36c3c",
+    "file": "out-to-sea-36c3c-9f7caeb5.webp",
+    "date": "2026-11-26",
+    "title": "海的方向",
+    "english": "Out to Sea",
+    "alt": "男子站在樹樁上伸手指向海面。 A man on a tree stump points toward the sea.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "coast"
+    ],
+    "tags": [
+      "人物",
+      "海岸",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "daruma",
+    "file": "daruma-4cee45a8.webp",
+    "date": "2026-08-10",
+    "title": "達摩",
+    "english": "Daruma",
+    "alt": "橘色達摩坐在紅墊子上。 An orange daruma doll rests on a red cushion.",
+    "category": "靜物",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "objects"
+    ],
+    "tags": [
+      "靜物"
+    ]
+  },
+  {
+    "id": "a-toast",
+    "file": "a-toast-3dd97351.webp",
+    "date": "2026-08-08",
+    "title": "敬一杯",
+    "english": "A Toast",
+    "alt": "男子坐在花紋扶手椅裡舉杯微笑。 A man raises a glass from a patterned armchair.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "friends",
+      "table"
+    ],
+    "tags": [
+      "人物",
+      "美食",
+      "朋友"
+    ]
+  },
+  {
+    "id": "among-the-pines",
+    "file": "among-the-pines-c63255de.webp",
+    "date": "2026-11-23",
+    "title": "林間合照",
+    "english": "Among the Pines",
+    "alt": "一群人在陽光穿透的樹林裡合影。 A group poses beneath tall sunlit trees.",
+    "category": "日常",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "friends",
+      "garden"
+    ],
+    "tags": [
+      "人物",
+      "朋友",
+      "日常"
+    ]
+  },
+  {
+    "id": "coastal-grasses",
+    "file": "coastal-grasses-572a367b.webp",
+    "date": "2026-11-28",
+    "title": "海風與蘆葦",
+    "english": "Coastal Grasses",
+    "alt": "戴墨鏡的男子站在碼頭前的草叢旁。 A man in sunglasses stands among grasses in front of a pier.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "coast"
+    ],
+    "tags": [
+      "人物",
+      "海岸",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "beyond-the-pose",
+    "file": "beyond-the-pose-bc38fd5d.webp",
+    "date": "2026-08-07",
+    "title": "合照之外",
+    "english": "Beyond the Pose",
+    "alt": "戴眼鏡的男子在展場燈光下大笑。 A man in glasses laughs under the exhibition lights.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "hongkong",
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "香港",
+      "旅遊",
+      "朋友"
+    ]
+  },
+  {
+    "id": "five-together",
+    "file": "five-together-36c8ad81.webp",
+    "date": "2026-07-29",
+    "title": "五人同行",
+    "english": "Five Together",
+    "alt": "五個人在發亮的綠牆前並肩坐著。 Five friends sit together against a glowing green wall.",
+    "category": "日常",
+    "width": 2400,
+    "height": 1347,
+    "collections": [
+      "friends",
+      "neon"
+    ],
+    "tags": [
+      "人物",
+      "夜景",
+      "朋友",
+      "日常"
+    ]
+  },
+  {
+    "id": "shading-his-eyes",
+    "file": "shading-his-eyes-85a24ea9.webp",
+    "date": "2026-11-26",
+    "title": "遮陽",
+    "english": "Shading His Eyes",
+    "alt": "男子站在海灘上方抬手遮住陽光。 A man shields his eyes above the beach.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "coast"
+    ],
+    "tags": [
+      "人物",
+      "海岸",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "deck-chairs",
+    "file": "deck-chairs-0a91f41b.webp",
+    "date": "2026-08-08",
+    "title": "甲板陽光",
+    "english": "Deck Chairs",
+    "alt": "白衣男子站在甲板上一排躺椅旁。 A man in white stands beside a row of deck chairs.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "coast"
+    ],
+    "tags": [
+      "人物",
+      "海岸",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "meteors-3090",
+    "file": "meteors-3090-0a8283db.webp",
+    "date": "2026-12-14",
+    "title": "一瞬",
+    "english": "A Passing Streak",
+    "alt": "深藍色的星空左側掠過一道淡淡的光痕。 A faint diagonal streak cuts across the left side of a deep blue star field.",
+    "category": "星空",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "stars"
+    ],
+    "tags": [
+      "風景",
+      "夜景",
+      "星空"
+    ]
+  },
+  {
+    "id": "pointing-from-the-cave",
+    "file": "pointing-from-the-cave-7e7d2764.webp",
+    "date": "2026-11-27",
+    "title": "向海一指",
+    "english": "Pointing from the Cave",
+    "alt": "洞口的人影伸手指向海面。 A figure in a cave entrance points out over the water.",
+    "category": "人物",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "coast"
+    ],
+    "tags": [
+      "人物",
+      "風景",
+      "剪影",
+      "夕陽",
+      "海岸",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "ring-of-light",
+    "file": "ring-of-light-97bfdaa6.webp",
+    "date": "2026-08-04",
+    "title": "一圈光",
+    "english": "Ring of Light",
+    "alt": "男子站在黑暗中一圈弧形光線後方。 A man stands behind a curve of light in the dark.",
+    "category": "人物",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "neon"
+    ],
+    "tags": [
+      "人物",
+      "夜景",
+      "剪影"
+    ]
+  },
+  {
+    "id": "under-a-streetlamp",
+    "file": "under-a-streetlamp-7b92c47a.webp",
+    "date": "2026-10-04",
+    "title": "燈下",
+    "english": "Under a Streetlamp",
+    "alt": "一個人倚在黃光照亮的牆前。 A figure leans against a wall in a pool of yellow light.",
+    "category": "人物",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "neon",
+      "city"
+    ],
+    "tags": [
+      "人物",
+      "夜景",
+      "剪影",
+      "城市"
+    ]
+  },
+  {
+    "id": "last-blue",
+    "file": "last-blue-c7324d1d.webp",
+    "date": "2026-11-26",
+    "title": "夜藍",
+    "english": "Last Blue",
+    "alt": "男子靠著欄杆望向藍色暮光中的海岸。 A man leans on a railing in the last blue light.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "coast"
+    ],
+    "tags": [
+      "人物",
+      "夜景",
+      "夕陽",
+      "海岸",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "meeting-eyes",
+    "file": "meeting-eyes-134e5874.webp",
+    "date": "2026-07-29",
+    "title": "相視",
+    "english": "Meeting Eyes",
+    "alt": "兩個人在露台燈光下對望。 Two people look at each other under the terrace lights.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1347,
+    "collections": [
+      "friends",
+      "neon"
+    ],
+    "tags": [
+      "人物",
+      "夜景",
+      "朋友"
+    ]
+  },
+  {
+    "id": "in-full-voice",
+    "file": "in-full-voice-d6b054f0.webp",
+    "date": "2026-08-05",
+    "title": "放聲",
+    "english": "In Full Voice",
+    "alt": "歌手拿著麥克風張開手臂。 A singer gestures with an open hand at the microphone.",
+    "category": "舞台",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "stage"
+    ],
+    "tags": [
+      "人物",
+      "音樂",
+      "舞台"
+    ]
+  },
+  {
+    "id": "a-gym-smile",
+    "file": "a-gym-smile-efef54a5.webp",
+    "date": "2026-11-22",
+    "title": "球館一笑",
+    "english": "A Gym Smile",
+    "alt": "穿黑色上衣的男子站在木牆前微笑。 A man in a black shirt smiles in front of a wooden wall.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "friends"
+    ],
+    "tags": [
+      "人物",
+      "朋友",
+      "體育"
+    ]
+  },
+  {
+    "id": "under-the-arbor",
+    "file": "under-the-arbor-e637435d.webp",
+    "date": "2026-11-26",
+    "title": "藤架下",
+    "english": "Under the Arbor",
+    "alt": "灰色連帽衫的男子站在藤架下。 A man in a gray hoodie stands under a leafy arbor.",
+    "category": "人物",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "city"
+    ],
+    "tags": [
+      "人物",
+      "城市",
+      "旅遊"
+    ]
+  },
+  {
+    "id": "in-the-shade",
+    "file": "in-the-shade-8d060f49.webp",
+    "date": "2026-09-29",
+    "title": "樹蔭下",
+    "english": "In the Shade",
+    "alt": "女子坐在樹下的長椅上用筆電。 A woman works on a laptop beneath a tree.",
+    "category": "日常",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "garden"
+    ],
+    "tags": [
+      "日常"
+    ]
+  },
+  {
+    "id": "before-takeoff",
+    "file": "before-takeoff-2b275997.webp",
+    "date": "2026-10-04",
+    "title": "起飛前",
+    "english": "Before Takeoff",
+    "alt": "紅衣男子伸手托著白色空拍機。 A man in red holds out a white drone.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "city"
+    ],
+    "tags": [
+      "人物",
+      "城市"
+    ]
+  },
+  {
+    "id": "red-veil",
+    "file": "red-veil-33cccfa2.webp",
+    "date": "2026-07-25",
+    "title": "紅紗",
+    "english": "Red Veil",
+    "alt": "紅色面紗垂在表演者的臉前。 A red veil falls across a performer’s face.",
+    "category": "動漫展",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "anime"
+    ],
+    "tags": [
+      "動漫展",
+      "扮裝"
+    ]
+  },
+  {
+    "id": "between-red-and-blue",
+    "file": "between-red-and-blue-ec682ffe.webp",
+    "date": "2026-07-29",
+    "title": "兩色之間",
+    "english": "Between Red and Blue",
+    "alt": "紅藍兩色燈光照在白衣男子身上。 Red and blue light meet on a white shirt.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1347,
+    "collections": [
+      "neon"
+    ],
+    "tags": [
+      "人物",
+      "夜景"
+    ]
+  },
+  {
+    "id": "camera-in-view",
+    "file": "camera-in-view-d621bf57.webp",
+    "date": "2026-11-26",
+    "title": "鏡中的相機",
+    "english": "Camera in View",
+    "alt": "鏡子映出房間裡的相機與站立的男子。 A mirror reflects a camera and a man standing in a room.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "objects"
+    ],
+    "tags": [
+      "人物"
+    ]
+  },
+  {
+    "id": "paper-lanterns",
+    "file": "paper-lanterns-72d896ea.webp",
+    "date": "2026-08-10",
+    "title": "鯉魚燈",
+    "english": "Paper Lanterns",
+    "alt": "魚形圖案和白色燈籠掛在頭頂。 White paper lanterns hang above a painted fish.",
+    "category": "日常",
+    "width": 2400,
+    "height": 1600,
+    "collections": [
+      "city",
+      "objects"
+    ],
+    "tags": [
+      "城市",
+      "日常"
+    ]
+  },
+  {
+    "id": "clasped-hands",
+    "file": "clasped-hands-03ce6dc7.webp",
+    "date": "2026-07-29",
+    "title": "十指相扣",
+    "english": "Clasped Hands",
+    "alt": "男子雙手交握坐在紅藍燈光之間。 A man clasps his hands between red and blue lights.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1347,
+    "collections": [
+      "neon"
+    ],
+    "tags": [
+      "人物",
+      "夜景"
+    ]
+  },
+  {
+    "id": "leaning-forward",
+    "file": "leaning-forward-e1dc0d09.webp",
+    "date": "2026-07-29",
+    "title": "前傾",
+    "english": "Leaning Forward",
+    "alt": "紅帽男子在藍色燈條旁俯身而坐。 A man in a red cap leans forward beside blue lights.",
+    "category": "人物",
+    "width": 2400,
+    "height": 1347,
+    "collections": [
+      "neon"
+    ],
+    "tags": [
+      "人物",
+      "夜景"
+    ]
+  },
+  {
+    "id": "beside-the-lake",
+    "file": "beside-the-lake-6a31a0b8.webp",
+    "date": "2026-09-07",
+    "title": "湖畔",
+    "english": "Beside the Lake",
+    "alt": "兩個大人在湖邊俯身照看孩子。 Two adults lean toward a child beside a lake.",
+    "category": "日常",
+    "width": 1600,
+    "height": 2400,
+    "collections": [
+      "garden"
+    ],
+    "tags": [
+      "花草",
+      "日常"
+    ]
   }
 ]

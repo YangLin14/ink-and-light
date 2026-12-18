@@ -4,3 +4,6 @@ dist/
 node_modules/
 *.tar.gz
 /.openai/
+.wrangler/
+.dev.vars*
+.env*

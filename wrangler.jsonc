@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "ink-and-light",
+  "compatibility_date": "2026-12-01",
+  "build": {
+    "command": "npm run build",
+    "watch_dir": "public"
+  },
+  "assets": {
+    "directory": "./dist/public",
+    "not_found_handling": "404-page"
+  }
+}

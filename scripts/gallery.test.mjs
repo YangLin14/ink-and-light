@@ -15,3 +15,93 @@ test('independent visitors share totals and repeated likes stay idempotent',asyn
   assert.deepEqual(await (await vote(a,false)).json(),{count:1,liked:false});
   assert.equal((await vote(a,true,'missing')).status,404);
 });
+
+test('every photo has a valid calendar date in YYYY-MM-DD format',async()=>{
+  const {readFile}=await import('node:fs/promises');
+  const catalog=JSON.parse(await readFile(new URL('../public/photos/credits.json',import.meta.url),'utf8'));
+  for(const {file,date} of catalog){
+    assert.match(date,/^\d{4}-\d{2}-\d{2}$/,file);
+    assert.equal(new Date(date).toISOString().slice(0,10),date,file);
+  }
+});
+
+test('the gallery ships a complete set of responsive WebPs for each photo',async()=>{
+  const {readFile,readdir}=await import('node:fs/promises');
+  const root=new URL('../public/photos/',import.meta.url);
+  const catalog=JSON.parse(await readFile(new URL('credits.json',root),'utf8'));
+  const files=catalog.map(p=>p.file).sort();
+  assert.equal(new Set(files).size,catalog.length);
+  assert.equal(new Set(catalog.map(p=>p.id)).size,catalog.length);
+  const profiles=new Map();
+  for(const [folder,edge] of [['thumb/',720],['medium/',1440],['',2400]]){
+    const dir=new URL(folder,root);
+    assert.deepEqual((await readdir(dir)).filter(name=>name.endsWith('.webp')).sort(),files);
+    for(const p of catalog){
+      const data=await readFile(new URL(p.file,dir));
+      assert.equal(data.toString('ascii',8,12),'WEBP',p.file);
+      // Profiled WebPs store VP8X and ICCP chunks before the image frame.
+      const chunks=new Map();
+      for(let pos=12;pos<data.length;){
+        const size=data.readUInt32LE(pos+4);
+        assert.ok(pos+8+size<=data.length,p.file);
+        chunks.set(data.toString('ascii',pos,pos+4),data.subarray(pos+8,pos+8+size));
+        pos+=8+size+(size%2);
+      }
+      assert.ok(!chunks.has('EXIF')&&!chunks.has('XMP '),p.file);
+      const profile=chunks.get('ICCP');
+      if(profile)assert.equal(profile.toString('ascii',36,40),'acsp',p.file);
+      if(profiles.has(p.file))assert.deepEqual(profile,profiles.get(p.file),p.file);
+      else profiles.set(p.file,profile);
+      const frame=chunks.get('VP8 ');
+      assert.ok(frame,p.file);
+      const w=frame.readUInt16LE(6)&0x3fff,h=frame.readUInt16LE(8)&0x3fff;
+      assert.equal(Math.max(w,h),edge,p.file);
+      assert.ok(Math.abs(w/h-p.width/p.height)<0.01,p.file);
+      if(!folder)assert.deepEqual([w,h],[p.width,p.height],p.file);
+    }
+  }
+  const hero=catalog.find(p=>p.featured===1);
+  const page=await readFile(new URL('../index.html',root),'utf8');
+  assert.ok(page.includes('href="photos/medium/'+hero.file+'"'));
+});
+
+import {collections,findPhotos} from '../public/curation.js';
+import {readFile} from 'node:fs/promises';
+const visible=JSON.parse(await readFile(new URL('../public/photos/credits.json',import.meta.url),'utf8')).filter(p=>!p.hidden);
+
+test('highlights and collections reference public photos without duplicating work',()=>{
+  const picks=visible.filter(p=>p.highlight);
+  assert.ok(picks.length);
+  assert.deepEqual(picks.map(p=>p.highlight).sort((a,b)=>a-b),picks.map((_,i)=>i+1));
+  assert.ok(picks.every(p=>!p.featured));
+  const ids=new Set(collections.map(s=>s.id));
+  assert.equal(ids.size,collections.length);
+  for(const p of visible){
+    assert.ok(p.collections?.length && p.collections.every(id=>ids.has(id)),p.id);
+    assert.equal(new Set(p.collections).size,p.collections.length,p.id);
+  }
+  for(const {id,cover} of collections){
+    assert.ok(findPhotos(visible,{series:id}).some(p=>p.id===cover),id);
+  }
+});
+
+test('search combines tags, bilingual titles, date, collection and secondary subjects',()=>{
+  const results=findPhotos(visible,{category:'人物',series:'stars',period:'2026-12',q:'silhouette 2026.12.14'});
+  assert.ok(results.some(p=>p.id==='meteors-3052'));
+  assert.ok(results.every(p=>p.date==='2026-12-14' && p.tags.includes('人物') && p.collections.includes('stars')));
+  assert.equal(findPhotos(visible,{q:'指向星空 AMONG 2026/12/14'})[0].id,'meteors-3052');
+  assert.deepEqual(findPhotos(visible,{q:'指向星空',series:'anime'}),[]);
+  assert.ok(findPhotos(visible,{category:'動漫展',q:'cosplay'}).length);
+  assert.ok(findPhotos(visible,{category:'動漫展',q:'figurines'}).length);
+});
+
+test('archive sorts by date or votes while retaining curated order for ties',()=>{
+  const photos=[{date:'2026-08-04'},{date:'2026-02-05'},{date:'2026-08-04'}];
+  const [a,b,c]=photos;
+  assert.deepEqual(findPhotos(photos,{sort:'newest'}),[a,c,b]);
+  assert.deepEqual(findPhotos(photos,{sort:'oldest'}),[b,a,c]);
+  assert.deepEqual(findPhotos(photos,{sort:'likes'},p=>Number(p===c)),[c,a,b]);
+  assert.deepEqual(findPhotos(photos,{period:'2026-08'}),[a,c]);
+  assert.deepEqual(findPhotos(photos,{period:'2026'}),[a,b,c]);
+  assert.deepEqual(photos,[a,b,c]);
+});

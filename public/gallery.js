@@ -1,24 +1,43 @@
+import {collections,findPhotos,names} from './curation.js';
 const $ = id => document.getElementById(id);
 const paths = {
-  camera: '<path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="3.5"/>',
+  search:'<circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/>',
+  link:'<path d="m9 15 6-6m-3 8-2 2a5 5 0 0 1-7-7l3-3m6-2 2-2a5 5 0 0 1 7 7l-3 3"/>',
+  up:'<path d="m5 12 7-7 7 7M12 5v15"/>',
   left:'<path d="m14 5-7 7 7 7"/>',right:'<path d="m10 5 7 7-7 7"/>', down:'<path d="m6 9 6 6 6-6"/>',
   pause:'<path d="M9 5v14M15 5v14" stroke-width="2.5"/>', play:'<path d="m8 4 11 8-11 8z" fill="currentColor"/>',
-  close:'<path d="m6 6 12 12M18 6 6 18"/>',sort:'<path d="M4 6h16M4 12h11M4 18h6"/>',
+  close:'<path d="m6 6 12 12M18 6 6 18"/>',
   heart:'<path d="M20.7 4.8a5.3 5.3 0 0 0-7.6 0L12 6l-1.1-1.2a5.3 5.3 0 0 0-7.6 7.5L12 21l8.7-8.7a5.3 5.3 0 0 0 0-7.5z"/>'
 };
 const icon = name => '<svg aria-hidden="true" viewBox="0 0 24 24">'+paths[name]+'</svg>';
 document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML=icon(el.dataset.icon); });
-const photos = await fetch('/photos/credits.json').then(r=>r.json());
+const catalog = await fetch('photos/credits.json');
+const photos = (await catalog.json()).filter(p=>!p.hidden);
+// Only the Worker advertises shared likes. Static previews keep their own votes.
+const likesApi = catalog.headers.get('X-Likes-API');
+const localKey = p => 'ink-and-light:like:'+p.id;
 const features = photos.filter(p=>p.featured).sort((a,b)=>a.featured-b.featured);
-const categoryNames = [...new Set(['Landscape','Everyday','Portrait','Church','Family', ...photos.map(p=>p.category)])].filter(c=>photos.some(p=>p.category===c));
-let category='All', slide=0, timer, opener, sequence=[], current=null, votes={}, ready=false;
+const categoryNames = [...new Set([...Object.keys(names), ...photos.map(p=>p.category)])].filter(c=>photos.some(p=>p.category===c));
+let category='', slide=0, timer, opener, sequence=[], current=null, votes={}, ready=false;
 const pending=new Set(), reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let playing=!reduced.matches;
 const viewer=$('viewer'), image=$('picture');
 const el=(tag,cls,txt)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(txt!==undefined)node.textContent=txt;return node;};
-const path=p=>'/photos/'+encodeURIComponent(p.file);
+const path=(p,size='')=>'photos/'+size+encodeURIComponent(p.file);
+// Reserve each frame's aspect ratio up front, then fetch just ahead of scrolling.
+const thumbs=new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries){
+    if(!isIntersecting)continue;
+    target.src=target.dataset.src;
+    thumbs.unobserve(target);
+  }
+},{rootMargin:'320px 0px'});
+const cards=new Map();
 const summary=p=>votes[p.id]||{count:0,liked:false};
-const likeLabel=p=>(summary(p).liked?'Unlike ':'Like ')+p.title;
+const likeLabel=p=>(summary(p).liked?'取消讚 / Unlike':'按讚 / Like')+' '+photoTitle(p);
+
+const photoTitle = p => [p.title, p.english].filter(Boolean).join(' · ');
+const categoryLabel = c => names[c] ? c + ' / ' + names[c] : c;
 
 function renderLike(button,p){
   const {liked,count}=summary(p);
@@ -27,74 +46,346 @@ function renderLike(button,p){
   button.setAttribute('aria-label',likeLabel(p));
   button.disabled=!ready||pending.has(p.id);
 }
-function filtered(){
-  const list=photos.filter(p=>category==='All'||p.category===category);
-  return $('sort').value==='likes'?list.sort((a,b)=>summary(b).count-summary(a).count):list;
-}
-function renderGrid(){
-  const focused=document.activeElement?.dataset.focus;
-  const items=filtered(), frag=document.createDocumentFragment();
-  $('photo-count').textContent=items.length+(items.length===1?' photo':' photos');
-  items.forEach((p,n)=>{
+const picks=photos.filter(p=>p.highlight).sort((a,b)=>a.highlight-b.highlight);
+const pickCards=new Map();
+const batch=30;
+let results=[], shown=0;
+
+function appendCards(container,items,start,end,buttons){
+  const frag=document.createDocumentFragment();
+  for(const p of items.slice(start,end)){
     const card=el('article','card'), tile=el('button','tile'), img=el('img');
-    tile.setAttribute('aria-label','View photo: '+p.title);tile.dataset.focus='open-'+p.id;
-    img.src=path(p);img.alt=p.alt;img.loading=n<3?'eager':'lazy';img.width=p.width;img.height=p.height;
-    if(p.position)img.style.objectPosition=p.position;
+    const key=container.id+'-'+p.id;
+    tile.setAttribute('aria-label','放大觀看 / View '+photoTitle(p));tile.dataset.focus='open-'+key;
+    card.style.setProperty('--ratio',p.width/p.height);
+    img.alt=p.alt;img.width=p.width;img.height=p.height;img.decoding='async';
+    img.dataset.src=path(p,'thumb/');thumbs.observe(img);
     tile.append(img);tile.onclick=()=>openPhoto(p,items,tile);
     const caption=el('div','caption'),label=el('div'),like=el('button','like');
-    label.append(el('h3','',p.title),el('p','category-name',p.category));
-    renderLike(like,p);like.dataset.focus='like-'+p.id;like.onclick=()=>changeLike(p,!summary(p).liked);
+    const title=el('h3','',p.title);
+    if(p.english)title.append(el('small','english-title',p.english));
+    label.append(title,el('p','category-name',categoryLabel(p.category)));
+    renderLike(like,p);like.dataset.focus='like-'+key;like.onclick=()=>changeLike(p,!summary(p).liked);
+    buttons.set(p,like);
     caption.append(label,like);card.append(tile,caption);frag.append(card);
-  });
-  $('grid').replaceChildren(frag);
+  }
+  container.append(frag);
+}
+function showUntil(limit){
+  const end=Math.min(limit,results.length);
+  appendCards($('grid'),results,shown,end,cards);
+  shown=end;
+  $('progress').textContent=shown+' / '+results.length;
+  $('more-row').hidden=shown===results.length;
+}
+$('more').onclick=e=>{
+  const start=shown;
+  showUntil(shown+batch);
+  if(e.detail===0)$('grid').children[start].querySelector('.tile').focus();
+};
+function filters(){
+  return {category,series:$('series').value,period:$('period').value,q:$('q').value,sort:$('sort').value};
+}
+function archiveHash(){
+  const params=new URLSearchParams();
+  for(const [key,value] of Object.entries(filters())){
+    if(value && !(key==='sort' && value==='curated'))params.set(key,value);
+  }
+  return '#archive'+(params.size?'?'+params:'');
+}
+function renderGrid(limit=batch){
+  const focused=document.activeElement?.dataset.focus;
+  for(const img of $('grid').querySelectorAll('img'))thumbs.unobserve(img);
+  $('grid').replaceChildren();
+  cards.clear();
+  results=findPhotos(photos,filters(),p=>summary(p).count);
+  shown=0;
+  showUntil(limit);
+  $('photo-count').textContent=results.length+' 幅 / '+(results.length===1?'Photo':'Photos');
+  for(const select of document.querySelectorAll('.archive-tools select')){
+    const [title,english]=select.selectedOptions[0].text.split(' / ');
+    const caption=select.nextElementSibling;
+    caption.textContent=title;
+    if(english)caption.append(el('small','',english));
+  }
+  $('empty').hidden=results.length>0;
+  $('reset').hidden=archiveHash()==='#archive';
+  for(const node of $('categories').children)node.setAttribute('aria-pressed',String(node.value===category));
   if(focused)document.querySelector('[data-focus="'+CSS.escape(focused)+'"]')?.focus({preventScroll:true});
 }
-for(const c of ['All',...categoryNames]){
-  const b=el('button','filter',c);b.setAttribute('aria-pressed',String(c===category));
-  b.onclick=()=>{category=c;for(const node of $('categories').children)node.setAttribute('aria-pressed',String(node===b));renderGrid();};
+function applyFilters(hash,limit=batch){
+  const params=new URLSearchParams(hash.split('?')[1]);
+  category=categoryNames.includes(params.get('category'))?params.get('category'):'';
+  $('q').value=params.get('q')||'';
+  for(const id of ['series','period','sort']){
+    const select=$(id);
+    select.value=params.get(id)||'';
+    if(select.selectedIndex<0)select.selectedIndex=0;
+  }
+  renderGrid(limit);
+}
+function updateFilters(){
+  renderGrid();
+  history.replaceState(null,'',archiveHash());
+}
+for(const c of ['',...categoryNames]){
+  const b=el('button','collection-control',c||'全部');
+  b.value=c;
+  b.setAttribute('aria-label',c?categoryLabel(c):'全部 / All');
+  b.append(el('span','',names[c]||'All'));
+  b.onclick=()=>{category=c;updateFilters();};
   $('categories').append(b);
 }
-$('sort').onchange=renderGrid;
+const months=[...new Set(photos.map(p=>p.date.slice(0,7)))].sort().reverse();
+for(const year of new Set(months.map(m=>m.slice(0,4)))){
+  const group=el('optgroup');
+  group.label=year;
+  group.append(new Option(year+' 全年 / All year',year));
+  for(const month of months.filter(m=>m.startsWith(year)))group.append(new Option(month.replace('-','.'),month));
+  $('period').append(group);
+}
+for(const id of ['series','period','sort'])$(id).onchange=updateFilters;
+$('q').oninput=updateFilters;
+$('reset').onclick=$('clear-empty').onclick=()=>{
+  applyFilters('#archive');
+  history.replaceState(null,'','#archive');
+  $('q').focus({preventScroll:true});
+};
+
+const previewCount=6;
+for(const s of collections){
+  const items=findPhotos(photos,{series:s.id});
+  if(!items.length)continue;
+  $('series').append(new Option(s.title+' / '+s.english,s.id));
+  const photo=items.find(p=>p.id===s.cover)||items[0];
+  const link=el('a','cover'), img=el('img');
+  link.href='#archive?series='+s.id;
+  img.alt='';img.decoding='async';img.dataset.src=path(photo,'thumb/');
+  if(s.position)img.style.objectPosition=s.position;
+  thumbs.observe(img);
+  const dates=items.map(p=>p.date.slice(0,7).replace('-','.')).sort();
+  const range=[...new Set([dates[0],dates.at(-1)])].join(' – ');
+  const title=el('h3','',s.title);
+  title.append(el('em','',s.english));
+  const arrow=el('i');
+  arrow.innerHTML=icon('right');
+  const details=el('small','',range);
+  details.append(el('span','',items.length+' 幅 / '+(items.length===1?'Photo':'Photos')));
+  link.append(img,title,details,arrow);
+  $('covers').append(link);
+}
+// Keep the platform picker, with a two-line caption where space is tight.
+for(const select of document.querySelectorAll('.archive-tools select')){
+  const wrap=el('div','picker'),caption=el('span');
+  caption.setAttribute('aria-hidden','true');
+  select.before(wrap);
+  wrap.append(select,caption);
+  wrap.insertAdjacentHTML('beforeend',icon('down'));
+}
+function expandSeries(expanded){
+  const covers=[...$('covers').children], toggle=$('show-series');
+  covers.forEach((link,i)=>link.hidden=!expanded&&i>=previewCount);
+  toggle.hidden=covers.length<=previewCount;
+  toggle.setAttribute('aria-expanded',String(expanded));
+  toggle.innerHTML=(expanded?'收起 <span>Show less</span>':'全部系列 <span>All '+covers.length+'</span>')+icon(expanded?'up':'down');
+}
+$('show-series').onclick=()=>expandSeries($('show-series').getAttribute('aria-expanded')!=='true');
+
+// Save the visible batch and scroll position once per jump. Typing never adds Back steps.
+history.scrollRestoration='manual';
+function remember(){
+  history.replaceState({y:scrollY,archive:archiveHash(),shown,expanded:$('show-series').getAttribute('aria-expanded')==='true'},'');
+}
+function jump(id){
+  const target=$(id);
+  target.scrollIntoView({behavior:'instant'});
+  target.tabIndex=-1;
+  target.focus({preventScroll:true});
+}
+function navigate(hash){
+  remember();
+  history.pushState(null,'',hash);
+  if(hash.startsWith('#archive') && hash!==archiveHash())applyFilters(hash);
+  jump(hash.slice(1).split('?')[0]);
+}
+document.addEventListener('click',e=>{
+  const link=e.target.closest('a[href^="#"]');
+  if(!link||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+  e.preventDefault();
+  navigate(link.matches('nav [href="#archive"]')?archiveHash():link.hash);
+});
+$('search-open').onclick=()=>{
+  const query=$('q').value;
+  navigate(query?'#archive?'+new URLSearchParams({q:query}):'#archive');
+  $('q').focus({preventScroll:true});
+  $('q').select();
+};
+function restore(){
+  const hash=location.hash, state=history.state;
+  const photo=photos.find(p=>hash==='#photo/'+p.id);
+  if(viewer.open && !photo)viewer.close();
+  expandSeries(state?.expanded||false);
+  const archive=state?.archive||(hash.startsWith('#archive')?hash:'#archive');
+  if(archive!==archiveHash()||!shown||(state?.shown && state.shown!==shown))applyFilters(archive,state?.shown||batch);
+  if(state?.y!=null){
+    scrollTo({top:state.y,behavior:'instant'});
+    if(!photo)return;
+  }
+  if(photo){
+    const list=state?.source==='picks'?picks:state?.source==='hero'?features:results;
+    openPhoto(photo,list.includes(photo)?list:photos,null);
+  }else if(hash.startsWith('#archive')||hash==='#collection')jump('archive');
+  else if(hash==='#collections'||hash==='#highlights'||hash==='#top')jump(hash.slice(1));
+}
+addEventListener('popstate',restore);
+const sections=[...document.querySelectorAll('.topbar nav a')];
+let currentSection;
+function updateNav(){
+  const offset=document.querySelector('.masthead').offsetHeight+10;
+  const active=$('archive').getBoundingClientRect().top<=offset?'#archive':
+    $('collections').getBoundingClientRect().top<=offset?'#collections':'#top';
+  if(active!==currentSection){
+    for(const link of sections){
+      if(link.hash===active)link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    }
+    currentSection=active;
+  }
+  const hideTop=scrollY<innerHeight;
+  if($('back-top').hidden!==hideTop)$('back-top').hidden=hideTop;
+}
+addEventListener('scroll',updateNav,{passive:true});
+addEventListener('resize',updateNav);
+
+let noteTimer;
+async function copyLink(hash,note){
+  const url=new URL(hash,location.href).href;
+  try{await navigator.clipboard.writeText(url);}
+  catch{window.prompt('複製連結 / Copy link',url);return;}
+  clearTimeout(noteTimer);
+  $('status').textContent=$('copy-note').textContent='';
+  note.textContent='已複製連結 / Link copied';
+  noteTimer=setTimeout(()=>note.textContent='',2000);
+}
+$('share').onclick=()=>copyLink(archiveHash(),$('status'));
+$('photo-link').onclick=()=>copyLink('#photo/'+current.id,$('copy-note'));
 const status=msg=>{ $('status').textContent=msg; };
 async function loadLikes(){
   try{
-    const res=await fetch('/api/likes',{cache:'no-store'});
-    if(!res.ok)throw Error();
-    votes=await res.json();ready=true;
-  }catch{status('Could not load likes. Refresh the page to try again.');}
-  renderGrid();if(current)renderLike($('picture-like'),current);
+    if(likesApi){
+      const res=await fetch(likesApi,{cache:'no-store'});
+      if(!res.ok)throw Error();
+      votes=await res.json();
+    }else{
+      for(const p of photos){
+        if(localStorage.getItem(localKey(p)))votes[p.id]={count:1,liked:true};
+      }
+    }
+    ready=true;
+  }catch{status('暫時無法載入按讚數，請稍後重新整理。 Refresh to reload likes.');}
+  if($('sort').value==='likes')renderGrid(shown);
+  else for(const [photo,button] of cards)renderLike(button,photo);
+  for(const [photo,button] of pickCards)renderLike(button,photo);
+  if(current)renderLike($('picture-like'),current);
 }
 async function changeLike(p,liked){
   if(!ready||pending.has(p.id)||summary(p).liked===liked)return;
   pending.add(p.id);
   try{
-    const res=await fetch('/api/likes/'+encodeURIComponent(p.id),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({liked})});
-    if(!res.ok)throw Error();
-    votes[p.id]=await res.json();status('');
+    if(likesApi){
+      const res=await fetch(likesApi+'/'+encodeURIComponent(p.id),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({liked})});
+      if(!res.ok)throw Error();
+      votes[p.id]=await res.json();
+    }else{
+      if(liked)localStorage.setItem(localKey(p),'1');
+      else localStorage.removeItem(localKey(p));
+      votes[p.id]={count:Number(liked),liked};
+    }
+    status('');
     if(liked&&viewer.open&&current===p){const heart=document.querySelector('.burst');heart.classList.remove('flash');void heart.offsetWidth;heart.classList.add('flash');}
-  }catch{status('Could not save your like. Please try again.');}
-  finally{pending.delete(p.id);renderGrid();if(current)renderLike($('picture-like'),current);}
+  }catch{status('按讚沒有儲存成功，請再試一次。 Please try again.');}
+  finally{
+    pending.delete(p.id);
+    if($('sort').value==='likes')renderGrid(shown);
+    else if(cards.has(p))renderLike(cards.get(p),p);
+    if(pickCards.has(p))renderLike(pickCards.get(p),p);
+    if(current)renderLike($('picture-like'),current);
+  }
 }
-features.forEach((p,n)=>{const img=el('img','hero-image');img.src=path(p);img.alt='';img.fetchPriority=n===0?'high':'low';$('hero-images').append(img);});
+features.forEach((p,n)=>{
+  const img=el('img','hero-image');
+  img.alt='';img.fetchPriority=n===0?'high':'low';
+  if(p.heroPosition)img.style.objectPosition=p.heroPosition;
+  $('hero-images').append(img);
+});
+function loadSlide(index){
+  const img=$('hero-images').children[index],p=features[index];
+  if(!img.hasAttribute('src')){
+    img.sizes='100vw';
+    img.srcset=path(p,'medium/')+' 1440w, '+path(p)+' '+p.width+'w';
+    img.src=path(p,'medium/');
+  }
+  return img;
+}
+let preloadTimer,slideRequest=0,heroVisible=false;
 function restart(){
-  clearInterval(timer);
-  if(features.length>1&&playing&&!document.hidden&&!document.querySelector('dialog[open]'))timer=setInterval(()=>showSlide(slide+1),8500);
-  $('pause').innerHTML=icon(playing?'pause':'play');$('pause').setAttribute('aria-label',playing?'Pause slideshow':'Play slideshow');
+  clearTimeout(timer);
+  clearTimeout(preloadTimer);
+  if(features.length>1&&playing&&heroVisible&&!document.hidden&&!document.querySelector('dialog[open]')){
+    if(!navigator.connection?.saveData)preloadTimer=setTimeout(()=>loadSlide((slide+1)%features.length),6500);
+    timer=setTimeout(()=>{showSlide(slide+1);restart();},8500);
+  }
+  $('pause').innerHTML=icon(playing?'pause':'play');$('pause').setAttribute('aria-label',playing?'暫停輪播 / Pause slideshow':'播放輪播 / Play slideshow');
 }
-function showSlide(index){
+async function showSlide(index){
   if(!features.length){document.querySelector('.hero').hidden=true;return;}
   slide=(index+features.length)%features.length;const p=features[slide];
-  [...$('hero-images').children].forEach((img,i)=>img.classList.toggle('current',i===slide));
-  $('hero-title').textContent=p.title;$('hero-category').textContent=p.category;
-  $('slide-number').textContent=String(slide+1).padStart(2,'0');$('slide-total').textContent=String(features.length).padStart(2,'0');
+  const request=++slideRequest;
+  const next=loadSlide(slide);
+  if($('hero-images').querySelector('.current')){
+    try{await next.decode();}catch{return;}
+  }
+  if(request!==slideRequest)return;
+  [...$('hero-images').children].forEach(img=>img.classList.toggle('current',img===next));
+  $('hero-title').textContent=p.title;$('hero-en').textContent=p.english||'';$('hero-category').textContent=p.category;
+  $('hero-collection').textContent=names[p.category]||'';$('slide-number').textContent=String(slide+1).padStart(2,'0');$('slide-total').textContent=String(features.length).padStart(2,'0');
 }
 function selectSlide(step){showSlide(slide+step);restart();}
 $('previous').onclick=()=>selectSlide(-1);$('next').onclick=()=>selectSlide(1);$('pause').onclick=()=>{playing=!playing;restart();};
 reduced.addEventListener('change',()=>{playing=!reduced.matches;restart();});document.addEventListener('visibilitychange',restart);
-$('hero-open').onclick=()=>openPhoto(features[slide],features,$('hero-open'));
-function openPhoto(p,list,source){opener=source;sequence=list.slice();current=p;renderViewer();viewer.showModal();restart();}
+$('hero-open').onclick=()=>{
+  const visible=[...$('hero-images').children].findIndex(img=>img.classList.contains('current'));
+  openPhoto(features[visible],features,$('hero-open'));
+};
+function openPhoto(p,list,source){
+  if(!p)return;
+  if(source){
+    remember();
+    history.pushState({...history.state,viewer:true,source:list===features?'hero':list===picks?'picks':'grid'},'','#photo/'+p.id);
+  }
+  opener=source;sequence=list.slice();current=p;renderViewer();viewer.showModal();restart();
+}
 function renderViewer(){
-  const p=current;image.src=path(p);image.alt=p.alt;$('picture-title').textContent=p.title;$('picture-category').textContent=p.category;
+  $('copy-note').textContent='';
+  history.replaceState(history.state,'','#photo/'+current.id);
+  const p=current;
+  const ratio=p.width/p.height;
+  $('picture-wrap').style.setProperty('--ratio',ratio);
+  $('picture-wrap').style.setProperty('--picture-width','min('+p.width+'px, calc((100dvh - 190px) * '+ratio+'))');
+  const width=Math.min(innerWidth,(innerHeight-190)*ratio);
+  const mediumWidth=1440*Math.min(1,ratio);
+  const full=new Image();
+  full.src=path(p,width*devicePixelRatio<=mediumWidth||navigator.connection?.saveData?'medium/':'');
+  image.src=full.complete?full.src:path(p,'thumb/');
+  image.alt=p.alt;
+  full.decode().then(()=>{if(current===p)image.src=full.src;}).catch(()=>{
+    if(current===p)image.src=path(p,'thumb/');
+  });
+  $('picture-title').textContent=photoTitle(p);$('picture-category').textContent=categoryLabel(p.category);
+  const date=$('picture-date');
+  date.hidden=!p.date;
+  date.dateTime=p.date||'';
+  date.textContent=date.dateTime.replaceAll('-','.');
   $('position').textContent=(sequence.indexOf(p)+1)+' / '+sequence.length;renderLike($('picture-like'),p);
   $('vprev').disabled=$('vnext').disabled=sequence.length<2;
 }
@@ -102,7 +393,16 @@ function advance(delta){current=sequence[(sequence.indexOf(current)+delta+sequen
 $('vprev').onclick=()=>advance(-1);$('vnext').onclick=()=>advance(1);$('picture-like').onclick=()=>changeLike(current,!summary(current).liked);
 viewer.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();advance(e.key==='ArrowLeft'?-1:1);}};
 viewer.onclick=e=>{if(!e.target.closest('button,#picture-wrap,.viewer-foot h2,.viewer-foot span'))viewer.close();};
-viewer.onclose=()=>{current=null;lastTap=null;(opener?.isConnected?opener:document.querySelector('[data-focus="'+CSS.escape(opener?.dataset.focus||'')+'"]'))?.focus({preventScroll:true});restart();};
+viewer.onclose=()=>{
+  if(location.hash.startsWith('#photo/')){
+    if(history.state?.viewer)history.back();
+    else history.replaceState(null,'','#top');
+  }
+  current=null;lastTap=null;
+  const target=opener?.isConnected?opener:document.querySelector('[data-focus="'+CSS.escape(opener?.dataset.focus||'')+'"]');
+  target?.focus({preventScroll:true});
+  restart();
+};
 let start=null,lastTap=null;
 image.onpointerdown=e=>{if(!e.isPrimary)return;image.setPointerCapture(e.pointerId);start={x:e.clientX,y:e.clientY,id:e.pointerId};};
 image.onpointercancel=()=>{start=null;lastTap=null;};
@@ -115,16 +415,21 @@ image.onpointerup=e=>{
   if(lastTap&&now-lastTap.t<340&&lastTap.p===current&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<35){changeLike(current,true);lastTap=null;}
   else lastTap={t:now,x:e.clientX,y:e.clientY,p:current};
 };
-for(const id of ['about','credits']){
-  const sheet=$(id);$(id+'-open').onclick=()=>{sheet.showModal();restart();};
-  sheet.onclose=restart;sheet.onclick=e=>{const b=sheet.getBoundingClientRect();if(e.target===sheet&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))sheet.close();};
-}
+const about=$('about');
+$('about-open').onclick=()=>{about.showModal();restart();};
+about.onclose=restart;
+about.onclick=e=>{
+  const b=about.getBoundingClientRect();
+  if(e.target===about&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))about.close();
+};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-for(const p of photos.filter(p=>p.source)){
-  const li=el('li'),a=el('a','',p.photographer);a.href=p.source;a.target='_blank';a.rel='noopener noreferrer';li.append(p.title+' — ',a);$('credit-list').append(li);
-}
-showSlide(0);restart();renderGrid();loadLikes();
+appendCards($('picks'),picks,0,picks.length,pickCards);
+showSlide(0);restart();restore();updateNav();loadLikes();
 const hero=document.querySelector('.hero');
+new IntersectionObserver(([entry])=>{
+  heroVisible=entry.isIntersecting;
+  restart();
+}).observe(hero);
 let heroStart=null, swipedAt=-Infinity;
 hero.addEventListener('pointerdown',e=>{
   if(e.isPrimary&&!e.target.closest('.slide-controls'))heroStart={x:e.clientX,y:e.clientY};
@@ -138,3 +443,6 @@ hero.addEventListener('pointerup',e=>{
 });
 hero.addEventListener('pointercancel',()=>{heroStart=null;});
 hero.addEventListener('click',e=>{if(performance.now()-swipedAt<350){e.preventDefault();e.stopPropagation();}},true);
+hero.addEventListener('click',e=>{
+  if(!e.target.closest('button,.slide-controls'))$('hero-open').click();
+});
