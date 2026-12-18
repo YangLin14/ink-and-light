@@ -1715,9 +1715,9 @@
     "id": "within-reach",
     "file": "within-reach-bdf0360c.webp",
     "date": "2026-07-25",
-    "title": "伸手",
-    "english": "Within Reach",
-    "alt": "金髮扮演者將手伸向鏡頭。 A blond cosplayer reaches toward the lens.",
+    "title": "爆豪勝己",
+    "english": "Katsuki Bakugo",
+    "alt": "爆豪引爆手心汗水。 Bakugo lighten up his ability.",
     "category": "動漫展",
     "width": 2400,
     "height": 1600,
@@ -1770,8 +1770,8 @@
     "id": "a-face-in-yarn",
     "file": "a-face-in-yarn-4bc5e98b.webp",
     "date": "2026-10-11",
-    "title": "毛線小臉",
-    "english": "A Face in Yarn",
+    "title": "小雞毛",
+    "english": "Little chicky",
     "alt": "圓滾滾的毛線小物有兩個深色眼睛。 Two dark eyes peer out from a round piece of crochet.",
     "category": "靜物",
     "width": 1600,
@@ -2341,28 +2341,6 @@
     "tags": [
       "風景",
       "花草"
-    ]
-  },
-  {
-    "id": "above-the-harbour",
-    "file": "above-the-harbour-8b449309.webp",
-    "date": "2026-08-07",
-    "title": "海港微笑",
-    "english": "Above the Harbour",
-    "alt": "短髮男子對著鏡頭微笑，遠處是模糊的海港。 A smiling man is framed by the soft outline of the harbour.",
-    "category": "人物",
-    "width": 2400,
-    "height": 1600,
-    "collections": [
-      "hongkong",
-      "friends"
-    ],
-    "tags": [
-      "人物",
-      "香港",
-      "城市",
-      "旅遊",
-      "朋友"
     ]
   },
   {
