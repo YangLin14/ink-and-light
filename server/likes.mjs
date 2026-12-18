@@ -9,12 +9,21 @@ function json(data, status=200, cookie) {
   if(cookie)headers['Set-Cookie']=cookie;
   return new Response(JSON.stringify(data),{status,headers});
 }
-export async function likes(request,db,validIds) {
+export async function likes(request,db,validIds,schema) {
+  if(!db)return json({error:'likes unavailable'},503);
   const url=new URL(request.url);
   const visitor=(request.headers.get('Cookie')||'').match(/(?:^|;\s*)ink_visitor=([a-f0-9-]{36})(?:;|$)/)?.[1];
   if(request.method==='GET'&&url.pathname==='/api/likes'){
     const key=visitor||crypto.randomUUID();
-    const {results}=await db.prepare(sql.all).bind(key).all();
+    const read=()=>db.prepare(sql.all).bind(key).all();
+    let results;
+    try{({results}=await read());}
+    catch(error){
+      // Bootstrap a newly provisioned D1 database only on its first read.
+      if(!schema||!error.message.includes('no such table: photo_likes'))throw error;
+      await db.prepare(schema).run();
+      ({results}=await read());
+    }
     const state=Object.fromEntries(results.filter(row=>validIds.has(row.photo_id)).map(row=>[row.photo_id,{count:row.count,liked:!!row.liked}]));
     const secure=url.protocol==='https:'?'; Secure':'';
     return json(state,200,visitor?undefined:'ink_visitor='+key+'; Path=/; HttpOnly; SameSite=Lax; Max-Age=31536000'+secure);

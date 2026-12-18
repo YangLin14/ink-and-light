@@ -48,13 +48,13 @@ Copy link in the archive shares the selected filters and sort order, for example
 
 ## Deploy
 
-Cloudflare Workers builds the `ink-and-light` project from `main` with `npx wrangler deploy`. The configuration in `wrangler.jsonc` runs `npm run build` and serves only `dist/public`. Leave the separate dashboard build command empty. To check the deployment locally, run `npm ci`, `npm test` and `npx wrangler deploy --dry-run`.
+Cloudflare Workers builds the `ink-and-light` project from `main` with `npx wrangler deploy`. The configuration in `wrangler.jsonc` runs `npm run build` and serves `dist/public` with the shared likes Worker. Leave the separate dashboard build command empty. To check the deployment locally, run `npm ci`, `npm test` and `npx wrangler deploy --dry-run`.
 
 The GitHub repository is public. Keep unpublished files and their metadata outside `public/`, for example in the ignored `.local/` directory. The `hidden` flag excludes a photo from the build but leaves any committed files visible on GitHub.
 
 Run `npm run build` to generate the static gallery in `dist/public` and the likes Worker in `dist/server/index.js`. Static hosting alone supports browser-local likes.
 
-For shared likes, bind `dist/public` as `ASSETS` and a D1 database as `DB`. Apply `drizzle/0001_photo_likes.sql`. Route `/api/*` and `/photos/credits.json` through the Worker so it can advertise the shared API on the catalog response. Image requests can go directly to static hosting. The Sites project ID lives in `.openai/hosting.json`. Use your own Site ID when creating an independent copy.
+Wrangler binds the D1 database `ink-and-light-likes` as `DB` and static files as `ASSETS`. The first likes request creates the table from `drizzle/0001_photo_likes.sql` if needed. The Worker handles `/api/*` and advertises the shared API on `/photos/credits.json`. Image requests can go directly to static hosting. The Sites project ID lives in `.openai/hosting.json`. Use your own Site ID when creating an independent copy.
 
 ## How likes work
 

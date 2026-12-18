@@ -22,12 +22,13 @@ await writeFile('dist/public/photos/credits.json',JSON.stringify(catalog));
 for(const file of [...pages,...images])await cp('public/'+file,'dist/public/'+file);
 await writeFile('dist/public/_headers','/photos/*.webp\n  Cache-Control: public, max-age=86400\n');
 const api=await readFile('server/likes.mjs','utf8');
-const worker=api+'\nconst ids = new Set('+JSON.stringify(catalog.map(p=>p.id))+');\n'+`
+const schema=await readFile('drizzle/0001_photo_likes.sql','utf8');
+const worker=api+'\nconst schema = '+JSON.stringify(schema)+';\nconst ids = new Set('+JSON.stringify(catalog.map(p=>p.id))+');\n'+`
 export default {async fetch(request,env) {
   const path=new URL(request.url).pathname;
-  if(path.startsWith('/api/'))return likes(request,env.DB,ids);
+  if(path.startsWith('/api/'))return likes(request,env.DB,ids,schema);
   const response=await env.ASSETS.fetch(request);
-  if(path!=='/photos/credits.json')return response;
+  if(path!=='/photos/credits.json'||!env.DB)return response;
   const result=new Response(response.body,response);
   result.headers.set('X-Likes-API','/api/likes');
   return result;

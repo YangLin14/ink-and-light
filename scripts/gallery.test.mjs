@@ -105,3 +105,15 @@ test('archive sorts by date or votes while retaining curated order for ties',()=
   assert.deepEqual(findPhotos(photos,{period:'2026'}),[a,b,c]);
   assert.deepEqual(photos,[a,b,c]);
 });
+
+test('first visitor initializes a fresh D1 table and untrusted votes fail',async()=>{
+  const db=localDatabase(),origin='https://portfolio.test',ids=new Set(['mist']);
+  db.prepare('DROP TABLE photo_likes').bind().run();
+  const schema=await readFile(new URL('../drizzle/0001_photo_likes.sql',import.meta.url),'utf8');
+  const result=await likes(new Request(origin+'/api/likes'),db,ids,schema);
+  assert.deepEqual(await result.json(),{});
+  assert.equal(result.headers.get('cache-control'),'private, no-store');
+  const cookie=result.headers.get('set-cookie').split(';')[0];
+  const vote=new Request(origin+'/api/likes/mist',{method:'PUT',headers:{cookie,origin:'https://elsewhere.test'},body:'{"liked":true}'});
+  assert.equal((await likes(vote,db,ids,schema)).status,403);
+});
