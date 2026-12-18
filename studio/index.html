@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>墨光 Studio · Local editor</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#26352f;font:14px -apple-system,BlinkMacSystemFont,sans-serif}button,input,select,textarea,a{font:inherit;color:inherit;border:1px solid #c9cfc4;border-radius:6px;padding:9px 12px;background:#fffefa;text-decoration:none}button,a,select{cursor:pointer}button:hover,a:hover{border-color:#637a67}button:disabled{opacity:.5;cursor:default}header,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:15px 3vw;border-bottom:1px solid #d9d9ce;background:#f7f6f0;position:sticky;top:0;z-index:3}h1{font:26px Georgia,serif;margin:0}h1 b{background:#9f4836;color:white;padding:3px 6px;font-size:18px}#status{margin-right:auto;max-width:45vw;white-space:pre-wrap;overflow-wrap:anywhere}main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;padding:22px 3vw}aside{position:sticky;top:90px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;padding:0 8px 15px}#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:18px 12px}#cards button{text-align:left;padding:4px;min-width:0;background:none;border:2px solid transparent}#cards button:hover,#cards button.active{border-color:#ab5843}img{display:block;width:100%;aspect-ratio:1.45;object-fit:cover;border-radius:3px;background:#e4e6df}#large{object-fit:contain;background:#232f2a}strong,small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:7px 0 0}small,p{color:#626c64;font-size:13px;line-height:1.5}label{display:block;font-size:13px;margin-top:10px}label input,label select,textarea{display:block;width:100%;margin-top:4px;font-size:14px}.row>*{min-width:0}.fields label,#q{flex:1}#sets{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0}#sets label{margin:0;cursor:pointer;padding:6px 8px;border:1px solid #c9cfc4;border-radius:5px}#sets input{width:auto;display:inline;margin:0 4px 0 0}#sets label:has(:checked),.primary{color:white;background:#354c3f}.danger{color:#983b28}#add,#replace{max-width:100%}#tips{margin:15px 0}.row.actions{margin:14px 0}#count{color:#667166}summary{cursor:pointer}summary:hover{text-decoration:underline}[hidden]{display:none!important}@media(max-width:800px){main{grid-template-columns:1fr 270px;gap:12px}#cards{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}}
+</style>
+<header><h1><b>墨光</b> Studio</h1><span id="status" role="status">Opening your gallery…</span><button id="reload">Reload</button><a href="/preview/" target="_blank" rel="noopener">Preview saved</a><button class="primary" id="save" disabled>Save locally</button></header>
+<main>
+<section>
+<div class="row"><input type="search" id="q" placeholder="Find a title, tag or date"><select id="filter"><option value="">Archive</option><option value="featured">Slideshow</option><option value="highlight">Highlights</option></select><span id="count"></span></div>
+<details id="tips"><summary id="inbox">＋ Add from folder</summary>
+<p>Put finished JPEG, PNG, TIFF or WebP files in Documents/Photography/墨光. Use subfolders for shoots. Reload after adding files. Select a file, then add it or replace the selected photo. For a batch, choose a collection above and select any file in a shoot. Add this folder skips files already imported. Check marks indicate previous imports.</p>
+<div class="row"><select id="source" aria-label="Original file"></select><button id="add" class="primary">Add new photo</button><button id="batch">Add this folder</button><button id="replace">Replace selected</button></div>
+<img id="sample" hidden style="width:210px;object-fit:contain;margin-top:8px" alt="Original preview">
+</details>
+<div id="cards"></div>
+</section>
+<aside id="panel" hidden>
+<img id="large" alt="Selected photo">
+<div class="row actions"><button id="swap">Swap positions</button><button id="remove" class="danger">Remove</button></div>
+<div class="row fields"><label>標題 · Title<input id="title"></label><label>English<input id="english"></label></div>
+<label>Image description<textarea id="alt" rows="2"></textarea></label>
+<div class="row fields"><label>Capture date<input type="date" id="date"></label><label>Subject<select id="category"></select></label></div>
+<label>Collections</label><div id="sets"></div>
+<label>Tags · comma separated<input id="tags"></label>
+<div class="row fields"><label>Show in<select id="placement"><option value="">Archive only</option><option value="highlight">Highlights</option><option value="featured">Slideshow</option></select></label><label>Position<input type="number" id="position" min="1"></label><button id="move">Move</button></div>
+<p>Position follows the selected list above. Archive order also controls collections. Swap exchanges two photos’ positions, including their slideshow and highlight slots.</p>
+<p>Changes stay on this Mac until you run <b>Publish Gallery.command</b>. Removing a photo keeps a local backup. Replacing it keeps the same link and likes.</p>
+</aside>
+</main>
+<script type="module">
+import {names,collections} from '/preview/curation.js';
+const $=id=>document.getElementById(id);
+let photos=[],version,current,dirty=false,swapping=false,entries=[],busy=false;
+const note=(text,error=false)=>{$('status').textContent=text;$('status').className=error?'danger':''};
+const rank=p=>p.featured?'featured':p.highlight?'highlight':'';
+const url=(p,dir='thumb')=>p.source?'/inbox/'+p.source:'/preview/photos/'+dir+'/'+p.file;
+function changed(){
+ dirty=true;$('save').disabled=false;note('Unsaved changes');
+}
+function draw(){
+ const f=$('filter').value,q=$('q').value.trim().toLowerCase();
+ const items=photos.filter(p=>(!f||p[f]||p.collections.includes(f))&&[p.title,p.english,p.alt,p.date,p.category,...p.tags].join(' ').toLowerCase().includes(q));
+ if(['highlight','featured'].includes(f))items.sort((a,b)=>a[f]-b[f]);
+ $('count').textContent=items.length+' photos';
+ const frag=document.createDocumentFragment();
+ for(const p of items){
+   const btn=document.createElement('button'),im=new Image(),name=document.createElement('strong'),caption=document.createElement('small');
+   im.loading='lazy';im.src=url(p);im.alt='';name.textContent=p.title||'Untitled';
+   caption.textContent=(p.source?'New · ':'')+(p.featured?'Slide '+p.featured+' · ':p.highlight?'Pick '+p.highlight+' · ':'')+p.english;
+   btn.classList.toggle('active',p===current);btn.append(im,name,caption);
+   btn.onclick=()=>{
+     if(swapping){
+       const i=photos.indexOf(current),j=photos.indexOf(p);
+       [photos[i],photos[j]]=[p,current];
+       for(const k of ['featured','highlight'])[current[k],p[k]]=[p[k],current[k]];
+       swapping=false;changed();select(current);
+     }else select(p);
+   };
+   frag.append(btn);
+ }
+ $('cards').replaceChildren(frag);
+}
+function select(p){
+ current=p;$('panel').hidden=!p;$('swap').textContent='Swap positions';
+ if(p){
+   $('large').src=url(p,'medium');
+   for(const key of ['title','english','alt','date','category'])$(key).value=p[key]||'';
+   $('tags').value=p.tags.join(', ');
+   for(const box of $('sets').querySelectorAll('input'))box.checked=p.collections.includes(box.value);
+   $('placement').value=rank(p);$('position').value=p[rank(p)]||photos.indexOf(p)+1;
+ }
+ draw();
+}
+function normalize(){
+ for(const k of ['featured','highlight'])photos.filter(p=>p[k]).sort((a,b)=>a[k]-b[k]).forEach((p,i)=>p[k]=i+1);
+}
+function place(at){
+ const k=$('placement').value;
+ delete current.featured;delete current.highlight;normalize();
+ const list=k?photos.filter(p=>p[k]).sort((a,b)=>a[k]-b[k]):photos;
+ if(!k)list.splice(list.indexOf(current),1);
+ list.splice(Math.max(0,at-1),0,current);
+ if(k)list.forEach((p,i)=>p[k]=i+1);
+ changed();select(current);
+}
+$('move').onclick=()=>place(Number($('position').value));
+$('position').onkeydown=e=>{if(e.key==='Enter')$('move').click()};
+$('placement').onchange=()=>place($('placement').value?photos.length:photos.indexOf(current)+1);
+$('swap').onclick=()=>{
+ swapping=!swapping;$('swap').textContent=swapping?'Cancel swap':'Swap positions';
+ note(swapping?'Click a second photo to swap with '+current.title:dirty?'Unsaved changes':'Local gallery');
+};
+$('remove').onclick=()=>{
+ if(!confirm('Remove '+current.title+' from the gallery on save? Your original stays on disk.'))return;
+ const i=photos.indexOf(current);photos.splice(i,1);swapping=false;normalize();changed();select(photos[i]||photos.at(-1));
+};
+for(const [name,en] of Object.entries(names))$('category').add(new Option(name+' / '+en,name));
+for(const s of collections){
+ $('filter').add(new Option(s.title+' / '+s.english,s.id));
+ const box=document.createElement('input'),label=document.createElement('label');
+ box.type='checkbox';box.value=s.id;label.title=s.english;label.append(box,s.title);$('sets').append(label);
+ box.onchange=()=>{current.collections=[...$('sets').querySelectorAll(':checked')].map(el=>el.value);changed()};
+}
+for(const key of ['title','english','alt','date','category','tags']){
+ $(key).oninput=()=>{
+   if(key==='category')current.tags=[...new Set([...current.tags.filter(t=>t!==current.category),$('category').value])];
+   current[key]=key==='tags'?$(key).value.split(/[,，]/).map(t=>t.trim()).filter(Boolean):$(key).value;
+   if(key==='category')$('tags').value=current.tags.join(', ');
+   changed();
+ };
+ if(key==='title'||key==='english')$(key).addEventListener('input',draw);
+}
+$('q').oninput=$('filter').onchange=draw;
+$('source').onchange=()=>{
+ const key=$('source').value;$('sample').hidden=!key;
+ if(key)$('sample').src='/inbox/'+key;
+ $('batch').disabled=$('add').disabled=$('replace').disabled=!key;
+};
+function fromInbox(replace,item=entries.find(x=>x.key===$('source').value),batchSet){
+ if(!item)return;
+ if(photos.some(p=>p.source===item.key))return note('This file is already selected.',true);
+ const stem=item.name.split('/').at(-1).replace(/\.[^.]+$/,'');
+ const set=batchSet||collections.find(s=>s.id===$('filter').value)||collections.find(s=>item.name.split('/').includes(s.title));
+ if(!replace){
+   current={title:stem,english:stem,category:'風景',tags:['風景'],collections:set?[set.id]:[],date:'',alt:stem};
+   photos.unshift(current);
+ }else if(!confirm('Replace '+current.title+' with '+item.name+' and keep existing likes?'))return;
+ current.source=item.key;
+ if(item.date)current.date=item.date;
+ if(batchSet)return;
+ $('q').value='';$('filter').value='';swapping=false;changed();select(current);$('title').focus();
+ note('Check the date, captions and collection before saving.');
+}
+$('batch').onclick=()=>{
+ const selected=entries.find(e=>e.key===$('source').value);
+ const set=collections.find(s=>s.id===$('filter').value)||collections.find(s=>selected.name.split('/').includes(s.title));
+ if(!set)return note('Choose a collection in the Archive menu first.',true);
+ const folder=e=>e.name.split('/').slice(0,-1).join('/');
+ const items=entries.filter(e=>folder(e)===folder(selected)&&!e.used&&!photos.some(p=>p.source===e.key));
+ if(!items.length)return note('All files here are already in your gallery.');
+ if(!confirm('Add '+items.length+' files from '+(folder(selected)||'墨光')+' to '+set.title+'? Review captions and dates before saving.'))return;
+ for(const item of items.reverse())fromInbox(false,item,set);
+ $('q').value='';$('filter').value=set.id;swapping=false;changed();select(current);
+ note(items.length+' added · Check subjects, captions and dates.');
+};
+$('add').onclick=()=>fromInbox(false);$('replace').onclick=()=>fromInbox(true);
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=true}};
+$('reload').onclick=()=>location.reload();
+$('save').onclick=async()=>{
+ if(busy||!dirty)return;
+ if(!confirm('Save these changes locally? Preview before publishing.'))return;
+ busy=true;document.querySelector('main').inert=true;$('save').disabled=true;note('Saving and resizing new images…');
+ try{
+   const res=await fetch('/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({version,photos})});
+   if(!res.ok)throw Error(await res.text());
+   dirty=false;sessionStorage.setItem('saved','yes');location.reload();
+ }catch(e){note(e.message,true);$('save').disabled=false;document.querySelector('main').inert=false;busy=false}
+};
+try{
+ const res=await fetch('/library');if(!res.ok)throw Error(await res.text());
+ ({photos,version,inbox:entries}=await res.json());
+ $('inbox').textContent='＋ Add or replace from 墨光 · '+entries.length+' files';
+ $('source').add(new Option('Choose an original…',''));
+ for(const x of entries)$('source').add(new Option((x.used?'✓ ':'')+x.name,x.key));
+ $('source').onchange();select(photos[0]);
+ note(sessionStorage.getItem('saved')?'Saved locally · Preview before publishing':'Local gallery · '+photos.length+' photos');
+ sessionStorage.removeItem('saved');
+}catch(e){note(e.message,true)}
+</script>
+</html>
