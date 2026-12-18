@@ -34,11 +34,13 @@ for(const p of after){
  const old=before.find(x=>x.id===p.id);
  if(old&&JSON.stringify(old)!==JSON.stringify(p))console.log(old.file!==p.file?'Replace':'Edit',old.title,'→',p.title);
 }
-console.log(after.length+' photos · '+paths.length+' changed files. Check your local preview first.');
-const ui=createInterface({input:process.stdin,output:process.stdout});
-const answer=await ui.question('Publish these changes to public GitHub and the live gallery? Type PUBLISH to continue. ');
-ui.close();
-if(answer!=='PUBLISH'){console.log('Cancelled.');process.exit(0)}
+if(!process.argv.includes('--from-studio')){
+  console.log(after.length+' photos · '+paths.length+' changed files.');
+  const ui=createInterface({input:process.stdin,output:process.stdout});
+  const answer=await ui.question('Publish to public GitHub and the live gallery? [y/N] ');
+  ui.close();
+  if(!/^y(es)?$/i.test(answer.trim())){console.log('Cancelled.');process.exit(0)}
+}
 if(!retry){
  execute('git','add','--',...paths);
  execute('git','commit','-m','Update photographs in Ink & Light Studio','--',...paths);

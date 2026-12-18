@@ -25,7 +25,7 @@ async function library(){
   const imports=existsSync('.local/imports.json')?JSON.parse(await readFile('.local/imports.json','utf8')):{};
   const ids=new Set(JSON.parse(data[2]).map(p=>p.id));
   for(const item of inbox)item.used=ids.has(imports[item.key]);
-  return {photos:JSON.parse(data[2]),version:version(data),inbox,groups:true};
+  return {photos:JSON.parse(data[2]),version:version(data),inbox,groups:true,publish:true};
 }
 
 function updateHome(html,photos,previous){
@@ -164,18 +164,33 @@ createServer(async(req,res)=>{
   try{
     if(req.headers.host!==host+':'+port)return send('text/plain','Invalid host',403);
     const path=new URL(req.url,origin).pathname;
-    if(req.method==='POST'&&path==='/save'){
+    if(req.method==='POST'&&(path==='/save'||path==='/publish')){
       if(req.headers.origin!==origin||req.headers['content-type']!=='application/json')return send('text/plain','Invalid origin',403);
-      if(busy)return send('text/plain','Save already running',409);
+      if(busy)return send('text/plain','A save or publish is already running',409);
       busy=true;
       try{
         let data='';req.setEncoding('utf8');
         for await(const part of req){data+=part;check(data.length<5000000,'Catalog too large');}
-        return send(mime.json,JSON.stringify(await save(JSON.parse(data))));
+        const input=JSON.parse(data);
+        if(path==='/save')return send(mime.json,JSON.stringify(await save(input)));
+        if(input.confirmed!==true)return send('text/plain','Confirmation required',400);
+        check(input.version===version(await snapshot()),'Gallery changed. Reload Studio before publishing.');
+        if(input.photos)await save(input);
+        try{
+          const {stdout}=await run(process.execPath,['studio/publish.mjs','--from-studio'],{
+            env:{...process.env,GIT_TERMINAL_PROMPT:'0'},maxBuffer:2*1024*1024
+          });
+          const unchanged=stdout.includes('Your gallery is up to date.');
+          return send(mime.json,JSON.stringify({unchanged}));
+        }catch(error){
+          console.error(error.stdout,error.stderr);
+          const detail=(error.stderr||'').split('\n').find(line=>/fatal:|AssertionError|error:|rejected/i.test(line));
+          return send(mime.json,JSON.stringify({failed:true,message:detail||'See the Studio terminal for details.'}));
+        }
       }finally{busy=false;}
     }
     if(req.method!=='GET')return send('text/plain','Method not allowed',405);
-    if(path==='/studio-version')return send('text/plain','frames-v1');
+    if(path==='/studio-version')return send('text/plain','publish-v2');
     if(path==='/library')return send(mime.json,JSON.stringify(await library()));
     const entry=inbox.find(x=>'/inbox/'+x.key===path);
     if(entry)return send('image/jpeg',await convert('preview',entry.name));

@@ -20,14 +20,19 @@ Highlights, Collections and Archive share one page. The header search jumps stra
 
 Copy link in the archive shares the selected filters and sort order, for example `#archive?series=stars`. The viewer shares a single photo with `#photo/meteors-3052`. Use the deployed site's address when sharing externally.
 
+A **collection** brings together work on a theme. A photo can belong to several collections. A **frame group** puts 2–5 views of the same subject or moment behind one archive tile. Open the tile to switch frames or compare them side by side. Each frame keeps its own date, likes, link and collection memberships.
+
 ## Edit with Studio on macOS
 
 1. Put finished RGB JPEG, PNG, WebP or TIFF exports in `~/Documents/Photography/墨光/`. Use one subfolder per shoot and a long edge of at least 2400 pixels. Keep RAW files in your normal photo library. Studio only reads originals. Moving or deleting a file from the inbox never removes a published photo.
-2. Double-click **Edit Gallery.command** in Finder. Leave Terminal open. Studio runs at `http://127.0.0.1:8734/` on your Mac. It requires Node 24, Python 3 with Pillow and the WebP `cwebp` encoder. The launchers support Homebrew and nvm, and the importer checks for Anaconda Python. Set `INK_INBOX` or `INK_PYTHON` to override the defaults.
+2. Double-click **Edit Gallery.command** in Finder. Leave Terminal open. Studio opens on your Mac at `http://127.0.0.1:8734/` or the next available port. It requires Node 24, Python 3 with Pillow and the WebP `cwebp` encoder. The launchers support Homebrew and nvm, and the importer checks for Anaconda Python. Set `INK_INBOX` or `INK_PYTHON` to override the defaults.
 3. Click any thumbnail to edit its text, date, subject, tags and collections. Use **Swap positions** and click another thumbnail to exchange their places. Choose **Show in** to assign a slide or highlight, then use **Position** and **Move**. Keep one landscape opening slide, at least one highlight and at least one member of each collection.
 4. For new work, expand **Add or replace**. Pick a file, or choose a collection in the Archive menu and use **Add this folder** for the selected file’s siblings. Studio reads the capture date when available. Check the dates, default subjects and filename-based titles and descriptions before publishing. Use **Replace selected** for a re-edit that should keep the link and likes. For a different photograph, use **Add new photo** and remove the old one.
-5. Choose **Save locally**, then **Preview saved**. Review the gallery before publishing. Studio keeps replaced or removed derivatives and prior metadata in `.local/history/`. Reload discards unsaved edits. Press Control-C in Terminal to stop Studio.
-6. Double-click **Publish Gallery.command** and review the list. Type `PUBLISH` to commit the gallery changes to public GitHub and trigger Cloudflare. Previously published files remain in Git history even after removal. Neither Studio nor the originals folder is served by the public Worker.
+5. To group alternate shots, select a cover, click **Add frame**, then click another thumbnail. Use **Set cover** or the arrows to change their order. **Separate** releases one frame and **Ungroup** releases all of them. Both preserve the photos and their collection memberships.
+6. To preview first, choose **Save locally**, then **Preview saved**. Studio keeps replaced or removed derivatives and prior metadata in `.local/history/`. Reload discards unsaved edits. Press Control-C in Terminal to stop Studio.
+7. Click **Publish** and choose **Yes** to save any pending edits, run the checks and push the gallery changes to public GitHub. Cloudflare deploys from there. **No** closes the popup and leaves your edits in place. Previously published files remain in Git history even after removal. Studio and your originals stay on your Mac.
+
+For future album imports, reuse the local `墨光.zip` in the inbox and check `.local/selection.csv` for already processed files. Studio ignores ZIPs. Only export individual files you want to add through the editor.
 
 ## Edit the collection manually
 

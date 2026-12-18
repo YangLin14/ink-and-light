@@ -15,11 +15,23 @@
 #members button:first-child::after { content:"Cover"; font-size:11px; }
 #cards button.member { background:#e0e8dd; }
 #group b { margin-right:auto; font-size:13px; }
+#publish { padding-inline:22px; }
+#publish-dialog { border:0; background:#f7f6f0; color:#26352f; max-width:min(90%,420px); padding:28px; border-radius:12px; }
+#publish-dialog::backdrop { background:#0d1714aa; }
+#publish-dialog h2 { margin:0; font:25px Georgia,serif; }
+#publish-dialog p { font-size:15px; margin:16px 0 22px; }
+#publish-dialog .row { justify-content:flex-end; }
+#publish-dialog button { min-width:88px; }
 </style>
-<header><h1><b>墨光</b> Studio</h1><span id="status" role="status">Opening your gallery…</span><button id="reload">Reload</button><a href="/preview/" target="_blank" rel="noopener">Preview saved</a><button class="primary" id="save" disabled>Save locally</button></header>
+<header><h1><b>墨光</b> Studio</h1><span id="status" role="status">Opening your gallery…</span><button id="reload">Reload</button><a href="/preview/" target="_blank" rel="noopener">Preview saved</a><button id="save" disabled>Save locally</button><button class="primary" id="publish" disabled>Publish</button></header>
+<dialog id="publish-dialog" aria-labelledby="publish-title" aria-describedby="publish-message">
+  <h2 id="publish-title">Publish to 墨光?</h2>
+  <p id="publish-message"></p>
+  <div class="row"><button autofocus id="no">No</button><button class="primary" id="yes">Yes</button></div>
+</dialog>
 <main>
 <section>
-<div class="row"><input type="search" id="q" placeholder="Find a title, tag or date"><select id="filter"><option value="">Archive</option><option value="featured">Slideshow</option><option value="highlight">Highlights</option><option value="stack">Grouped photos</option></select><span id="count"></span></div>
+<div class="row"><input type="search" id="q" placeholder="Find a title, tag or date"><select id="filter"><option value="">Archive</option><option value="featured">Slideshow</option><option value="highlight">Highlights</option><option value="stack">Frame groups</option></select><span id="count"></span></div>
 <details id="tips"><summary id="inbox">＋ Add from folder</summary>
 <p>Put finished JPEG, PNG, TIFF or WebP files in Documents/Photography/墨光. Use subfolders for shoots. Reload after adding files. Select a file, then add it or replace the selected photo. For a batch, choose a collection above and select any file in a shoot. Add this folder skips files already imported. Check marks indicate previous imports.</p>
 <div class="row"><select id="source" aria-label="Original file"></select><button id="add" class="primary">Add new photo</button><button id="batch">Add this folder</button><button id="replace">Replace selected</button></div>
@@ -31,7 +43,7 @@
 <img id="large" alt="Selected photo">
 <div class="row actions"><button id="swap">Swap positions</button><button id="remove" class="danger">Remove</button></div>
 <div id="group">
-  <div class="row"><b id="group-title">Photo group</b><button id="attach">＋ Add frame</button></div>
+  <div class="row"><b id="group-title">Frame group</b><button id="attach">＋ Add frame</button></div>
   <div id="members"></div>
   <div id="group-tools" class="row">
     <button id="lead">Set cover</button>
@@ -44,11 +56,11 @@
 <div class="row fields"><label>標題 · Title<input id="title"></label><label>English<input id="english"></label></div>
 <label>Image description<textarea id="alt" rows="2"></textarea></label>
 <div class="row fields"><label>Capture date<input type="date" id="date"></label><label>Subject<select id="category"></select></label></div>
-<label>Collections</label><div id="sets"></div>
+<label>Collections · Browse by theme</label><div id="sets"></div>
 <label>Tags · comma separated<input id="tags"></label>
-<div class="row fields"><label>Show in<select id="placement"><option value="">Archive only</option><option value="highlight">Highlights</option><option value="stack">Grouped photos</option><option value="featured">Slideshow</option></select></label><label>Position<input type="number" id="position" min="1"></label><button id="move">Move</button></div>
+<div class="row fields"><label>Show in<select id="placement"><option value="">Archive only</option><option value="highlight">Highlights</option><option value="featured">Slideshow</option></select></label><label>Position<input type="number" id="position" min="1"></label><button id="move">Move</button></div>
 <p>Position follows the selected list above. Archive order also controls collections. Swap exchanges two photos’ positions, including their slideshow and highlight slots.</p>
-<p>Changes stay on this Mac until you run <b>Publish Gallery.command</b>. Removing a photo keeps a local backup. Replacing it keeps the same link and likes.</p>
+<p>Use <b>Publish</b> to put your edits online. Frame groups share one tile. Collections organize photos by theme. Removing a photo keeps a local backup. Replacing it keeps the same link and likes.</p>
 </aside>
 </main>
 <script type="module">
@@ -80,7 +92,7 @@ function orderFrames(index){
 }
 function renderGroup(){
  const list=members(current),i=list.indexOf(current);
- $('group-title').textContent=list.length===1?'Photo group':'Group · '+list.length+' frames';
+ $('group-title').textContent=list.length===1?'Frame group':'Frame group · '+list.length+' frames';
  $('members').replaceChildren();
  $('group-tools').hidden=$('members').hidden=list.length===1;
  $('attach').disabled=list.length>=5;
@@ -97,6 +109,7 @@ function renderGroup(){
 $('attach').onclick=()=>{
  swapping=false;$('swap').textContent='Swap positions';
  attaching=!attaching;renderGroup();
+ if(attaching&&$('filter').value==='stack'){$('filter').value='';draw();}
  note(attaching?'Click a photo to group with '+current.title:dirty?'Unsaved changes':'Local gallery');
 };
 $('lead').onclick=()=>orderFrames(0);
@@ -231,7 +244,7 @@ $('batch').onclick=()=>{
  note(items.length+' added · Check subjects, captions and dates.');
 };
 $('add').onclick=()=>fromInbox(false);$('replace').onclick=()=>fromInbox(true);
-window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=true}};
+window.onbeforeunload=e=>{if(dirty||busy){e.preventDefault();e.returnValue=true}};
 $('reload').onclick=()=>location.reload();
 $('save').onclick=async()=>{
  if(busy||!dirty)return;
@@ -240,8 +253,36 @@ $('save').onclick=async()=>{
  try{
    const res=await fetch('/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({version,photos})});
    if(!res.ok)throw Error(await res.text());
-   dirty=false;sessionStorage.setItem('saved','yes');location.reload();
+   dirty=false;busy=false;sessionStorage.setItem('saved','yes');location.reload();
  }catch(e){note(e.message,true);$('save').disabled=false;document.querySelector('main').inert=false;busy=false}
+};
+$('publish').onclick=()=>{
+ if(busy)return;
+ $('publish-message').textContent=(dirty?'Save and publish these edits':'Publish saved changes')+
+   ' to public GitHub and the live gallery? Your gallery contains '+photos.length+' photos.';
+ $('publish-dialog').showModal();
+};
+$('no').onclick=()=>$('publish-dialog').close();
+$('yes').onclick=async()=>{
+ if(busy||!$('publish-dialog').open)return;
+ $('publish-dialog').close();busy=true;
+ document.querySelector('main').inert=true;
+ for(const id of ['save','reload','publish'])$(id).disabled=true;
+ note('Checking photos and publishing…');
+ try{
+   const res=await fetch('/publish',{method:'POST',headers:{'Content-Type':'application/json'},
+     body:JSON.stringify({confirmed:true,version,photos:dirty?photos:undefined})});
+   if(!res.ok)throw Error(await res.text());
+   const result=await res.json();
+   dirty=false;busy=false;
+   sessionStorage.setItem('publish-result',JSON.stringify(result));
+   location.reload();
+ }catch(e){
+   busy=false;document.querySelector('main').inert=false;
+   $('publish').disabled=$('reload').disabled=false;
+   $('save').disabled=!dirty;
+   note(e.message,true);
+ }
 };
 try{
  const res=await fetch('/library');if(!res.ok)throw Error(await res.text());
@@ -254,6 +295,12 @@ try{
  $('source').onchange();select(photos[0]);
  note(sessionStorage.getItem('saved')?'Saved locally · Preview before publishing':'Local gallery · '+photos.length+' photos');
  sessionStorage.removeItem('saved');
+ if(!library.publish)note('Reopen Edit Gallery.command to enable Publish.',true);
+ else $('publish').disabled=false;
+ const result=JSON.parse(sessionStorage.getItem('publish-result')||'null');
+ sessionStorage.removeItem('publish-result');
+ if(result?.failed)note('Saved locally. Publish failed. '+result.message,true);
+ else if(result)note(result.unchanged?'Gallery is up to date.':'Pushed to GitHub. Cloudflare will deploy the update.');
 }catch(e){note(e.message,true)}
 </script>
 </html>

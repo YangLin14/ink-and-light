@@ -5,9 +5,9 @@ export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 for bin in "$HOME"/.nvm/versions/node/v24.*/bin(Nn); do
   export PATH="$bin:$PATH"
 done
-for port in 8734 8735 8736; do
+for port in 8734 8735 8736 8737 8738; do
   url="http://127.0.0.1:$port/"
-  if [[ "$(curl -fsS "${url}studio-version" 2>/dev/null || true)" == frames-v1 ]]; then
+  if [[ "$(curl -fsS "${url}studio-version" 2>/dev/null || true)" == publish-v2 ]]; then
     open "$url"
     exit
   fi
