@@ -9,7 +9,7 @@
     "category": "風景",
     "width": 2400,
     "height": 1600,
-    "featured": 4,
+    "featured": 3,
     "heroPosition": "56% 47%",
     "collections": [
       "coast"
@@ -18,7 +18,9 @@
       "風景",
       "海岸",
       "旅遊"
-    ]
+    ],
+    "stack": "set-diverging-wakes",
+    "frame": 1
   },
   {
     "id": "facing-the-tide",
@@ -40,7 +42,9 @@
       "剪影",
       "海岸",
       "旅遊"
-    ]
+    ],
+    "stack": "set-facing-the-tide",
+    "frame": 1
   },
   {
     "id": "piano-and-ink",
@@ -52,7 +56,7 @@
     "category": "舞台",
     "width": 1600,
     "height": 2400,
-    "highlight": 8,
+    "highlight": 7,
     "collections": [
       "piano"
     ],
@@ -61,7 +65,9 @@
       "音樂",
       "舞台",
       "鋼琴"
-    ]
+    ],
+    "stack": "set-piano-and-ink",
+    "frame": 1
   },
   {
     "id": "meteors-3052",
@@ -73,7 +79,6 @@
     "category": "星空",
     "width": 2400,
     "height": 1600,
-    "featured": 1,
     "heroPosition": "50% 94%",
     "collections": [
       "stars"
@@ -84,7 +89,10 @@
       "夜景",
       "剪影",
       "星空"
-    ]
+    ],
+    "stack": "set-meteors-3052",
+    "frame": 1,
+    "highlight": 16
   },
   {
     "id": "blue-hour",
@@ -104,7 +112,9 @@
     "tags": [
       "人物",
       "夜景"
-    ]
+    ],
+    "stack": "set-blue-hour",
+    "frame": 1
   },
   {
     "id": "a-figure-in-red",
@@ -183,7 +193,9 @@
       "音樂",
       "舞台",
       "鋼琴"
-    ]
+    ],
+    "stack": "set-piano-and-ink",
+    "frame": 2
   },
   {
     "id": "a-bowl-of-congee",
@@ -216,7 +228,7 @@
     "category": "風景",
     "width": 1600,
     "height": 2400,
-    "highlight": 14,
+    "highlight": 13,
     "collections": [
       "coast"
     ],
@@ -226,7 +238,9 @@
       "夕陽",
       "海岸",
       "旅遊"
-    ]
+    ],
+    "stack": "set-under-a-pink-sky",
+    "frame": 1
   },
   {
     "id": "under-the-basket",
@@ -263,7 +277,9 @@
     ],
     "tags": [
       "風景"
-    ]
+    ],
+    "stack": "set-over-the-rocks",
+    "frame": 1
   },
   {
     "id": "convention-finds",
@@ -300,7 +316,9 @@
       "人物",
       "音樂",
       "舞台"
-    ]
+    ],
+    "stack": "set-high-note",
+    "frame": 1
   },
   {
     "id": "by-the-stands",
@@ -319,7 +337,9 @@
       "人物",
       "朋友",
       "體育"
-    ]
+    ],
+    "stack": "set-by-the-stands",
+    "frame": 1
   },
   {
     "id": "three-in-the-open",
@@ -361,7 +381,9 @@
       "人物",
       "朋友",
       "日常"
-    ]
+    ],
+    "stack": "set-working-it-out",
+    "frame": 2
   },
   {
     "id": "at-the-landing",
@@ -373,14 +395,16 @@
     "category": "人物",
     "width": 1600,
     "height": 2400,
-    "highlight": 12,
+    "highlight": 11,
     "collections": [
       "neon"
     ],
     "tags": [
       "人物",
       "夜景"
-    ]
+    ],
+    "stack": "set-at-the-landing",
+    "frame": 1
   },
   {
     "id": "this-way-please",
@@ -398,7 +422,9 @@
     "tags": [
       "動漫展",
       "扮裝"
-    ]
+    ],
+    "stack": "set-this-way-please",
+    "frame": 1
   },
   {
     "id": "strings-in-green-light",
@@ -418,7 +444,9 @@
       "音樂",
       "舞台",
       "吉他"
-    ]
+    ],
+    "stack": "set-down-the-neck",
+    "frame": 2
   },
   {
     "id": "a-seat-in-the-hills",
@@ -430,7 +458,7 @@
     "category": "風景",
     "width": 2400,
     "height": 1600,
-    "featured": 5,
+    "featured": 4,
     "heroPosition": "50% 52%",
     "collections": [
       "friends",
@@ -441,7 +469,9 @@
       "風景",
       "旅遊",
       "朋友"
-    ]
+    ],
+    "stack": "set-a-seat-in-the-hills",
+    "frame": 1
   },
   {
     "id": "reading-light",
@@ -513,7 +543,9 @@
     "tags": [
       "人物",
       "夜景"
-    ]
+    ],
+    "stack": "set-jersey-in-violet",
+    "frame": 1
   },
   {
     "id": "red-clouds",
@@ -531,7 +563,9 @@
     "tags": [
       "動漫展",
       "扮裝"
-    ]
+    ],
+    "stack": "set-adjusting-the-collar",
+    "frame": 3
   },
   {
     "id": "under-the-waves",
@@ -543,7 +577,7 @@
     "category": "日常",
     "width": 2400,
     "height": 1600,
-    "highlight": 10,
+    "highlight": 9,
     "collections": [
       "aquarium"
     ],
@@ -552,7 +586,9 @@
       "旅遊",
       "水族館",
       "日常"
-    ]
+    ],
+    "stack": "set-under-the-waves",
+    "frame": 1
   },
   {
     "id": "an-orange-bloom",
@@ -607,7 +643,9 @@
       "風景",
       "夜景",
       "星空"
-    ]
+    ],
+    "stack": "set-meteors-3052",
+    "frame": 3
   },
   {
     "id": "follow-the-arrow",
@@ -651,7 +689,9 @@
       "音樂",
       "舞台",
       "吉他"
-    ]
+    ],
+    "stack": "set-down-the-neck",
+    "frame": 1
   },
   {
     "id": "harbour-sign",
@@ -689,7 +729,9 @@
     "tags": [
       "動漫展",
       "扮裝"
-    ]
+    ],
+    "stack": "set-ruby-hilt",
+    "frame": 2
   },
   {
     "id": "petals-in-the-sun",
@@ -725,7 +767,9 @@
     "tags": [
       "人物",
       "朋友"
-    ]
+    ],
+    "stack": "set-the-patterned-chair",
+    "frame": 1
   },
   {
     "id": "beside-the-beacon",
@@ -746,7 +790,9 @@
       "夜景",
       "剪影",
       "星空"
-    ]
+    ],
+    "stack": "set-meteors-3021",
+    "frame": 2
   },
   {
     "id": "the-turn",
@@ -768,7 +814,9 @@
       "城市",
       "旅遊",
       "建築"
-    ]
+    ],
+    "stack": "set-a-spiral-overhead",
+    "frame": 2
   },
   {
     "id": "steak-dinner",
@@ -804,7 +852,9 @@
     "tags": [
       "動漫展",
       "扮裝"
-    ]
+    ],
+    "stack": "set-ruby-hilt",
+    "frame": 1
   },
   {
     "id": "side-by-side",
@@ -843,7 +893,9 @@
       "人物",
       "音樂",
       "舞台"
-    ]
+    ],
+    "stack": "set-opening-number",
+    "frame": 2
   },
   {
     "id": "centered-under-the-stars",
@@ -866,7 +918,9 @@
       "剪影",
       "星空",
       "朋友"
-    ]
+    ],
+    "stack": "set-centered-under-the-stars",
+    "frame": 1
   },
   {
     "id": "under-violet-water",
@@ -957,7 +1011,6 @@
     "category": "星空",
     "width": 2400,
     "height": 1600,
-    "highlight": 7,
     "collections": [
       "stars"
     ],
@@ -965,7 +1018,10 @@
       "風景",
       "夜景",
       "星空"
-    ]
+    ],
+    "stack": "set-meteors-3021",
+    "frame": 1,
+    "featured": 5
   },
   {
     "id": "beside-the-pier",
@@ -1040,7 +1096,9 @@
       "人物",
       "音樂",
       "舞台"
-    ]
+    ],
+    "stack": "set-high-note",
+    "frame": 2
   },
   {
     "id": "nap-time",
@@ -1078,7 +1136,9 @@
     "tags": [
       "動漫展",
       "扮裝"
-    ]
+    ],
+    "stack": "set-blue-satin",
+    "frame": 1
   },
   {
     "id": "arms-folded",
@@ -1101,7 +1161,9 @@
       "剪影",
       "星空",
       "朋友"
-    ]
+    ],
+    "stack": "set-centered-under-the-stars",
+    "frame": 2
   },
   {
     "id": "flag-on-the-pier",
@@ -1120,7 +1182,9 @@
       "風景",
       "海岸",
       "旅遊"
-    ]
+    ],
+    "stack": "set-out-to-sea",
+    "frame": 2
   },
   {
     "id": "coastal-pause",
@@ -1132,7 +1196,7 @@
     "category": "人物",
     "width": 2400,
     "height": 1600,
-    "featured": 3,
+    "featured": 1,
     "heroPosition": "50% 55%",
     "collections": [
       "coast"
@@ -1141,7 +1205,9 @@
       "人物",
       "海岸",
       "旅遊"
-    ]
+    ],
+    "stack": "set-coastal-pause",
+    "frame": 1
   },
   {
     "id": "piano-in-the-light",
@@ -1161,7 +1227,9 @@
       "音樂",
       "舞台",
       "鋼琴"
-    ]
+    ],
+    "stack": "set-solo",
+    "frame": 2
   },
   {
     "id": "red-at-the-corner",
@@ -1201,7 +1269,9 @@
     "tags": [
       "動漫展",
       "扮裝"
-    ]
+    ],
+    "stack": "set-adjusting-the-collar",
+    "frame": 1
   },
   {
     "id": "two-at-night",
@@ -1222,7 +1292,9 @@
       "夜景",
       "剪影",
       "星空"
-    ]
+    ],
+    "stack": "set-meteors-3029",
+    "frame": 3
   },
   {
     "id": "by-the-window",
@@ -1282,7 +1354,9 @@
       "音樂",
       "舞台",
       "鋼琴"
-    ]
+    ],
+    "stack": "set-solo",
+    "frame": 3
   },
   {
     "id": "sea-breeze",
@@ -1322,7 +1396,9 @@
       "旅遊",
       "建築",
       "日常"
-    ]
+    ],
+    "stack": "set-looking-up",
+    "frame": 2
   },
   {
     "id": "lantern-walk",
@@ -1360,7 +1436,9 @@
     "tags": [
       "動漫展",
       "扮裝"
-    ]
+    ],
+    "stack": "set-drawn-blade",
+    "frame": 1
   },
   {
     "id": "bedside-companion",
@@ -1420,7 +1498,9 @@
       "城市",
       "旅遊",
       "建築"
-    ]
+    ],
+    "stack": "set-victoria-harbour",
+    "frame": 1
   },
   {
     "id": "mid-story",
@@ -1439,7 +1519,9 @@
       "人物",
       "朋友",
       "日常"
-    ]
+    ],
+    "stack": "set-mid-story",
+    "frame": 1
   },
   {
     "id": "taking-flight",
@@ -1457,7 +1539,9 @@
     "tags": [
       "動漫展",
       "模型"
-    ]
+    ],
+    "stack": "set-taking-flight",
+    "frame": 1
   },
   {
     "id": "under-the-branches",
@@ -1512,7 +1596,9 @@
     "tags": [
       "美食",
       "靜物"
-    ]
+    ],
+    "stack": "set-flare",
+    "frame": 3
   },
   {
     "id": "guitar-in-neon",
@@ -1532,7 +1618,9 @@
       "音樂",
       "舞台",
       "吉他"
-    ]
+    ],
+    "stack": "set-electric",
+    "frame": 2
   },
   {
     "id": "presenting",
@@ -1590,7 +1678,9 @@
     "tags": [
       "動漫展",
       "扮裝"
-    ]
+    ],
+    "stack": "set-the-red-brim",
+    "frame": 2
   },
   {
     "id": "cutlet-curry",
@@ -1627,7 +1717,9 @@
       "人物",
       "朋友",
       "體育"
-    ]
+    ],
+    "stack": "set-a-good-laugh",
+    "frame": 1
   },
   {
     "id": "in-black-and-white",
@@ -1647,7 +1739,9 @@
       "音樂",
       "舞台",
       "鋼琴"
-    ]
+    ],
+    "stack": "set-piano-and-ink",
+    "frame": 3
   },
   {
     "id": "on-the-court",
@@ -1709,7 +1803,9 @@
       "城市",
       "旅遊",
       "建築"
-    ]
+    ],
+    "stack": "set-a-spiral-overhead",
+    "frame": 1
   },
   {
     "id": "within-reach",
@@ -1801,7 +1897,9 @@
       "音樂",
       "舞台",
       "鋼琴"
-    ]
+    ],
+    "stack": "set-under-the-lid",
+    "frame": 1
   },
   {
     "id": "along-the-railings",
@@ -1896,7 +1994,9 @@
       "風景",
       "海岸",
       "旅遊"
-    ]
+    ],
+    "stack": "set-out-to-sea",
+    "frame": 1
   },
   {
     "id": "double-image",
@@ -1916,7 +2016,9 @@
       "音樂",
       "舞台",
       "鋼琴"
-    ]
+    ],
+    "stack": "set-under-the-lid",
+    "frame": 2
   },
   {
     "id": "ticket-in-hand",
@@ -1972,7 +2074,9 @@
     "tags": [
       "動漫展",
       "扮裝"
-    ]
+    ],
+    "stack": "set-the-red-brim",
+    "frame": 4
   },
   {
     "id": "pilot-boat",
@@ -1991,7 +2095,9 @@
       "風景",
       "海岸",
       "旅遊"
-    ]
+    ],
+    "stack": "set-diverging-wakes",
+    "frame": 3
   },
   {
     "id": "at-home",
@@ -2048,7 +2154,9 @@
       "人物",
       "朋友",
       "日常"
-    ]
+    ],
+    "stack": "set-working-it-out",
+    "frame": 1
   },
   {
     "id": "the-passage",
@@ -2090,7 +2198,9 @@
       "旅遊",
       "動漫展",
       "模型"
-    ]
+    ],
+    "stack": "set-a-shelf-of-characters",
+    "frame": 2
   },
   {
     "id": "moon-on-the-water",
@@ -2203,7 +2313,9 @@
     "tags": [
       "動漫展",
       "扮裝"
-    ]
+    ],
+    "stack": "set-two-behind-a-fan",
+    "frame": 1
   },
   {
     "id": "the-shot",
@@ -2247,7 +2359,9 @@
       "城市",
       "旅遊",
       "建築"
-    ]
+    ],
+    "stack": "set-victoria-harbour",
+    "frame": 3
   },
   {
     "id": "after-sunset",
@@ -2341,7 +2455,9 @@
     "tags": [
       "風景",
       "花草"
-    ]
+    ],
+    "stack": "set-willow-garden",
+    "frame": 1
   },
   {
     "id": "whose-turn",
@@ -2373,7 +2489,7 @@
     "category": "動漫展",
     "width": 2400,
     "height": 1600,
-    "highlight": 13,
+    "highlight": 12,
     "collections": [
       "anime"
     ],
@@ -2419,7 +2535,9 @@
     "tags": [
       "動漫展",
       "扮裝"
-    ]
+    ],
+    "stack": "set-the-red-brim",
+    "frame": 1
   },
   {
     "id": "path-by-the-pond",
@@ -2438,7 +2556,9 @@
       "風景",
       "花草",
       "建築"
-    ]
+    ],
+    "stack": "set-willow-garden",
+    "frame": 3
   },
   {
     "id": "deep-red",
@@ -2456,7 +2576,9 @@
     "tags": [
       "人物",
       "夜景"
-    ]
+    ],
+    "stack": "set-hands-in-his-hair",
+    "frame": 2
   },
   {
     "id": "meteors-3064",
@@ -2475,7 +2597,9 @@
       "風景",
       "夜景",
       "星空"
-    ]
+    ],
+    "stack": "set-meteors-3063",
+    "frame": 2
   },
   {
     "id": "the-blue-panel",
@@ -2525,7 +2649,7 @@
     "category": "風景",
     "width": 2400,
     "height": 1600,
-    "highlight": 16,
+    "highlight": 15,
     "collections": [
       "coast"
     ],
@@ -2534,7 +2658,9 @@
       "夕陽",
       "海岸",
       "旅遊"
-    ]
+    ],
+    "stack": "set-sunset-on-the-rocks",
+    "frame": 1
   },
   {
     "id": "black-parasol",
@@ -2589,7 +2715,9 @@
       "剪影",
       "海岸",
       "旅遊"
-    ]
+    ],
+    "stack": "set-looking-up",
+    "frame": 1
   },
   {
     "id": "night-bend",
@@ -2670,7 +2798,9 @@
       "人物",
       "朋友",
       "體育"
-    ]
+    ],
+    "stack": "set-by-the-stands",
+    "frame": 3
   },
   {
     "id": "stones-in-the-stream",
@@ -2688,7 +2818,9 @@
     "tags": [
       "風景",
       "花草"
-    ]
+    ],
+    "stack": "set-over-the-rocks",
+    "frame": 2
   },
   {
     "id": "at-the-table",
@@ -2724,7 +2856,9 @@
     "tags": [
       "動漫展",
       "扮裝"
-    ]
+    ],
+    "stack": "set-red-and-blue",
+    "frame": 2
   },
   {
     "id": "twin-moons",
@@ -2783,7 +2917,9 @@
       "夕陽",
       "海岸",
       "旅遊"
-    ]
+    ],
+    "stack": "set-sunset-on-the-rocks",
+    "frame": 2
   },
   {
     "id": "shared-laughter",
@@ -2795,7 +2931,7 @@
     "category": "日常",
     "width": 2400,
     "height": 1600,
-    "highlight": 11,
+    "highlight": 10,
     "collections": [
       "friends"
     ],
@@ -2821,7 +2957,9 @@
     "tags": [
       "動漫展",
       "模型"
-    ]
+    ],
+    "stack": "set-close-quarters",
+    "frame": 2
   },
   {
     "id": "in-the-doorway",
@@ -2839,7 +2977,9 @@
     "tags": [
       "人物",
       "夜景"
-    ]
+    ],
+    "stack": "set-in-the-doorway",
+    "frame": 1
   },
   {
     "id": "a-garden-wedding",
@@ -2896,7 +3036,9 @@
     "tags": [
       "動漫展",
       "扮裝"
-    ]
+    ],
+    "stack": "set-the-red-brim",
+    "frame": 3
   },
   {
     "id": "pastel-bay",
@@ -2975,7 +3117,9 @@
       "人物",
       "夜景",
       "剪影"
-    ]
+    ],
+    "stack": "set-camera-in-the-dark",
+    "frame": 1
   },
   {
     "id": "tiny-guitarist",
@@ -3038,7 +3182,9 @@
       "人物",
       "音樂",
       "舞台"
-    ]
+    ],
+    "stack": "set-opening-number",
+    "frame": 1
   },
   {
     "id": "under-the-pine",
@@ -3095,7 +3241,9 @@
       "人物",
       "美食",
       "朋友"
-    ]
+    ],
+    "stack": "set-tea-break",
+    "frame": 1
   },
   {
     "id": "split-in-two",
@@ -3113,7 +3261,9 @@
     "tags": [
       "動漫展",
       "扮裝"
-    ]
+    ],
+    "stack": "set-this-way-please",
+    "frame": 2
   },
   {
     "id": "meteors-3051",
@@ -3134,7 +3284,9 @@
       "夜景",
       "剪影",
       "星空"
-    ]
+    ],
+    "stack": "set-meteors-3052",
+    "frame": 2
   },
   {
     "id": "a-wave-hello",
@@ -3366,7 +3518,9 @@
       "香港",
       "城市",
       "旅遊"
-    ]
+    ],
+    "stack": "set-a-spiral-overhead",
+    "frame": 3
   },
   {
     "id": "on-patrol",
@@ -3443,7 +3597,9 @@
     "tags": [
       "人物",
       "朋友"
-    ]
+    ],
+    "stack": "set-under-the-neon-sign",
+    "frame": 2
   },
   {
     "id": "light-in-a-jar",
@@ -3502,7 +3658,9 @@
       "夕陽",
       "海岸",
       "旅遊"
-    ]
+    ],
+    "stack": "set-facing-the-tide",
+    "frame": 3
   },
   {
     "id": "violet-spell",
@@ -3520,7 +3678,9 @@
     "tags": [
       "動漫展",
       "扮裝"
-    ]
+    ],
+    "stack": "set-violet-spell",
+    "frame": 1
   },
   {
     "id": "screen-light",
@@ -3619,7 +3779,9 @@
       "人物",
       "夜景",
       "朋友"
-    ]
+    ],
+    "stack": "set-meeting-eyes",
+    "frame": 2
   },
   {
     "id": "above-the-street",
@@ -3736,7 +3898,9 @@
       "剪影",
       "星空",
       "城市"
-    ]
+    ],
+    "stack": "set-meteors-3029",
+    "frame": 1
   },
   {
     "id": "clownfish-in-formation",
@@ -3814,7 +3978,9 @@
       "人物",
       "夜景",
       "剪影"
-    ]
+    ],
+    "stack": "set-jersey-in-violet",
+    "frame": 2
   },
   {
     "id": "a-raised-palm",
@@ -3870,7 +4036,9 @@
       "夕陽",
       "海岸",
       "旅遊"
-    ]
+    ],
+    "stack": "set-under-a-pink-sky",
+    "frame": 2
   },
   {
     "id": "a-curious-look",
@@ -3946,7 +4114,9 @@
     "tags": [
       "動漫展",
       "扮裝"
-    ]
+    ],
+    "stack": "set-elfin-gesture",
+    "frame": 1
   },
   {
     "id": "at-the-sideline",
@@ -3965,7 +4135,9 @@
       "人物",
       "朋友",
       "體育"
-    ]
+    ],
+    "stack": "set-by-the-stands",
+    "frame": 2
   },
   {
     "id": "last-light-on-glass",
@@ -4102,7 +4274,9 @@
       "音樂",
       "舞台",
       "鋼琴"
-    ]
+    ],
+    "stack": "set-solo",
+    "frame": 1
   },
   {
     "id": "rabbit-in-the-hall",
@@ -4160,7 +4334,9 @@
     "tags": [
       "人物",
       "朋友"
-    ]
+    ],
+    "stack": "set-mid-story",
+    "frame": 2
   },
   {
     "id": "woodland-falls",
@@ -4178,7 +4354,9 @@
     "tags": [
       "風景",
       "花草"
-    ]
+    ],
+    "stack": "set-over-the-rocks",
+    "frame": 3
   },
   {
     "id": "orange-blossoms",
@@ -4236,7 +4414,9 @@
       "夕陽",
       "海岸",
       "旅遊"
-    ]
+    ],
+    "stack": "set-sunset-on-the-rocks",
+    "frame": 3
   },
   {
     "id": "pavilion-on-the-slope",
@@ -4349,7 +4529,9 @@
     "tags": [
       "動漫展",
       "扮裝"
-    ]
+    ],
+    "stack": "set-drawn-blade",
+    "frame": 2
   },
   {
     "id": "up-the-incline",
@@ -4370,7 +4552,9 @@
       "城市",
       "旅遊",
       "日常"
-    ]
+    ],
+    "stack": "set-up-the-incline",
+    "frame": 1
   },
   {
     "id": "on-the-ridgeline",
@@ -4445,7 +4629,9 @@
     "tags": [
       "動漫展",
       "扮裝"
-    ]
+    ],
+    "stack": "set-adjusting-the-collar",
+    "frame": 2
   },
   {
     "id": "painted-cowboy",
@@ -4484,7 +4670,9 @@
       "風景",
       "海岸",
       "旅遊"
-    ]
+    ],
+    "stack": "set-on-deck",
+    "frame": 1
   },
   {
     "id": "the-approaching-tram",
@@ -4505,7 +4693,9 @@
       "香港",
       "城市",
       "旅遊"
-    ]
+    ],
+    "stack": "set-up-the-incline",
+    "frame": 2
   },
   {
     "id": "a-perch-above",
@@ -4560,7 +4750,9 @@
     "tags": [
       "動漫展",
       "扮裝"
-    ]
+    ],
+    "stack": "set-violet-spell",
+    "frame": 3
   },
   {
     "id": "steam",
@@ -4578,7 +4770,9 @@
     "tags": [
       "美食",
       "靜物"
-    ]
+    ],
+    "stack": "set-flare",
+    "frame": 2
   },
   {
     "id": "waiting-under-streetlights",
@@ -4620,7 +4814,9 @@
       "香港",
       "城市",
       "旅遊"
-    ]
+    ],
+    "stack": "set-victoria-harbour",
+    "frame": 2
   },
   {
     "id": "red-and-blue",
@@ -4638,7 +4834,9 @@
     "tags": [
       "動漫展",
       "扮裝"
-    ]
+    ],
+    "stack": "set-red-and-blue",
+    "frame": 1
   },
   {
     "id": "mountain-trio",
@@ -4677,7 +4875,9 @@
       "風景",
       "海岸",
       "旅遊"
-    ]
+    ],
+    "stack": "set-diverging-wakes",
+    "frame": 2
   },
   {
     "id": "by-the-jellyfish",
@@ -4746,14 +4946,16 @@
     "category": "日常",
     "width": 1600,
     "height": 2400,
-    "highlight": 9,
+    "highlight": 8,
     "collections": [
       "table"
     ],
     "tags": [
       "美食",
       "日常"
-    ]
+    ],
+    "stack": "set-flare",
+    "frame": 1
   },
   {
     "id": "firework-red",
@@ -4790,7 +4992,9 @@
     "tags": [
       "動漫展",
       "扮裝"
-    ]
+    ],
+    "stack": "set-red-and-blue",
+    "frame": 3
   },
   {
     "id": "meteors-3116",
@@ -4847,7 +5051,9 @@
     "tags": [
       "人物",
       "夜景"
-    ]
+    ],
+    "stack": "set-hands-in-his-hair",
+    "frame": 1
   },
   {
     "id": "city-traffic",
@@ -4886,7 +5092,9 @@
     "tags": [
       "動漫展",
       "模型"
-    ]
+    ],
+    "stack": "set-taking-flight",
+    "frame": 2
   },
   {
     "id": "on-the-books",
@@ -4898,7 +5106,7 @@
     "category": "靜物",
     "width": 1600,
     "height": 2400,
-    "highlight": 15,
+    "highlight": 14,
     "collections": [
       "objects"
     ],
@@ -4924,7 +5132,9 @@
       "人物",
       "城市",
       "朋友"
-    ]
+    ],
+    "stack": "set-under-the-neon-sign",
+    "frame": 1
   },
   {
     "id": "the-garden-crossing",
@@ -4943,7 +5153,9 @@
       "風景",
       "花草",
       "建築"
-    ]
+    ],
+    "stack": "set-willow-garden",
+    "frame": 2
   },
   {
     "id": "clam-pasta",
@@ -5019,7 +5231,9 @@
     "tags": [
       "動漫展",
       "扮裝"
-    ]
+    ],
+    "stack": "set-two-behind-a-fan",
+    "frame": 2
   },
   {
     "id": "free-floating",
@@ -5057,7 +5271,9 @@
       "人物",
       "朋友",
       "日常"
-    ]
+    ],
+    "stack": "set-a-shared-joke",
+    "frame": 1
   },
   {
     "id": "dressed-in-black",
@@ -5095,7 +5311,9 @@
       "夕陽",
       "海岸",
       "旅遊"
-    ]
+    ],
+    "stack": "set-pink-horizon",
+    "frame": 1
   },
   {
     "id": "streaks-of-pink",
@@ -5158,7 +5376,9 @@
       "旅遊",
       "動漫展",
       "模型"
-    ]
+    ],
+    "stack": "set-a-shelf-of-characters",
+    "frame": 1
   },
   {
     "id": "a-cup-in-hand",
@@ -5178,7 +5398,9 @@
       "人物",
       "美食",
       "朋友"
-    ]
+    ],
+    "stack": "set-tea-break",
+    "frame": 2
   },
   {
     "id": "meteors-3063",
@@ -5197,7 +5419,9 @@
       "風景",
       "夜景",
       "星空"
-    ]
+    ],
+    "stack": "set-meteors-3063",
+    "frame": 1
   },
   {
     "id": "layers-of-hills",
@@ -5218,7 +5442,9 @@
       "風景",
       "旅遊",
       "朋友"
-    ]
+    ],
+    "stack": "set-a-seat-in-the-hills",
+    "frame": 2
   },
   {
     "id": "night-walk",
@@ -5330,7 +5556,9 @@
     "tags": [
       "動漫展",
       "模型"
-    ]
+    ],
+    "stack": "set-close-quarters",
+    "frame": 1
   },
   {
     "id": "glazed-clay",
@@ -5405,7 +5633,9 @@
       "音樂",
       "舞台",
       "吉他"
-    ]
+    ],
+    "stack": "set-electric",
+    "frame": 1
   },
   {
     "id": "small-figures-in-color",
@@ -5519,7 +5749,9 @@
     "tags": [
       "動漫展",
       "模型"
-    ]
+    ],
+    "stack": "set-taking-flight",
+    "frame": 3
   },
   {
     "id": "porch-light",
@@ -5537,7 +5769,9 @@
     "tags": [
       "人物",
       "夜景"
-    ]
+    ],
+    "stack": "set-at-the-landing",
+    "frame": 2
   },
   {
     "id": "before-closing",
@@ -5555,7 +5789,9 @@
     "tags": [
       "夜景",
       "日常"
-    ]
+    ],
+    "stack": "set-after-dark-at-the-bar",
+    "frame": 2
   },
   {
     "id": "a-downward-glance",
@@ -5573,7 +5809,9 @@
     "tags": [
       "動漫展",
       "扮裝"
-    ]
+    ],
+    "stack": "set-silk-and-a-round-fan",
+    "frame": 2
   },
   {
     "id": "around-the-table",
@@ -5592,7 +5830,9 @@
       "人物",
       "朋友",
       "日常"
-    ]
+    ],
+    "stack": "set-a-shared-joke",
+    "frame": 2
   },
   {
     "id": "holiday-ride",
@@ -5688,7 +5928,9 @@
     "tags": [
       "夜景",
       "日常"
-    ]
+    ],
+    "stack": "set-after-dark-at-the-bar",
+    "frame": 1
   },
   {
     "id": "seaside-shades",
@@ -5707,7 +5949,9 @@
       "人物",
       "海岸",
       "旅遊"
-    ]
+    ],
+    "stack": "set-coastal-pause",
+    "frame": 4
   },
   {
     "id": "closing-time",
@@ -5746,7 +5990,9 @@
       "旅遊",
       "水族館",
       "日常"
-    ]
+    ],
+    "stack": "set-under-the-waves",
+    "frame": 2
   },
   {
     "id": "elven-ears",
@@ -5764,7 +6010,9 @@
     "tags": [
       "動漫展",
       "扮裝"
-    ]
+    ],
+    "stack": "set-blue-satin",
+    "frame": 2
   },
   {
     "id": "on-the-steps-together",
@@ -5844,7 +6092,9 @@
       "人物",
       "朋友",
       "體育"
-    ]
+    ],
+    "stack": "set-a-good-laugh",
+    "frame": 2
   },
   {
     "id": "mask-on-a-chair",
@@ -5888,7 +6138,9 @@
       "剪影",
       "星空",
       "朋友"
-    ]
+    ],
+    "stack": "set-meteors-3029",
+    "frame": 2
   },
   {
     "id": "in-focus",
@@ -5924,7 +6176,9 @@
     "tags": [
       "動漫展",
       "扮裝"
-    ]
+    ],
+    "stack": "set-silk-and-a-round-fan",
+    "frame": 1
   },
   {
     "id": "fox-mask",
@@ -5980,7 +6234,9 @@
     "tags": [
       "動漫展",
       "扮裝"
-    ]
+    ],
+    "stack": "set-violet-spell",
+    "frame": 2
   },
   {
     "id": "first-blossoms",
@@ -6036,7 +6292,9 @@
     "tags": [
       "動漫展",
       "扮裝"
-    ]
+    ],
+    "stack": "set-elfin-gesture",
+    "frame": 2
   },
   {
     "id": "a-spot-of-blue",
@@ -6096,7 +6354,9 @@
       "人物",
       "海岸",
       "旅遊"
-    ]
+    ],
+    "stack": "set-coastal-pause",
+    "frame": 2
   },
   {
     "id": "daruma",
@@ -6133,7 +6393,9 @@
       "人物",
       "美食",
       "朋友"
-    ]
+    ],
+    "stack": "set-the-patterned-chair",
+    "frame": 2
   },
   {
     "id": "among-the-pines",
@@ -6233,7 +6495,9 @@
       "人物",
       "海岸",
       "旅遊"
-    ]
+    ],
+    "stack": "set-coastal-pause",
+    "frame": 3
   },
   {
     "id": "deck-chairs",
@@ -6252,7 +6516,9 @@
       "人物",
       "海岸",
       "旅遊"
-    ]
+    ],
+    "stack": "set-on-deck",
+    "frame": 2
   },
   {
     "id": "meteors-3090",
@@ -6293,7 +6559,9 @@
       "夕陽",
       "海岸",
       "旅遊"
-    ]
+    ],
+    "stack": "set-facing-the-tide",
+    "frame": 2
   },
   {
     "id": "ring-of-light",
@@ -6312,7 +6580,9 @@
       "人物",
       "夜景",
       "剪影"
-    ]
+    ],
+    "stack": "set-camera-in-the-dark",
+    "frame": 2
   },
   {
     "id": "under-a-streetlamp",
@@ -6354,7 +6624,9 @@
       "夕陽",
       "海岸",
       "旅遊"
-    ]
+    ],
+    "stack": "set-pink-horizon",
+    "frame": 2
   },
   {
     "id": "meeting-eyes",
@@ -6374,7 +6646,9 @@
       "人物",
       "夜景",
       "朋友"
-    ]
+    ],
+    "stack": "set-meeting-eyes",
+    "frame": 1
   },
   {
     "id": "in-full-voice",
@@ -6502,7 +6776,9 @@
     "tags": [
       "人物",
       "夜景"
-    ]
+    ],
+    "stack": "set-blue-hour",
+    "frame": 2
   },
   {
     "id": "camera-in-view",
@@ -6519,7 +6795,9 @@
     ],
     "tags": [
       "人物"
-    ]
+    ],
+    "stack": "set-in-the-doorway",
+    "frame": 2
   },
   {
     "id": "paper-lanterns",
@@ -6556,7 +6834,9 @@
     "tags": [
       "人物",
       "夜景"
-    ]
+    ],
+    "stack": "set-hands-in-his-hair",
+    "frame": 3
   },
   {
     "id": "leaning-forward",
