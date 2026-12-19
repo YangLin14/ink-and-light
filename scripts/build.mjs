@@ -14,7 +14,7 @@ for(const {file} of catalog){
     images.push(path);
   }
 }
-const pages=['index.html','gallery.js','curation.js','style.css','serif.woff','seal.svg','font-license.txt'];
+const pages=['index.html','gallery.js','curation.js','zoom.js','style.css','serif.woff','seal.svg','font-license.txt'];
 await rm('dist/public',{recursive:true,force:true});
 await mkdir('dist/server',{recursive:true});
 await mkdir('dist/public/photos',{recursive:true});
