@@ -69,9 +69,8 @@ function appendCards(container,items,start,end,buttons){
     card.style.setProperty('--ratio',p.width/p.height);
     img.alt=p.alt;img.width=p.width;img.height=p.height;img.decoding='async';
     if(container.id==='picks'){
-      const mediumWidth=Math.round(p.width*1440/Math.max(p.width,p.height));
       img.dataset.src=path(p,'medium/');
-      img.dataset.srcset=img.dataset.src+' '+mediumWidth+'w, '+path(p)+' '+p.width+'w';
+      img.dataset.srcset=photoSources(p);
     }else img.dataset.src=path(p,'thumb/');
     thumbs.observe(img);
     tile.append(img);
@@ -396,17 +395,23 @@ async function changeLike(p,liked){
     if(current)renderLike($('picture-like'),current);
   }
 }
+function photoSources(p){
+  const mediumWidth=Math.round(p.width*1440/Math.max(p.width,p.height));
+  return path(p,'medium/')+' '+mediumWidth+'w, '+path(p)+' '+p.width+'w';
+}
 features.forEach((p,n)=>{
   const img=el('img','hero-image');
   img.alt='';img.fetchPriority=n===0?'high':'low';
+  if(p.width<p.height)img.classList.add('portrait');
+  if(p.heroCaption)img.dataset.caption=p.heroCaption;
   if(p.heroPosition)img.style.objectPosition=p.heroPosition;
   $('hero-images').append(img);
 });
 function loadSlide(index){
   const img=$('hero-images').children[index],p=features[index];
   if(!img.hasAttribute('src')){
-    img.sizes='100vw';
-    img.srcset=path(p,'medium/')+' 1440w, '+path(p)+' '+p.width+'w';
+    img.sizes=img.classList.contains('portrait')?'(max-width: 720px) 50vw, 400px':'100vw';
+    img.srcset=photoSources(p);
     img.src=path(p,'medium/');
   }
   return img;
@@ -431,6 +436,7 @@ async function showSlide(index){
   }
   if(request!==slideRequest)return;
   [...$('hero-images').children].forEach(img=>img.classList.toggle('current',img===next));
+  document.querySelector('.hero-story').dataset.placement=p.heroCaption||'';
   $('hero-title').textContent=p.title;$('hero-en').textContent=p.english||'';$('hero-category').textContent=p.category;
   $('hero-collection').textContent=names[p.category]||'';$('slide-number').textContent=String(slide+1).padStart(2,'0');$('slide-total').textContent=String(features.length).padStart(2,'0');
 }

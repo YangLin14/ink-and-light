@@ -25,6 +25,69 @@ dialog{border:0;color:var(--ink)}body:has(dialog[open]){overflow:hidden}dialog::
 .slide-controls button { background: #0005; box-shadow: 0 1px 4px #0002; }
 .slide-controls button:hover { background: #0009; }
 
+/* Preserve the full vertical composition beside its caption. */
+.hero-image.portrait {
+  object-fit: contain;
+  padding-left: 36%;
+  background: #111b18;
+}
+.hero-story[data-placement="right"] { margin-left: auto; }
+.hero:has(.portrait.current) .hero-story { text-shadow: none; }
+@media (min-width: 1000px) {
+  .hero-image[data-caption="right"] {
+    padding-right: max(34%, 50% - 280px);
+    padding-left: max(0px, 50% - 1000px);
+    background: #111b18;
+  }
+  .hero-story[data-placement="right"] { text-shadow: none; }
+}
+@media (min-width: 721px) and (max-width: 1100px) {
+  .hero-image.portrait { padding: 24px 0 76px 36%; }
+}
+@media (max-width: 720px) {
+  .hero-image.portrait { padding: 24px 4% 72px 46%; }
+  .hero:has(.portrait.current) .hero-story {
+    max-width: 43%;
+    margin-top: -48px;
+  }
+  .hero:has(.portrait.current) h1 { font-size: min(7.3vw, 44px); }
+  .hero:has(.portrait.current) #hero-en { font-size: clamp(18px, 4.6vw, 22px); text-wrap: balance; }
+  .hero-label { white-space: nowrap; letter-spacing: 1px; gap: 6px; }
+  .hero-label span { width: 14px; }
+  .hero:has(.portrait.current) .hero-meta { gap: 7px; }
+  .hero-story[data-placement="upper"] { align-self: flex-start; margin-top: 32px; }
+  .hero-story[data-placement="right"] { max-width: 49%; }
+  .hero-story[data-placement="right"] h1 { font-size: clamp(32px, 9vw, 48px); }
+  .hero-story:not([data-placement="right"]) #hero-en { max-width: 53vw; text-wrap: balance; }
+}
+@media (max-width: 375px) {
+  .hero-label { font-size: 9px; letter-spacing: .5px; gap: 4px; }
+  .hero-label span { width: 10px; }
+  .hero-story > p { font-size: 19px; }
+  .hero-story[data-placement="upper"] { margin-top: 18px; }
+}
+#about-title em { font: italic 25px/1.35 Georgia, serif; letter-spacing: .04em; white-space: nowrap; }
+#about .note { text-wrap: balance; }
+@media (max-width: 560px) {
+  #about { padding-inline: 24px; }
+  #about-title em { display: block; font-size: 23px; }
+  #about .motto { font-size: min(5.9vw, 21px); padding-left: 12px; }
+}
+.sheet .motto {
+  border-left: 2px solid var(--seal);
+  padding-left: 16px;
+  color: var(--seal);
+  font: 21px/1.45 var(--serif);
+  letter-spacing: .06em;
+}
+.sheet .motto em {
+  display: inline-block;
+  color: var(--muted);
+  font: italic 17px/1.35 Georgia, serif;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
 .picture-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
 #picture-date {
   border-inline-start: 1px solid #dce0d866;

@@ -5,6 +5,7 @@ export const collections = [
   ['anime', '次元之間', 'Beyond Reality', 'taking-aim', '50% 32%'],
   ['piano', '琴與墨', 'Piano & Ink', 'from-the-piano-bench', '50% 48%'],
   ['coast', '海岸線', 'Along the Coast', 'sunset-on-the-rocks'],
+  ['quartet', '光的四重奏', 'A Quartet of Light', 'a-shaft-of-light', '50% 70%'],
   ['friends', '我們的日子', 'Days Together', 'shared-laughter'],
   ['aquarium', '水下世界', 'Underwater Worlds', 'under-the-waves'],
   ['neon', '霓虹之後', 'After Neon', 'blue-hour'],
@@ -46,6 +47,10 @@ function searchable(p){
 
 export const hasSubject=(p,subject)=>p.category===subject||p.tags?.includes(subject);
 
+// This four-part sequence has its own reading order, independent of the archive.
+const quartet=['a-shaft-of-light','at-the-landing','under-a-streetlamp','camera-in-the-dark'];
+const quartetRank=p=>quartet.includes(p.id)?quartet.indexOf(p.id):quartet.length;
+
 // Test the whole selection before applying the active subject, so visitors
 // can switch directly between subjects without clearing the first one.
 export function availableSubjects(selection,series){
@@ -65,6 +70,7 @@ export function findPhotos(photos,{series,category,period,q='',sort},likes=()=>0
   if(sort==='likes') results.sort((a,b)=>likes(b)-likes(a));
   if(sort==='newest') results.sort((a,b)=>b.date.localeCompare(a.date));
   if(sort==='oldest') results.sort((a,b)=>a.date.localeCompare(b.date));
+  if(series==='quartet'&&(!sort||sort==='curated'))results.sort((a,b)=>quartetRank(a)-quartetRank(b));
   return results;
 }
 
