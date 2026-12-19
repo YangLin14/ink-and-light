@@ -14,7 +14,7 @@
   <a href="#top" aria-current="location">精選 <small lang="en">Highlights</small></a>
   <a href="#collections">系列 <small lang="en">Collections</small></a>
   <a href="#archive">典藏 <small lang="en">Archive</small></a>
-  <button id="about-open">關於 <small lang="en">About</small></button>
+  <a href="#about">關於 <small lang="en">About</small></a>
   <button id="search-open" aria-label="搜尋作品 / Search photos"><i data-icon="search"></i></button>
 </nav>
 </div></header>
@@ -22,7 +22,7 @@
 <section class="hero" aria-label="精選輪播 / Featured photographs" aria-roledescription="輪播">
 <div id="hero-images"></div>
 <div class="frame hero-inner">
-<div class="hero-story"><div class="hero-label"><span></span> 精選影像 <em>/</em> FEATURED</div><h1><button id="hero-open" aria-label="放大觀看精選影像 / View featured photo"><span id="hero-title">心向山海</span></button></h1><p lang="en" id="hero-en">Where the Heart Wanders</p><div class="hero-meta"><span id="hero-category">人物</span><span class="thinrule"></span><span id="hero-collection">Portraits</span></div></div>
+<div class="hero-story"><h1><button id="hero-open" aria-label="放大觀看精選影像 / View featured photo"><span id="hero-title">心向山海</span></button></h1><p lang="en" id="hero-en">Where the Heart Wanders</p><div class="hero-meta"><span id="hero-category">人物</span><span class="thinrule"></span><span id="hero-collection">Portraits</span></div></div>
 <div class="hero-bottom"><div class="slide-index"><b id="slide-number">01</b><span class="index-rule"></span><span id="slide-total">07</span></div><div class="slide-controls"><button id="previous" aria-label="上一張精選 / Previous featured photo"><i data-icon="left"></i></button><button id="pause" aria-label="暫停輪播 / Pause slideshow"><i data-icon="pause"></i></button><button id="next" aria-label="下一張精選 / Next featured photo"><i data-icon="right"></i></button></div></div>
 </div></section>
 <section class="collection frame" id="highlights" aria-labelledby="picks-title">
@@ -31,6 +31,7 @@
     <a href="#archive" class="browse-link">全部作品 <span lang="en">View all</span> <i data-icon="right"></i></a>
   </div>
   <div class="grid" id="picks"></div>
+  <button id="show-picks" class="browse-link" aria-controls="picks" aria-expanded="false"></button>
 </section>
 <section class="collection frame" id="collections" aria-labelledby="series-title">
   <div class="collection-top">
@@ -39,20 +40,46 @@
   </div>
   <div id="covers"></div>
 </section>
+<section class="collection frame" id="about" aria-labelledby="about-title">
+  <div class="portrait-plate" id="about-photo"></div>
+  <div class="biography">
+    <div class="section-label"><span></span> 關於攝影師 <small lang="en">About the Photographer</small></div>
+    <h2 id="about-title">洋 <em lang="en">Yang Lin</em></h2>
+    <p class="motto">以光為墨，以影為詩。<br><em lang="en">Writing with light, composing in shadows.</em></p>
+    <p>我喜歡拍下那些看似平凡，卻值得被記住的瞬間。山海之間的沉默、琴鍵落下的片刻，以及人群中不經意的笑容。</p>
+    <p>攝影是我與世界相處的方式，也是我留住時間的方法。</p>
+    <p lang="en">I photograph the quiet moments I want to remember. The stillness between mountains and sea, a note falling from a piano, an unguarded smile in a crowd.</p>
+    <p lang="en">Photography is how I make sense of the world, and how I hold on to time.</p>
+    <div class="contact"><a href="https://www.instagram.com/fongyu93/" target="_blank" rel="noopener noreferrer">Instagram @fongyu93</a><a href="mailto:fongyu93@gmail.com">fongyu93@gmail.com</a></div>
+    <p class="note" lang="en">Canon EOS R8 &nbsp;·&nbsp; iPhone 15 Plus</p>
+  </div>
+</section>
 <section class="collection frame" id="archive" aria-labelledby="archive-title">
   <div class="collection-top">
     <h2 id="archive-title">典藏 <em lang="en">Archive</em></h2>
-    <button id="share" class="browse-link"><i data-icon="link"></i> 複製連結 <span lang="en">Copy link</span></button>
+    <div class="archive-actions">
+      <button id="favorites" class="browse-link" aria-pressed="false"><i data-icon="heart"></i> 心之所藏 <span lang="en">Favorites</span></button>
+      <button id="share" class="browse-link"><i data-icon="link"></i> 複製連結 <span lang="en">Copy link</span></button>
+    </div>
   </div>
+  <section id="story" hidden aria-labelledby="story-title">
+    <div id="story-photo"></div>
+    <div class="story-copy">
+      <h3 id="story-title"></h3>
+      <p id="story-zh"></p>
+      <p id="story-en" lang="en"></p>
+      <small id="story-details"></small>
+    </div>
+  </section>
+  <p id="private-note" hidden>只顯示這個瀏覽器收藏的照片。 <span lang="en">Only photos saved in this browser appear here.</span></p>
   <div class="archive-tools">
     <label class="search-field"><i data-icon="search"></i><input type="search" id="q" placeholder="搜尋 / Title, tag, date" aria-label="搜尋標題、標籤或日期 / Search titles, tags or dates" autocomplete="off"></label>
-    <select class="collection-control" id="series" aria-label="選擇系列 / Collection"><option value="">全部系列 / Collections</option></select>
+    <select class="collection-control" id="series" aria-label="選擇系列 / Collection"><option value="">全部系列 / Collections</option><option value="favorites">心之所藏 / Favorites</option></select>
     <select class="collection-control" id="period" aria-label="年份或月份 / Year or month"><option value="">所有日期 / Dates</option></select>
     <select class="collection-control" id="sort" aria-label="作品排序 / Sort photos">
       <option value="curated">策展排序 / Curated</option>
       <option value="newest">最新 / Newest</option>
       <option value="oldest">最早 / Oldest</option>
-      <option value="likes">最多讚 / Most liked</option>
     </select>
   </div>
   <div class="filter-row">
@@ -68,7 +95,12 @@
 </section>
 </main>
 <a href="#top" id="back-top" aria-label="回到頂端 / Back to top" hidden><i data-icon="up"></i></a>
-<footer class="frame"><span>墨光 <em>Ink &amp; Light</em></span><a href="#top">回到頂端 / Back to top ↑</a></footer>
+<footer class="frame">
+  <span>墨光 <em>Ink &amp; Light</em></span>
+  <a href="#about">© 2026 洋 Yang Lin</a>
+  <div class="contact"><a href="https://www.instagram.com/fongyu93/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="mailto:fongyu93@gmail.com">Email</a></div>
+  <a href="#top">回到頂端 / Back to top ↑</a>
+</footer>
 <dialog id="viewer" aria-labelledby="picture-title">
 <div class="viewer-head">
   <span id="position"></span>
@@ -94,11 +126,9 @@
   <div id="frames" role="group" aria-label="同組照片 / Other frames"></div>
   <button id="compare" aria-pressed="false" aria-label="並排比較 / Compare frames" title="並排比較 / Compare frames"><i data-icon="grid"></i></button>
 </div>
-<p class="gesture-hint browse-hint">滑動換張 · 輕點兩下按讚 · 點空白處關閉<br><span lang="en">Swipe to browse · Double-tap to like · Tap outside the photo to close</span></p>
+<p class="gesture-hint browse-hint">滑動換張 · 輕點兩下收藏 · 點空白處關閉<br><span lang="en">Swipe to browse · Double-tap to save · Tap outside the photo to close</span></p>
 <p class="gesture-hint zoom-hint">拖曳移動 · 點百分比還原 · 點空白處關閉<br><span lang="en">Drag to pan · Tap the percentage to fit · Tap outside the photo to close</span></p>
 </dialog>
-<dialog class="sheet" id="about" aria-labelledby="about-title"><button class="sheet-close" data-close aria-label="關閉 / Close"><i data-icon="close"></i></button><div class="section-label"><span></span> ABOUT</div><h2 id="about-title">關於墨光 <em lang="en">Ink &amp; Light</em></h2>
-<p class="motto">以光為墨，以影為詩。<br><em lang="en">Writing with light, composing in shadows.</em></p>
-<p>墨光是一本攝影日記。從球場邊的笑臉、琴蓋下的倒影，到山上等待流星的人，這裡收著我想記住的片刻。<br><span lang="en">Ink &amp; Light is my photo journal. A laugh in the stands, a reflection in the lid of a piano, a night spent waiting for meteors in the hills. These are the moments I want to remember.</span></p><p class="note">本輯以 Canon EOS R8 與 iPhone 15 Plus 拍攝。<br><span lang="en">Photographed with a Canon EOS R8 and an iPhone 15 Plus.</span></p></dialog>
+
 <div id="status" role="status"></div>
 </body></html>

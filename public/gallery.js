@@ -1,4 +1,4 @@
-import {availableSubjects,collections,findPhotos,hasSubject,names,indexFrames,subjectLabels} from './curation.js';
+import {availableSubjects,collections,findPhotos,hasSubject,names,indexFrames,stories,subjectLabels} from './curation.js';
 import {photoZoom} from './zoom.js';
 const $ = id => document.getElementById(id);
 const paths = {
@@ -18,7 +18,7 @@ document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML=icon(el.da
 const catalog = await fetch('photos/credits.json');
 const photos = (await catalog.json()).filter(p=>!p.hidden);
 const {framesOf,covers}=indexFrames(photos);
-// Only the Worker advertises shared likes. Static previews keep their own votes.
+// The Worker remembers this browser's favorites. Static previews use localStorage.
 const likesApi = catalog.headers.get('X-Likes-API');
 const localKey = p => 'ink-and-light:like:'+p.id;
 const features = photos.filter(p=>p.featured).sort((a,b)=>a.featured-b.featured);
@@ -42,21 +42,48 @@ const thumbs=new IntersectionObserver(entries=>{
   }
 },{rootMargin:'320px 0px'});
 const cards=new Map();
-const summary=p=>votes[p.id]||{count:0,liked:false};
-const likeLabel=p=>(summary(p).liked?'取消讚 / Unlike':'按讚 / Like')+' '+photoTitle(p);
+const summary=p=>votes[p.id]||{liked:false};
+const likeLabel=p=>(summary(p).liked?'取消收藏 / Remove from favorites':'收藏 / Add to favorites')+' '+photoTitle(p);
 
 const photoTitle = p => [p.title, p.english].filter(Boolean).join(' · ');
 const categoryLabel = c => subjectLabels[c] ? c + ' / ' + subjectLabels[c] : c;
 
 function renderLike(button,p){
-  const {liked,count}=summary(p);
-  button.innerHTML=icon('heart')+'<span>'+ (ready?count:'—')+'</span>';
+  const {liked}=summary(p);
+  button.innerHTML=icon('heart');
   button.setAttribute('aria-pressed',String(liked));
   button.setAttribute('aria-label',likeLabel(p));
   button.disabled=!ready||pending.has(p.id);
 }
 const picks=photos.filter(p=>p.highlight).sort((a,b)=>a.highlight-b.highlight);
 const pickCards=new Map();
+const inFavorites=()=>$('series').value==='favorites';
+const phone=matchMedia('(max-width: 720px)'),tablet=matchMedia('(max-width: 1100px)');
+const pickLimit=()=>phone.matches?6:tablet.matches?9:12;
+function expandPicks(expanded){
+  const toggle=$('show-picks'),limit=pickLimit();
+  let previous=null;
+  [...$('picks').children].forEach((card,i)=>{
+    card.hidden=!expanded&&i>=limit;
+    card.classList.remove('paired');
+    if(card.hidden||!card.classList.contains('vertical'))previous=null;
+    else if(previous){
+      previous.classList.add('paired');
+      card.classList.add('paired');
+      previous=null;
+    }else previous=card;
+  });
+  toggle.hidden=picks.length<=limit;
+  toggle.setAttribute('aria-expanded',String(expanded));
+  toggle.innerHTML=(expanded?'收起精選 <span>Show Less</span>':'展開全部精選 <span>View All Highlights</span>')+icon(expanded?'up':'down');
+}
+$('show-picks').onclick=e=>{
+  const expand=$('show-picks').getAttribute('aria-expanded')!=='true';
+  expandPicks(expand);
+  if(!expand)$('show-picks').scrollIntoView({block:'center',behavior:'instant'});
+  else if(!e.detail)$('picks').children[pickLimit()].querySelector('.tile').focus();
+};
+for(const screen of [phone,tablet])screen.addEventListener('change',()=>expandPicks($('show-picks').getAttribute('aria-expanded')==='true'));
 const batch=30;
 let results=[], shown=0;
 
@@ -67,6 +94,7 @@ function appendCards(container,items,start,end,buttons){
     const key=container.id+'-'+p.id;
     tile.setAttribute('aria-label','放大觀看 / View '+photoTitle(p));tile.dataset.focus='open-'+key;
     card.style.setProperty('--ratio',p.width/p.height);
+    card.classList.toggle('vertical',p.height>p.width);
     img.alt=p.alt;img.width=p.width;img.height=p.height;img.decoding='async';
     if(container.id==='picks'){
       img.dataset.src=path(p,'medium/');
@@ -74,7 +102,7 @@ function appendCards(container,items,start,end,buttons){
     }else img.dataset.src=path(p,'thumb/');
     thumbs.observe(img);
     tile.append(img);
-    const n=framesOf(p).length;
+    const n=container.id==='grid'&&inFavorites()?1:framesOf(p).length;
     if(n>1){
       const badge=el('span','frame-count');
       badge.innerHTML=icon('stack')+n;
@@ -85,7 +113,8 @@ function appendCards(container,items,start,end,buttons){
     const caption=el('div','caption'),label=el('div'),like=el('button','like');
     const title=el('h3','',p.title);
     if(p.english)title.append(el('small','english-title',p.english));
-    label.append(title,el('p','category-name',categoryLabel(p.category)));
+    const subject=container.id==='grid'&&category?category:p.category;
+    label.append(title,el('p','category-name',categoryLabel(subject)));
     renderLike(like,p);like.dataset.focus='like-'+key;like.onclick=()=>changeLike(p,!summary(p).liked);
     buttons.set(p,like);
     caption.append(label,like);card.append(tile,caption);frag.append(card);
@@ -160,11 +189,14 @@ function renderGrid(limit=batch,scopeChanged=false){
   $('grid').replaceChildren();
   cards.clear();
   const {series,period,q,sort}=filters();
-  const selection=findPhotos(photos,{series,period,q,sort},p=>summary(p).count);
+  const saved=inFavorites();
+  showStory(series);
+  const pool=saved?photos.filter(p=>summary(p).liked):photos;
+  const selection=findPhotos(pool,{series:saved?'':series,period,q,sort});
   const subjects=availableSubjects(selection,series);
   if(scopeChanged&&!subjects.includes(category))category='';
   const matches=category?selection.filter(p=>hasSubject(p,category)):selection;
-  results=covers(matches,sort);
+  results=saved?matches:covers(matches,sort);
   shown=0;
   showUntil(limit);
   $('photo-count').textContent=matches.length+' 幅 / '+(matches.length===1?'Photo':'Photos');
@@ -174,7 +206,9 @@ function renderGrid(limit=batch,scopeChanged=false){
     caption.textContent=title;
     if(english)caption.append(el('small','',english));
   }
-  $('empty').hidden=results.length>0;
+  $('empty').hidden=results.length>0||(saved&&!ready);
+  $('empty').firstChild.textContent=saved&&!pool.length?'點一下愛心，將照片收藏在這裡。':'沒有符合的作品。';
+  $('empty').querySelector('span').textContent=saved&&!pool.length?'Tap a heart to save a photo here.':'No matching photos.';
   $('reset').hidden=archiveHash()==='#archive';
   $('categories').hidden=!subjects.length&&!category;
   for(const node of $('categories').children){
@@ -199,6 +233,7 @@ function updateFilters(event){
   const control=event?.target.id;
   renderGrid(batch,control==='series'||control==='period');
   history.replaceState(null,'',archiveHash());
+  if(control==='series')$('archive').scrollIntoView({behavior:'instant'});
 }
 for(const c of ['',...categoryNames]){
   const b=el('button','collection-control',c||'全部');
@@ -225,6 +260,7 @@ $('reset').onclick=$('clear-empty').onclick=()=>{
 };
 
 const previewCount=6;
+const seriesInfo=new Map();
 for(const s of collections){
   const items=findPhotos(photos,{series:s.id});
   if(!items.length)continue;
@@ -237,6 +273,7 @@ for(const s of collections){
   thumbs.observe(img);
   const dates=items.map(p=>p.date.slice(0,7).replace('-','.')).sort();
   const range=[...new Set([dates[0],dates.at(-1)])].join(' – ');
+  seriesInfo.set(s.id,{...s,photo,range,count:items.length});
   const title=el('h3','',s.title);
   title.append(el('em','',s.english));
   const arrow=el('i');
@@ -246,6 +283,32 @@ for(const s of collections){
   link.append(img,title,details,arrow);
   $('covers').append(link);
 }
+function placePhoto(container,p){
+  const img=el('img');
+  img.alt=p.alt;img.width=p.width;img.height=p.height;img.decoding='async';
+  img.dataset.src=path(p,'medium/');img.dataset.srcset=photoSources(p);
+  if(container.firstChild)thumbs.unobserve(container.firstChild);
+  container.replaceChildren(img);
+  thumbs.observe(img);
+}
+const portrait=photos.find(p=>p.id==='camera-in-the-dark');
+if(portrait)placePhoto($('about-photo'),portrait);
+else $('about-photo').hidden=true;
+function showStory(id){
+  const s=seriesInfo.get(id),panel=$('story');
+  $('favorites').setAttribute('aria-pressed',String(inFavorites()));
+  $('share').hidden=inFavorites();
+  $('private-note').hidden=!inFavorites();
+  panel.hidden=!s;
+  if(!s||panel.dataset.series===id)return;
+  panel.dataset.series=id;
+  placePhoto($('story-photo'),s.photo);
+  $('story-title').replaceChildren(s.title,el('em','',s.english));
+  $('story-zh').textContent=stories[id].zh;
+  $('story-en').textContent=stories[id].en;
+  $('story-details').textContent=s.range+' · '+s.count+' 幅 / '+(s.count===1?'Photograph':'Photographs');
+}
+$('favorites').onclick=()=>navigate(inFavorites()?'#archive':'#archive?series=favorites');
 // Keep the platform picker, with a two-line caption where space is tight.
 for(const select of document.querySelectorAll('.archive-tools select')){
   const wrap=el('div','picker'),caption=el('span');
@@ -266,7 +329,8 @@ $('show-series').onclick=()=>expandSeries($('show-series').getAttribute('aria-ex
 // Save the visible batch and scroll position once per jump. Typing never adds Back steps.
 history.scrollRestoration='manual';
 function remember(){
-  history.replaceState({y:scrollY,archive:archiveHash(),shown,expanded:$('show-series').getAttribute('aria-expanded')==='true'},'');
+  history.replaceState({y:scrollY,archive:archiveHash(),shown,expanded:$('show-series').getAttribute('aria-expanded')==='true',
+    allPicks:$('show-picks').getAttribute('aria-expanded')==='true'},'');
 }
 function jump(id){
   const target=$(id);
@@ -297,6 +361,7 @@ function restore(){
   const photo=photos.find(p=>hash==='#photo/'+p.id);
   if(viewer.open && !photo)viewer.close();
   expandSeries(state?.expanded||false);
+  expandPicks(state?.allPicks||false);
   const archive=state?.archive||(hash.startsWith('#archive')?hash:'#archive');
   if(archive!==archiveHash()||!shown||(state?.shown && state.shown!==shown))applyFilters(archive,state?.shown||batch);
   if(state?.y!=null){
@@ -305,9 +370,10 @@ function restore(){
   }
   if(photo){
     const list=state?.source==='picks'?picks:state?.source==='hero'?features:results;
-    openPhoto(photo,list.some(p=>framesOf(p).includes(photo))?list:covers(photos),null);
+    const found=list===results&&inFavorites()?list.includes(photo):list.some(p=>framesOf(p).includes(photo));
+    openPhoto(photo,found?list:covers(photos),null);
   }else if(hash.startsWith('#archive')||hash==='#collection')jump('archive');
-  else if(hash==='#collections'||hash==='#highlights'||hash==='#top')jump(hash.slice(1));
+  else if(['#collections','#highlights','#top','#about'].includes(hash))jump(hash.slice(1));
 }
 addEventListener('popstate',restore);
 const sections=[...document.querySelectorAll('.topbar nav a')];
@@ -317,6 +383,7 @@ function updateNav(event){
   else if(nearBottomSince===Infinity)nearBottomSince=event?.timeStamp??performance.now();
   const offset=document.querySelector('.masthead').offsetHeight+10;
   const active=$('archive').getBoundingClientRect().top<=offset?'#archive':
+    $('about').getBoundingClientRect().top<=offset?'#about':
     $('collections').getBoundingClientRect().top<=offset?'#collections':'#top';
   if(active!==currentSection){
     for(const link of sections){
@@ -352,12 +419,12 @@ async function loadLikes(){
       votes=await res.json();
     }else{
       for(const p of photos){
-        if(localStorage.getItem(localKey(p)))votes[p.id]={count:1,liked:true};
+        if(localStorage.getItem(localKey(p)))votes[p.id]={liked:true};
       }
     }
     ready=true;
-  }catch{status('暫時無法載入按讚數，請稍後重新整理。 Refresh to reload likes.');}
-  if($('sort').value==='likes')renderGrid(shown);
+  }catch{status('暫時無法載入收藏，請稍後重新整理。 Refresh to reload favorites.');}
+  if(inFavorites())renderGrid(shown||batch,true);
   else for(const [photo,button] of cards)renderLike(button,photo);
   for(const [photo,button] of pickCards)renderLike(button,photo);
   if(current)renderLike($('picture-like'),current);
@@ -382,14 +449,14 @@ async function changeLike(p,liked){
     }else{
       if(liked)localStorage.setItem(localKey(p),'1');
       else localStorage.removeItem(localKey(p));
-      votes[p.id]={count:Number(liked),liked};
+      votes[p.id]={liked};
     }
     status('');
     if(viewer.open&&view===viewVersion)heart.classList.toggle('flash',liked&&!reduced.matches);
-  }catch{status('按讚沒有儲存成功，請再試一次。 Please try again.');}
+  }catch{status('無法更新收藏，請再試一次。 Please try again.');}
   finally{
     pending.delete(p.id);
-    if($('sort').value==='likes')renderGrid(shown);
+    if(inFavorites())renderGrid(shown||batch,true);
     else if(cards.has(p))renderLike(cards.get(p),p);
     if(pickCards.has(p))renderLike(pickCards.get(p),p);
     if(current)renderLike($('picture-like'),current);
@@ -454,8 +521,11 @@ function openPhoto(p,list,source){
     remember();
     history.pushState({...history.state,viewer:true,source:list===features?'hero':list===picks?'picks':'grid'},'','#photo/'+p.id);
   }
-  opener=source;sequence=list.slice();current=p;renderViewer();viewer.showModal();restart();
+  opener=source;
+  sequence=list.map(list===results&&inFavorites()?item=>[item]:framesOf);
+  current=p;renderViewer();viewer.showModal();restart();
 }
+const currentGroup=()=>sequence.find(group=>group.includes(current));
 const strip=$('filmstrip'),frames=$('frames'),comparison=$('compare-grid');
 const stage=viewer.querySelector('.viewer-stage');
 const zoom=photoZoom(image,$('zoom'),{
@@ -475,7 +545,7 @@ function compare(show){
   $('compare').setAttribute('aria-label',label);
   comparison.replaceChildren();
   if(show){
-    const list=framesOf(current);
+    const list=currentGroup();
     comparison.dataset.count=list.length;
     for(const p of list)comparison.append(frameButton(p,true));
   }
@@ -494,7 +564,7 @@ function frameButton(p,big){
 }
 $('compare').onclick=()=>compare(comparison.hidden);
 function renderFrames(){
-  const list=framesOf(current);
+  const list=currentGroup();
   compare(false);
   strip.hidden=list.length<2;
   viewer.classList.toggle('grouped',!strip.hidden);
@@ -505,11 +575,12 @@ function renderFrames(){
     [...frames.children].forEach((button,i)=>button.setAttribute('aria-pressed',String(list[i]===current)));
   }
   frames.dataset.cover=strip.hidden?'':list[0].id;
-  const i=sequence.findIndex(p=>list.includes(p));
-  $('position').textContent=(i+1)+' / '+sequence.length;
+  const i=sequence.indexOf(list);
+  const unit=sequence.some(group=>group.length>1)?'組':'張';
+  $('position').textContent='第 '+(i+1)+' '+unit+' / '+sequence.length;
   if(!strip.hidden){
     const counter=el('span','frame-number');
-    counter.innerHTML=icon('stack')+(list.indexOf(current)+1)+' / '+list.length;
+    counter.textContent='第 '+(list.indexOf(current)+1)+' 張 / '+list.length;
     $('position').append(counter);
   }
   return !strip.hidden;
@@ -546,18 +617,20 @@ function renderViewer(){
   const large=preview.endsWith(path(p))||(!navigator.connection?.saveData&&width*devicePixelRatio>mediumWidth);
   loadPicture(p,path(p,large?'':'medium/'),preview);
   image.alt=p.alt;
-  $('picture-title').textContent=photoTitle(p);$('picture-category').textContent=categoryLabel(p.category);
+  $('picture-title').textContent=photoTitle(p);
+  const subject=history.state?.source==='grid'&&category&&hasSubject(p,category)?category:p.category;
+  $('picture-category').textContent=categoryLabel(subject);
   const date=$('picture-date');
   date.hidden=!p.date;
   date.dateTime=p.date||'';
   date.textContent=date.dateTime.replaceAll('-','.');
   renderLike($('picture-like'),p);
-  $('vprev').disabled=$('vnext').disabled=sequence.length<2;
+  $('vprev').disabled=$('vnext').disabled=sequence.length<2&&!grouped;
 }
 function advance(delta){
-  const list=framesOf(current);
-  const i=sequence.findIndex(p=>list.includes(p));
-  current=sequence[(i+delta+sequence.length)%sequence.length];
+  const list=currentGroup();
+  const adjacent=sequence[(sequence.indexOf(list)+delta+sequence.length)%sequence.length];
+  current=list[list.indexOf(current)+delta]??adjacent.at(delta>0?0:-1);
   renderViewer();
 }
 $('vprev').onclick=()=>advance(-1);$('vnext').onclick=()=>advance(1);$('picture-like').onclick=()=>changeLike(current,!summary(current).liked);
@@ -567,11 +640,9 @@ viewer.onkeydown=e=>{
   if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
   e.preventDefault();
   const step=e.key==='ArrowLeft'?-1:1;
-  if(frames.contains(e.target)){
-    const list=framesOf(current);
-    const next=frames.children[(list.indexOf(current)+step+list.length)%list.length];
-    next.click();next.focus({preventScroll:true});
-  }else advance(step);
+  const fromStrip=frames.contains(e.target);
+  advance(step);
+  if(fromStrip)(frames.querySelector('[aria-pressed=true]')||$('vnext')).focus({preventScroll:true});
 };
 // A like or a comparison can replace its own icon during the click.
 viewer.onclick=e=>{
@@ -589,13 +660,6 @@ viewer.onclose=()=>{
   const target=opener?.isConnected?opener:document.querySelector('[data-focus="'+CSS.escape(opener?.dataset.focus||'')+'"]');
   target?.focus({preventScroll:true});
   restart();
-};
-const about=$('about');
-$('about-open').onclick=()=>{about.showModal();restart();};
-about.onclose=restart;
-about.onclick=e=>{
-  const b=about.getBoundingClientRect();
-  if(e.target===about&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))about.close();
 };
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 appendCards($('picks'),picks,0,picks.length,pickCards);

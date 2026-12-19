@@ -2,17 +2,20 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {likes} from '../server/likes.mjs';
 import {localDatabase} from '../server/local-db.mjs';
-test('independent visitors share totals and repeated likes stay idempotent',async()=>{
+test('favorites are private per visitor, repeat saves are idempotent and counts stay hidden',async()=>{
   const db=localDatabase(),ids=new Set(['mist']),origin='https://portfolio.test';
   const read=async(cookie='')=>likes(new Request(origin+'/api/likes',{headers:{cookie}}),db,ids);
   const visitor=async()=>(await read()).headers.get('set-cookie').split(';')[0];
   const vote=(cookie,liked,id='mist')=>likes(new Request(origin+'/api/likes/'+id,{method:'PUT',headers:{cookie,origin},body:JSON.stringify({liked})}),db,ids);
   const a=await visitor(),b=await visitor();
-  assert.deepEqual(await (await vote(a,true)).json(),{count:1,liked:true});
-  assert.deepEqual(await (await vote(a,true)).json(),{count:1,liked:true});
-  assert.deepEqual((await (await read(b)).json()).mist,{count:1,liked:false});
-  assert.deepEqual(await (await vote(b,true)).json(),{count:2,liked:true});
-  assert.deepEqual(await (await vote(a,false)).json(),{count:1,liked:false});
+  assert.deepEqual(await (await vote(a,true)).json(),{liked:true});
+  assert.deepEqual(await (await vote(a,true)).json(),{liked:true});
+  assert.deepEqual(await (await read(a)).json(),{mist:{liked:true}});
+  assert.deepEqual(await (await read(b)).json(),{});
+  assert.deepEqual(await (await vote(b,true)).json(),{liked:true});
+  assert.deepEqual(await (await vote(a,false)).json(),{liked:false});
+  assert.deepEqual(await (await read(a)).json(),{});
+  assert.deepEqual(await (await read(b)).json(),{mist:{liked:true}});
   assert.equal((await vote(a,true,'missing')).status,404);
 });
 
@@ -65,7 +68,7 @@ test('the gallery ships a complete set of responsive WebPs for each photo',async
   assert.ok(page.includes('href="photos/medium/'+hero.file+'"'));
 });
 
-import {availableSubjects,collections,findPhotos,indexFrames,subjectLabels} from '../public/curation.js';
+import {availableSubjects,collections,findPhotos,indexFrames,stories,subjectLabels} from '../public/curation.js';
 import {readFile} from 'node:fs/promises';
 const visible=JSON.parse(await readFile(new URL('../public/photos/credits.json',import.meta.url),'utf8')).filter(p=>!p.hidden);
 
@@ -124,12 +127,23 @@ test('every offered filter is bilingual and returns a useful subset of its colle
   }
 });
 
-test('archive sorts by date or votes while retaining curated order for ties',()=>{
+test('collection stories and their curated order preserve all member photos',()=>{
+  for(const {id} of collections){
+    const story=stories[id];
+    assert.ok(story.zh&&story.en,id);
+    const members=visible.filter(p=>p.collections.includes(id));
+    const ordered=findPhotos(visible,{series:id,sort:'curated'});
+    assert.deepEqual(new Set(ordered),new Set(members));
+    const anchors=[...story.start,...story.end];
+    assert.deepEqual(ordered.filter(p=>anchors.includes(p.id)).map(p=>p.id),anchors.filter(key=>members.some(p=>p.id===key)));
+  }
+});
+
+test('archive sorts by date while retaining curated order for ties',()=>{
   const photos=[{date:'2026-08-04'},{date:'2026-02-05'},{date:'2026-08-04'}];
   const [a,b,c]=photos;
   assert.deepEqual(findPhotos(photos,{sort:'newest'}),[a,c,b]);
   assert.deepEqual(findPhotos(photos,{sort:'oldest'}),[b,a,c]);
-  assert.deepEqual(findPhotos(photos,{sort:'likes'},p=>Number(p===c)),[c,a,b]);
   assert.deepEqual(findPhotos(photos,{period:'2026-08'}),[a,c]);
   assert.deepEqual(findPhotos(photos,{period:'2026'}),[a,b,c]);
   assert.deepEqual(photos,[a,b,c]);
@@ -168,7 +182,7 @@ test('an alternate can lead a search result or a sorted group without losing its
   const {framesOf,covers}=indexFrames(photos);
   assert.deepEqual(covers(photos),[cover,single]);
   assert.deepEqual(covers([other]),[other]);
-  assert.deepEqual(covers(photos,'likes'),[other,single]);
+  assert.deepEqual(covers(photos,'newest'),[other,single]);
   assert.deepEqual(framesOf(other),[cover,other]);
   assert.deepEqual(framesOf(single),[single]);
 });

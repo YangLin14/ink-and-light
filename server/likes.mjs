@@ -1,6 +1,5 @@
 const sql = {
-  all: 'SELECT photo_id, COUNT(*) AS count, MAX(visitor = ?) AS liked FROM photo_likes GROUP BY photo_id',
-  one: 'SELECT COUNT(*) AS count, COALESCE(MAX(visitor = ?),0) AS liked FROM photo_likes WHERE photo_id = ?',
+  all: 'SELECT photo_id FROM photo_likes WHERE visitor = ?',
   add: 'INSERT OR IGNORE INTO photo_likes(photo_id, visitor) VALUES (?, ?)',
   remove: 'DELETE FROM photo_likes WHERE photo_id = ? AND visitor = ?'
 };
@@ -24,7 +23,7 @@ export async function likes(request,db,validIds,schema) {
       await db.prepare(schema).run();
       ({results}=await read());
     }
-    const state=Object.fromEntries(results.filter(row=>validIds.has(row.photo_id)).map(row=>[row.photo_id,{count:row.count,liked:!!row.liked}]));
+    const state=Object.fromEntries(results.filter(row=>validIds.has(row.photo_id)).map(row=>[row.photo_id,{liked:true}]));
     const secure=url.protocol==='https:'?'; Secure':'';
     return json(state,200,visitor?undefined:'ink_visitor='+key+'; Path=/; HttpOnly; SameSite=Lax; Max-Age=31536000'+secure);
   }
@@ -34,9 +33,6 @@ export async function likes(request,db,validIds,schema) {
   if(!visitor||request.headers.get('Origin')!==url.origin)return json({error:'invalid visitor or origin'},403);
   const body=await request.json().catch(()=>null);
   if(typeof body?.liked!=='boolean')return json({error:'expected a boolean'},400);
-  const [,result]=await db.batch([
-    db.prepare(body.liked?sql.add:sql.remove).bind(id,visitor),
-    db.prepare(sql.one).bind(visitor,id)
-  ]);
-  return json({count:result.results[0].count,liked:!!result.results[0].liked});
+  await db.prepare(body.liked?sql.add:sql.remove).bind(id,visitor).run();
+  return json({liked:body.liked});
 }

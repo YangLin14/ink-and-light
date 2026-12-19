@@ -47,9 +47,93 @@ function searchable(p){
 
 export const hasSubject=(p,subject)=>p.category===subject||p.tags?.includes(subject);
 
-// This four-part sequence has its own reading order, independent of the archive.
-const quartet=['a-shaft-of-light','at-the-landing','under-a-streetlamp','camera-in-the-dark'];
-const quartetRank=p=>quartet.includes(p.id)?quartet.indexOf(p.id):quartet.length;
+// Opening and closing photographs frame each story. Studio controls the order in between.
+export const stories={
+  stars:{
+    zh:"我們走進山裡，等一顆未必會出現的流星。\n後來才發現，等待本身也值得被記住。",
+    en:"We went into the mountains to wait for a meteor that might never come. What I remember most is the waiting.",
+    start:["horizon-glow","meteors-3052","meteors-3021","three-in-the-open"],
+    end:["meteors-3011","album-3026-two-distant-figures","album-3024-a-red-point-in-the-night"]
+  },
+  hongkong:{
+    zh:"山與海之間，城市向上生長。\n我在霓虹、街巷與樓宇之間，尋找香港的呼吸。",
+    en:"Between the hills and the sea, the city grows upwards. I follow the pulse of Hong Kong through neon signs and narrow streets.",
+    start:["diverging-wakes","victoria-harbour","up-the-incline","the-turn"],
+    end:["neon-wall","album-5384-a-glance-above-the-harbour","night-bend"]
+  },
+  anime:{
+    zh:"展場的大門一開，故事裡的人就走了出來。\n到了散場時刻，面具也有了倦意。",
+    en:"When the doors open, characters step off the page. By closing time even the masks look tired.",
+    start:["this-way-please","album-0705-pointing-at-the-lens","taking-aim","close-quarters"],
+    end:["mask-on-a-chair","treasures-on-the-seats","convention-finds"]
+  },
+  piano:{
+    zh:"琴鍵有黑白，水墨有濃淡。\n在聲音與靜默之間，光替旋律留下了形狀。",
+    en:"Black and white keys, a wash of ink. In the pauses between notes, light gives the melody a shape.",
+    start:["from-the-piano-bench","piano-in-the-light"],
+    end:["under-the-lid"]
+  },
+  coast:{
+    zh:"沿著海岸走，腳步有時比潮水慢。\n回頭才發現，夕陽還留在岩壁上。",
+    en:"On a walk along the coast, the tide overtakes me. I turn back and find the last of the sun on the rocks.",
+    start:["on-deck","coastal-pause","facing-the-tide","out-to-sea"],
+    end:["sunset-on-the-rocks","album-2519-sunset-beside-the-cliff","moon-on-the-water"]
+  },
+  quartet:{
+    zh:"一張仰起的臉，一盞門燈，一面牆。\n最後，光落回握著相機的人身上。",
+    en:"An upturned face, a lamp by the door, a wall. At last the light falls on the one holding the camera.",
+    start:["a-shaft-of-light","at-the-landing","under-a-streetlamp","camera-in-the-dark"],
+    end:[]
+  },
+  friends:{
+    zh:"每次合照前，總有人還在笑，有人忙著找位置。\n我喜歡把這幾秒也留下來。",
+    en:"Someone is still laughing. Someone else is looking for a place to stand. I like to keep those few seconds before a group portrait.",
+    start:["in-discussion","by-the-stands","under-the-basket","on-the-court"],
+    end:["behind-the-camera","beyond-the-pose","before-we-go"]
+  },
+  aquarium:{
+    zh:"隔著一面玻璃，我們跟著魚群慢下來。\n偶爾，玻璃的另一端也有誰在看我們。",
+    en:"On this side of the glass, we slow to the pace of the fish. Every so often, someone on the other side looks back.",
+    start:["album-2664-diving-in-coral-sea","under-the-waves","adrift","free-floating"],
+    end:["a-curious-look","through-the-glass","swimming-in-tandem"]
+  },
+  neon:{
+    zh:"天還有一點藍，街燈已經亮了。\n走過一扇扇櫥窗，臉上的顏色也跟著換了。",
+    en:"Streetlights come on while the sky is still blue. With each shop window we pass, the colours on our faces change.",
+    start:["blue-hour","waiting-under-streetlights","neon-wall","hands-in-his-hair"],
+    end:["night-bend","at-the-landing","under-a-streetlamp"]
+  },
+  stage:{
+    zh:"手指撥動琴弦，歌手抬手換氣。\n快門按下去，歌還在繼續。",
+    en:"Fingers brush the strings. The singer draws breath. The shutter closes and the song goes on.",
+    start:["opening-number","down-the-neck","the-next-line"],
+    end:["high-note","in-full-voice"]
+  },
+  garden:{
+    zh:"順著流水找一條小徑，在柳樹下坐一會兒。\n等到起身，樹影已經移過了長椅。",
+    en:"I follow the water to a path and sit under a willow. By the time I get up, the shade has crossed the bench.",
+    start:["over-the-rocks","stone-lantern","willow-garden","petals-in-the-sun"],
+    end:["midday-reading","in-the-shade","under-the-pine"]
+  },
+  table:{
+    zh:"一頓飯的記憶，有時從廚房開始。\n鍋裡一簇火，桌上多了一雙等不及的筷子。",
+    en:"Sometimes a meal begins in memory with a flare of fire in the kitchen and a pair of impatient chopsticks at the table.",
+    start:["a-bowl-of-congee","heart-on-the-griddle","steak-dinner","roast-platter"],
+    end:["flare","wok-fried-noodles","the-clay-pot-arrives"]
+  },
+  city:{
+    zh:"抬頭看樓，低頭看路。\n走到櫥窗前，才發現自己也進了畫面。",
+    en:"I look up at the buildings and down at the pavement. In a shop window I catch myself in the frame.",
+    start:["album-7092-across-the-lawn","verticals","the-turn","follow-the-arrow"],
+    end:["waiting-under-streetlights","night-walk","in-the-glass"]
+  },
+  objects:{
+    zh:"書堆上的鬧鐘、窗邊的紙燈。\n一天過去，這些小東西還在原處等我。",
+    en:"A clock on a stack of books, a paper lamp by the window. At the end of the day these small things are just where I left them.",
+    start:["on-the-books","coffee-corner","glazed-clay"],
+    end:["twin-moons","at-the-desk","pages-in-lamplight"]
+  },
+};
 
 // Test the whole selection before applying the active subject, so visitors
 // can switch directly between subjects without clearing the first one.
@@ -59,7 +143,7 @@ export function availableSubjects(selection,series){
   );
 }
 
-export function findPhotos(photos,{series,category,period,q='',sort},likes=()=>0){
+export function findPhotos(photos,{series,category,period,q='',sort}){
   const terms=normalized(q).split(/\s+/).filter(Boolean);
   const results=photos.filter(p=>
     (!series||p.collections?.includes(series)) &&
@@ -67,15 +151,20 @@ export function findPhotos(photos,{series,category,period,q='',sort},likes=()=>0
     (!period||p.date.startsWith(period)) &&
     terms.every(term=>searchable(p).includes(term))
   );
-  if(sort==='likes') results.sort((a,b)=>likes(b)-likes(a));
   if(sort==='newest') results.sort((a,b)=>b.date.localeCompare(a.date));
   if(sort==='oldest') results.sort((a,b)=>a.date.localeCompare(b.date));
-  if(series==='quartet'&&(!sort||sort==='curated'))results.sort((a,b)=>quartetRank(a)-quartetRank(b));
+  if(stories[series]&&(!sort||sort==='curated')){
+    const {start,end}=stories[series];
+    const ranks=new Map([...start,null,...end].map((id,i)=>[id,i]));
+    const groups=new Map(photos.filter(p=>p.stack&&ranks.has(p.id)).map(p=>[p.stack,ranks.get(p.id)]));
+    const rank=p=>groups.get(p.stack)??ranks.get(p.id)??start.length;
+    results.sort((a,b)=>rank(a)-rank(b));
+  }
   return results;
 }
 
 // Keep individual photo IDs intact. Frame 1 leads each group unless a filter
-// excludes it or the visitor explicitly sorts by likes or date.
+// excludes it or the visitor explicitly sorts by date.
 export function indexFrames(photos){
   const groups=new Map();
   for(const p of photos){

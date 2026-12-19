@@ -1,22 +1,22 @@
 # 墨光 Ink & Light
 
-Ink & Light is a bilingual photography portfolio with a featured slideshow, category filters, a full-screen photo viewer, and shared like counts. The gallery combines the 墨光 album with the December night-sky shoot.
+Ink & Light is a bilingual photography portfolio with a featured slideshow, category filters, a full-screen photo viewer, and private favorites. The gallery combines the 墨光 album with the December night-sky shoot.
 
 ## Run locally
 
 Open `public/index.html` with VS Code Live Server for a static preview. Likes in this preview stay in your browser.
 
-For shared likes, use Node.js 22.13 or later. The gallery has no runtime package dependencies.
+For persistent favorites, use Node.js 22.13 or later. The gallery has no runtime package dependencies.
 
 ```sh
 npm run dev
 ```
 
-Open [the local gallery](http://localhost:3000). The development server stores likes in `.local/gallery.db`. Run `npm test` to check that visitors share the same totals, repeated likes count once, and removing a like updates the count.
+Open [the local gallery](http://localhost:3000). The development server stores likes in `.local/gallery.db`. Run `npm test` to check that favorites stay private to each browser and repeated saves are safe.
 
 ## Browsing
 
-Highlights, Collections and Archive share one page. The header search jumps straight to the archive and searches titles, descriptions, subjects, tags, collection names and capture dates in both languages. Combine words and dates such as `剪影 2026.12`. The archive starts with 30 tiles and the viewer can advance through every matching photo. Back returns to the previous scroll position.
+Highlights, Collections, About and Archive share one page. The header search jumps straight to the archive and searches titles, descriptions, subjects, tags, collection names and capture dates in both languages. Combine words and dates such as `剪影 2026.12`. The archive starts with 30 tiles and the viewer can advance through every matching photo. Back returns to the previous scroll position.
 
 The archive offers Landscape, Portraits, Still Life, Everyday, Architecture and Night. Collections can offer more specific filters, such as Sunset on the coast. A filter appears when it narrows the current collection, date and search results to a nonempty subset. Older links to Night Sky, Stage and Anime Con still work.
 
@@ -74,7 +74,7 @@ Wrangler binds the D1 database `ink-and-light-likes` as `DB` and static files as
 
 ## How likes work
 
-A first-party anonymous cookie identifies each browser. The database uses the photo ID and visitor ID as a composite primary key, so each browser can like a photo once. Clearing the cookie or switching browsers creates a new visitor identity. The gallery opens in curated order. Sorting by likes preserves that order for photos with equal counts.
+A first-party anonymous cookie identifies each browser. The database uses the photo ID and visitor ID as a composite primary key, so each browser can like a photo once. Clearing the cookie or switching browsers creates a new visitor identity. The API returns only the current visitor’s saved photographs. Favorites shows individual photographs, including saved alternates. The gallery opens in curated order. Collection introductions and opening and closing sequences are defined in public/curation.js.
 
 ## Collection controls
 

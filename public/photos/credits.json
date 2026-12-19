@@ -775,7 +775,7 @@
     "title": "拾級成弧",
     "english": "The Arc of Ascent",
     "alt": "木質扶手沿灰色旋梯向上延伸。 A wooden rail follows the curve of a concrete staircase.",
-    "category": "風景",
+    "category": "建築",
     "width": 1600,
     "height": 2400,
     "collections": [
@@ -5265,7 +5265,7 @@
       "日常"
     ],
     "heroPosition": "33% 80%",
-    "heroCaption": "upper",
+    "heroCaption": "upper-light",
     "featured": 5
   },
   {
