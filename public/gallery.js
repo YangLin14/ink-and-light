@@ -1,4 +1,4 @@
-import {collections,findPhotos,names,indexFrames} from './curation.js';
+import {availableSubjects,collections,findPhotos,hasSubject,names,indexFrames,subjectLabels} from './curation.js';
 const $ = id => document.getElementById(id);
 const paths = {
   stack:'<rect x="7" y="4" width="14" height="13" rx="2"/><path d="M3 8v10a3 3 0 0 0 3 3h11"/>',
@@ -21,7 +21,7 @@ const {framesOf,covers}=indexFrames(photos);
 const likesApi = catalog.headers.get('X-Likes-API');
 const localKey = p => 'ink-and-light:like:'+p.id;
 const features = photos.filter(p=>p.featured).sort((a,b)=>a.featured-b.featured);
-const categoryNames = [...new Set([...Object.keys(names), ...photos.map(p=>p.category)])].filter(c=>photos.some(p=>p.category===c));
+const categoryNames = Object.keys(subjectLabels);
 let category='', slide=0, timer, opener, sequence=[], current=null, votes={}, ready=false;
 const pending=new Set(), reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let playing=!reduced.matches;
@@ -41,7 +41,7 @@ const summary=p=>votes[p.id]||{count:0,liked:false};
 const likeLabel=p=>(summary(p).liked?'取消讚 / Unlike':'按讚 / Like')+' '+photoTitle(p);
 
 const photoTitle = p => [p.title, p.english].filter(Boolean).join(' · ');
-const categoryLabel = c => names[c] ? c + ' / ' + names[c] : c;
+const categoryLabel = c => subjectLabels[c] ? c + ' / ' + subjectLabels[c] : c;
 
 function renderLike(button,p){
   const {liked,count}=summary(p);
@@ -105,13 +105,17 @@ function archiveHash(){
   }
   return '#archive'+(params.size?'?'+params:'');
 }
-function renderGrid(limit=batch){
+function renderGrid(limit=batch,scopeChanged=false){
   const focused=document.activeElement?.dataset.focus;
   for(const img of $('grid').querySelectorAll('img'))thumbs.unobserve(img);
   $('grid').replaceChildren();
   cards.clear();
-  const matches=findPhotos(photos,filters(),p=>summary(p).count);
-  results=covers(matches,$('sort').value);
+  const {series,period,q,sort}=filters();
+  const selection=findPhotos(photos,{series,period,q,sort},p=>summary(p).count);
+  const subjects=availableSubjects(selection,series);
+  if(scopeChanged&&!subjects.includes(category))category='';
+  const matches=category?selection.filter(p=>hasSubject(p,category)):selection;
+  results=covers(matches,sort);
   shown=0;
   showUntil(limit);
   $('photo-count').textContent=matches.length+' 幅 / '+(matches.length===1?'Photo':'Photos');
@@ -123,7 +127,12 @@ function renderGrid(limit=batch){
   }
   $('empty').hidden=results.length>0;
   $('reset').hidden=archiveHash()==='#archive';
-  for(const node of $('categories').children)node.setAttribute('aria-pressed',String(node.value===category));
+  $('categories').hidden=!subjects.length&&!category;
+  for(const node of $('categories').children){
+    // Keep old shared links (e.g. Anime Con) visible and easy to clear.
+    node.hidden=!!node.value&&node.value!==category&&!subjects.includes(node.value);
+    node.setAttribute('aria-pressed',String(node.value===category));
+  }
   if(focused)document.querySelector('[data-focus="'+CSS.escape(focused)+'"]')?.focus({preventScroll:true});
 }
 function applyFilters(hash,limit=batch){
@@ -137,15 +146,16 @@ function applyFilters(hash,limit=batch){
   }
   renderGrid(limit);
 }
-function updateFilters(){
-  renderGrid();
+function updateFilters(event){
+  const control=event?.target.id;
+  renderGrid(batch,control==='series'||control==='period');
   history.replaceState(null,'',archiveHash());
 }
 for(const c of ['',...categoryNames]){
   const b=el('button','collection-control',c||'全部');
   b.value=c;
   b.setAttribute('aria-label',c?categoryLabel(c):'全部 / All');
-  b.append(el('span','',names[c]||'All'));
+  b.append(el('span','',subjectLabels[c]||'All'));
   b.onclick=()=>{category=c;updateFilters();};
   $('categories').append(b);
 }

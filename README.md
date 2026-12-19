@@ -18,6 +18,8 @@ Open [the local gallery](http://localhost:3000). The development server stores l
 
 Highlights, Collections and Archive share one page. The header search jumps straight to the archive and searches titles, descriptions, subjects, tags, collection names and capture dates in both languages. Combine words and dates such as `剪影 2026.12`. The archive starts with 30 tiles and the viewer can advance through every matching photo. Back returns to the previous scroll position.
 
+The archive offers Landscape, Portraits, Still Life, Everyday, Architecture and Night. Collections can offer more specific filters, such as Sunset on the coast. A filter appears when it narrows the current collection, date and search results to a nonempty subset. Older links to Night Sky, Stage and Anime Con still work.
+
 Copy link in the archive shares the selected filters and sort order, for example `#archive?series=stars`. The viewer shares a single photo with `#photo/meteors-3052`. Use the deployed site's address when sharing externally.
 
 A **collection** brings together work on a theme. A photo can belong to several collections. A **frame group** puts 2–5 views of the same subject or moment behind one archive tile. Open the tile to switch frames or compare them side by side. Each frame keeps its own date, likes, link and collection memberships.
@@ -54,7 +56,7 @@ For future album imports, reuse the local `墨光.zip` in the inbox and check `.
 
    Add the image to `public/photos/credits.json`. Record the original local capture date in `date` as `YYYY-MM-DD` before stripping metadata. The date appears only when the photo is open. When updating an image, change its filename so cached copies expire independently.
 2. Give each photo a permanent, unique `id`, plus a `file`, `title`, `alt` description, `category`, `width`, and `height`. Use Traditional Chinese for `title` and put the English title in `english` so both appear together. Assign a new ID when replacing a photo with a different work so the new work starts with its own likes.
-3. List the photos in your preferred display order. Each distinct category gets a filter button. Add its English name to `names` in `public/curation.js`. Add other subjects and keywords in `tags`, with translations in the same module.
+3. List the photos in your preferred display order. Set the primary category for the caption and add any other subjects as tags. For example, a cosplay portrait can use `動漫展` as the category and `人物` and `扮裝` as tags. Both the category and tags count toward filters. Define general filters in `commonSubjects` and collection-specific ones in `collectionSubjects` in `public/curation.js`. Put their English labels in `subjectLabels` if they are not already in `names`.
 4. Choose landscape photos for the slideshow. Set `featured` to the slide position, starting at 1. When replacing the first slide, update the image preload and opening title in `public/index.html`.
 5. Set `heroPosition` to a CSS `object-position` value to adjust the slideshow crop. Thumbnails and the viewer use the original aspect ratio.
 6. Give each photo one or more series IDs in `collections`. The order, bilingual names, cover photo IDs and optional cover crop positions live in `public/curation.js`. The first six are initially visible. One catalog entry can appear in multiple series and shares its files and likes everywhere.

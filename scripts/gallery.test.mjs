@@ -65,7 +65,7 @@ test('the gallery ships a complete set of responsive WebPs for each photo',async
   assert.ok(page.includes('href="photos/medium/'+hero.file+'"'));
 });
 
-import {collections,findPhotos,indexFrames} from '../public/curation.js';
+import {availableSubjects,collections,findPhotos,indexFrames,subjectLabels} from '../public/curation.js';
 import {readFile} from 'node:fs/promises';
 const visible=JSON.parse(await readFile(new URL('../public/photos/credits.json',import.meta.url),'utf8')).filter(p=>!p.hidden);
 
@@ -93,6 +93,31 @@ test('search combines tags, bilingual titles, date, collection and secondary sub
   assert.deepEqual(findPhotos(visible,{q:'指向星空',series:'anime'}),[]);
   assert.ok(findPhotos(visible,{category:'動漫展',q:'cosplay'}).length);
   assert.ok(findPhotos(visible,{category:'動漫展',q:'figurines'}).length);
+});
+
+test('archive subjects narrow the current selection, including secondary tags',()=>{
+  const portrait={category:'動漫展',tags:['人物','扮裝']};
+  const figure={category:'動漫展',tags:['靜物','模型']};
+  const sketch={category:'動漫展',tags:['插畫','靜物']};
+  const group=[portrait,figure,sketch];
+  assert.deepEqual(availableSubjects(group),['人物','靜物']);
+  assert.deepEqual(availableSubjects(group,'anime'),['人物','靜物','插畫']);
+  assert.deepEqual(findPhotos(group,{category:'人物'}),[portrait]);
+  assert.deepEqual(findPhotos(group,{category:'靜物'}),[figure,sketch]);
+  assert.deepEqual(findPhotos(group,{category:'動漫展'}),group);
+  assert.deepEqual(availableSubjects([portrait],'anime'),[]);
+  assert.deepEqual(availableSubjects([]),[]);
+});
+
+test('every offered filter is bilingual and returns a useful subset of its collection',()=>{
+  for(const series of ['',...collections.map(s=>s.id)]){
+    const selection=findPhotos(visible,{series});
+    for(const category of availableSubjects(selection,series)){
+      assert.ok(subjectLabels[category],category);
+      const matches=findPhotos(visible,{series,category});
+      assert.ok(matches.length>0&&matches.length<selection.length,series+category);
+    }
+  }
 });
 
 test('archive sorts by date or votes while retaining curated order for ties',()=>{

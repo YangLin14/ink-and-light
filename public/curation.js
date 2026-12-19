@@ -15,12 +15,22 @@ export const collections = [
   ['objects', '小物日記', 'Everyday Objects', 'on-the-books']
 ].map(([id,title,english,cover,position])=>({id,title,english,cover,position}));
 
-export const names = {風景:'Landscape', 人物:'Portraits', 日常:'Everyday', 星空:'Night Sky', 舞台:'Stage', 動漫展:'Anime Con', 靜物:'Still Life'};
+// A photo's primary caption can be more specific than the archive filters.
+const commonSubjects = {風景:'Landscape', 人物:'Portraits', 靜物:'Still Life', 日常:'Everyday', 建築:'Architecture', 夜景:'Night'};
+export const names = {...commonSubjects, 星空:'Night Sky', 舞台:'Stage', 動漫展:'Anime Con'};
+export const subjectLabels = {
+  ...names, 剪影:'Silhouettes', 夕陽:'Sunset', 美食:'Food', 插畫:'Illustration',
+  體育:'Sports', 花草:'Plants', 動物:'Animals', 吉他:'Guitar', 演唱:'Vocals'
+};
+const collectionSubjects = {
+  stars:['剪影'], hongkong:['美食'], anime:['插畫','舞台'], coast:['夕陽'],
+  friends:['體育'], aquarium:['動物'], neon:['剪影'], stage:['演唱','吉他'], garden:['花草']
+};
 const tags = {
-  ...names, 夜景:'night lights', 剪影:'silhouette', 夕陽:'sunset', 海岸:'coast beach sea',
+  ...subjectLabels, 夜景:'night lights', 海岸:'coast beach sea',
   星空:'night sky stars stargazing', 香港:'hong kong', 城市:'city street', 旅遊:'travel',
-  美食:'food', 朋友:'friends', 音樂:'music', 鋼琴:'piano', 吉他:'guitar', 模型:'figures figurines models',
-  扮裝:'cosplay 角色扮演', 花草:'flowers plants', 建築:'architecture', 體育:'sports', 水族館:'aquarium'
+  朋友:'friends', 音樂:'music', 鋼琴:'piano', 模型:'figures figurines models',
+  扮裝:'cosplay 角色扮演', 花草:'flowers plants', 水族館:'aquarium'
 };
 const normalized = text => text.normalize('NFKC').toLowerCase().replace(/(\d)[./](?=\d)/g,'$1-');
 const index = new WeakMap();
@@ -34,11 +44,21 @@ function searchable(p){
   return index.get(p);
 }
 
+export const hasSubject=(p,subject)=>p.category===subject||p.tags?.includes(subject);
+
+// Test the whole selection before applying the active subject, so visitors
+// can switch directly between subjects without clearing the first one.
+export function availableSubjects(selection,series){
+  return [...Object.keys(commonSubjects),...(collectionSubjects[series]||[])].filter(subject=>
+    selection.some(p=>hasSubject(p,subject)) && selection.some(p=>!hasSubject(p,subject))
+  );
+}
+
 export function findPhotos(photos,{series,category,period,q='',sort},likes=()=>0){
   const terms=normalized(q).split(/\s+/).filter(Boolean);
   const results=photos.filter(p=>
     (!series||p.collections?.includes(series)) &&
-    (!category||p.category===category||p.tags?.includes(category)) &&
+    (!category||hasSubject(p,category)) &&
     (!period||p.date.startsWith(period)) &&
     terms.every(term=>searchable(p).includes(term))
   );
