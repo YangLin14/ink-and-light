@@ -7250,27 +7250,6 @@
     "frame": 3
   },
   {
-    "id": "a-single-shaft-of-light",
-    "file": "a-single-shaft-of-light-f8b48710e39b.webp",
-    "date": "2026-08-04",
-    "title": "黑暗中的一束光",
-    "english": "A Single Shaft of Light",
-    "alt": "一道光落在背著相機的男子臉上，四周一片漆黑。 A shaft of light catches the face of a man carrying a camera in the dark.",
-    "category": "人物",
-    "width": 1600,
-    "height": 2400,
-    "collections": [
-      "neon"
-    ],
-    "tags": [
-      "人物",
-      "夜景",
-      "剪影"
-    ],
-    "stack": "set-camera-in-the-dark",
-    "frame": 3
-  },
-  {
     "id": "red-guitar-strap",
     "file": "red-guitar-strap-7a9e283526da.webp",
     "date": "2026-08-06",
