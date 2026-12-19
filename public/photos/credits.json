@@ -9,7 +9,7 @@
     "category": "風景",
     "width": 2400,
     "height": 1600,
-    "featured": 3,
+    "featured": 2,
     "heroPosition": "56% 47%",
     "collections": [
       "coast"
@@ -56,7 +56,6 @@
     "category": "舞台",
     "width": 1600,
     "height": 2400,
-    "highlight": 7,
     "collections": [
       "piano"
     ],
@@ -67,7 +66,7 @@
       "鋼琴"
     ],
     "stack": "set-piano-and-ink",
-    "frame": 1
+    "frame": 2
   },
   {
     "id": "meteors-3052",
@@ -92,7 +91,7 @@
     ],
     "stack": "set-meteors-3052",
     "frame": 1,
-    "highlight": 16
+    "highlight": 15
   },
   {
     "id": "blue-hour",
@@ -104,7 +103,6 @@
     "category": "人物",
     "width": 2400,
     "height": 1347,
-    "featured": 2,
     "heroPosition": "43% 45%",
     "collections": [
       "neon"
@@ -114,7 +112,8 @@
       "夜景"
     ],
     "stack": "set-blue-hour",
-    "frame": 1
+    "frame": 1,
+    "highlight": 17
   },
   {
     "id": "a-figure-in-red",
@@ -197,7 +196,8 @@
       "鋼琴"
     ],
     "stack": "set-piano-and-ink",
-    "frame": 2
+    "frame": 1,
+    "highlight": 7
   },
   {
     "id": "a-bowl-of-congee",
@@ -230,7 +230,7 @@
     "category": "風景",
     "width": 1600,
     "height": 2400,
-    "highlight": 13,
+    "highlight": 12,
     "collections": [
       "coast"
     ],
@@ -318,7 +318,9 @@
       "人物",
       "音樂",
       "舞台"
-    ]
+    ],
+    "stack": "bccab18d-952e-4c61-98ca-cbf68134b571",
+    "frame": 1
   },
   {
     "id": "by-the-stands",
@@ -383,7 +385,9 @@
       "人物",
       "朋友",
       "日常"
-    ]
+    ],
+    "stack": "9d2a5dd1-d3c1-49f7-857f-c3d122f0555c",
+    "frame": 1
   },
   {
     "id": "at-the-landing",
@@ -395,7 +399,7 @@
     "category": "人物",
     "width": 1600,
     "height": 2400,
-    "highlight": 11,
+    "highlight": 10,
     "collections": [
       "neon"
     ],
@@ -458,7 +462,7 @@
     "category": "風景",
     "width": 2400,
     "height": 1600,
-    "featured": 4,
+    "featured": 3,
     "heroPosition": "50% 52%",
     "collections": [
       "friends",
@@ -490,7 +494,7 @@
       "靜物"
     ],
     "stack": "set-reading-light",
-    "frame": 1
+    "frame": 2
   },
   {
     "id": "between-classes",
@@ -565,7 +569,7 @@
       "扮裝"
     ],
     "stack": "set-adjusting-the-collar",
-    "frame": 3
+    "frame": 4
   },
   {
     "id": "under-the-waves",
@@ -624,7 +628,8 @@
     "tags": [
       "人物",
       "夜景"
-    ]
+    ],
+    "highlight": 16
   },
   {
     "id": "horizon-glow",
@@ -768,29 +773,6 @@
     ]
   },
   {
-    "id": "beside-the-beacon",
-    "file": "beside-the-beacon-3c0eb9d4.webp",
-    "date": "2026-12-14",
-    "title": "紅燈旁的人",
-    "english": "Beside the Beacon",
-    "alt": "一個人的剪影與亮著紅燈的圓頂並列。 A silhouette stands beside a dome with a glowing red beacon.",
-    "category": "星空",
-    "width": 2400,
-    "height": 1600,
-    "collections": [
-      "stars"
-    ],
-    "tags": [
-      "人物",
-      "風景",
-      "夜景",
-      "剪影",
-      "星空"
-    ],
-    "stack": "set-meteors-3021",
-    "frame": 2
-  },
-  {
     "id": "the-turn",
     "file": "the-turn-7522cdd3.webp",
     "date": "2026-08-07",
@@ -812,7 +794,7 @@
       "建築"
     ],
     "stack": "set-a-spiral-overhead",
-    "frame": 2
+    "frame": 1
   },
   {
     "id": "steak-dinner",
@@ -1013,9 +995,7 @@
       "夜景",
       "星空"
     ],
-    "stack": "set-meteors-3021",
-    "frame": 1,
-    "featured": 5
+    "featured": 4
   },
   {
     "id": "beside-the-pier",
@@ -1090,7 +1070,9 @@
       "人物",
       "音樂",
       "舞台"
-    ]
+    ],
+    "stack": "bccab18d-952e-4c61-98ca-cbf68134b571",
+    "frame": 2
   },
   {
     "id": "nap-time",
@@ -1241,7 +1223,9 @@
       "旅遊",
       "建築",
       "日常"
-    ]
+    ],
+    "stack": "f1498d4d-2749-4db1-adbe-551ec7278b05",
+    "frame": 3
   },
   {
     "id": "adjusting-the-collar",
@@ -1261,7 +1245,7 @@
       "扮裝"
     ],
     "stack": "set-adjusting-the-collar",
-    "frame": 1
+    "frame": 3
   },
   {
     "id": "two-at-night",
@@ -1303,7 +1287,9 @@
       "旅遊",
       "花草",
       "靜物"
-    ]
+    ],
+    "stack": "c1b9f77b-be89-4999-9a86-8bd31f6f6ead",
+    "frame": 1
   },
   {
     "id": "swimming-in-tandem",
@@ -1463,7 +1449,9 @@
       "音樂",
       "舞台",
       "鋼琴"
-    ]
+    ],
+    "stack": "set-under-the-lid",
+    "frame": 4
   },
   {
     "id": "victoria-harbour",
@@ -1550,25 +1538,6 @@
     ]
   },
   {
-    "id": "a-green-arch",
-    "file": "a-green-arch-9fb32c61.webp",
-    "date": "2026-08-02",
-    "title": "綠色拱門",
-    "english": "A Green Arch",
-    "alt": "枝葉與花飾圍成入口拱門。 Leaves and flowers form an arch over an entrance.",
-    "category": "風景",
-    "width": 1600,
-    "height": 2400,
-    "collections": [
-      "aquarium"
-    ],
-    "tags": [
-      "風景",
-      "旅遊",
-      "水族館"
-    ]
-  },
-  {
     "id": "on-the-griddle",
     "file": "on-the-griddle-c5c5590d.webp",
     "date": "2026-11-28",
@@ -1605,8 +1574,8 @@
       "舞台",
       "吉他"
     ],
-    "stack": "set-electric",
-    "frame": 2
+    "stack": "set-down-the-neck",
+    "frame": 5
   },
   {
     "id": "presenting",
@@ -1646,7 +1615,9 @@
       "香港",
       "城市",
       "旅遊"
-    ]
+    ],
+    "stack": "da879ea2-4bdf-4fcd-adae-592b94c85ac9",
+    "frame": 1
   },
   {
     "id": "beneath-the-tricorn",
@@ -1791,7 +1762,7 @@
       "建築"
     ],
     "stack": "set-a-spiral-overhead",
-    "frame": 1
+    "frame": 2
   },
   {
     "id": "within-reach",
@@ -1828,7 +1799,9 @@
       "旅遊",
       "水族館",
       "日常"
-    ]
+    ],
+    "stack": "cdea064e-b457-4127-8ef0-9714fe27372b",
+    "frame": 1
   },
   {
     "id": "stained-glass-light",
@@ -1865,7 +1838,7 @@
       "靜物"
     ],
     "stack": "set-a-face-in-yarn",
-    "frame": 1
+    "frame": 2
   },
   {
     "id": "under-the-lid",
@@ -2105,7 +2078,7 @@
       "朋友"
     ],
     "stack": "set-at-home",
-    "frame": 1
+    "frame": 2
   },
   {
     "id": "the-audience",
@@ -2125,7 +2098,9 @@
       "音樂",
       "舞台",
       "鋼琴"
-    ]
+    ],
+    "stack": "set-solo",
+    "frame": 4
   },
   {
     "id": "working-it-out",
@@ -2144,7 +2119,9 @@
       "人物",
       "朋友",
       "日常"
-    ]
+    ],
+    "stack": "9d2a5dd1-d3c1-49f7-857f-c3d122f0555c",
+    "frame": 2
   },
   {
     "id": "the-passage",
@@ -2188,7 +2165,7 @@
       "模型"
     ],
     "stack": "set-a-shelf-of-characters",
-    "frame": 2
+    "frame": 1
   },
   {
     "id": "moon-on-the-water",
@@ -2285,7 +2262,7 @@
       "朋友"
     ],
     "stack": "set-in-the-wicker-chair",
-    "frame": 1
+    "frame": 2
   },
   {
     "id": "two-behind-a-fan",
@@ -2479,7 +2456,7 @@
     "category": "動漫展",
     "width": 2400,
     "height": 1600,
-    "highlight": 12,
+    "highlight": 11,
     "collections": [
       "anime"
     ],
@@ -2641,7 +2618,7 @@
     "category": "風景",
     "width": 2400,
     "height": 1600,
-    "highlight": 15,
+    "highlight": 14,
     "collections": [
       "coast"
     ],
@@ -2653,24 +2630,6 @@
     ],
     "stack": "set-sunset-on-the-rocks",
     "frame": 1
-  },
-  {
-    "id": "black-parasol",
-    "file": "black-parasol-21413231.webp",
-    "date": "2026-07-25",
-    "title": "黑傘",
-    "english": "Black Parasol",
-    "alt": "撐黑傘的扮演者站在展廳走道上。 A cosplayer holds a black parasol in an exhibition hall.",
-    "category": "動漫展",
-    "width": 1600,
-    "height": 2400,
-    "collections": [
-      "anime"
-    ],
-    "tags": [
-      "動漫展",
-      "扮裝"
-    ]
   },
   {
     "id": "blue-on-yellow",
@@ -2687,7 +2646,9 @@
     ],
     "tags": [
       "靜物"
-    ]
+    ],
+    "stack": "dc5ac892-4213-41d0-ba55-03ad867b3750",
+    "frame": 2
   },
   {
     "id": "looking-up",
@@ -2732,7 +2693,9 @@
       "香港",
       "城市",
       "旅遊"
-    ]
+    ],
+    "stack": "f1498d4d-2749-4db1-adbe-551ec7278b05",
+    "frame": 1
   },
   {
     "id": "round-fan",
@@ -2751,7 +2714,9 @@
       "舞台",
       "動漫展",
       "扮裝"
-    ]
+    ],
+    "stack": "set-silk-and-a-round-fan",
+    "frame": 3
   },
   {
     "id": "on-one-finger",
@@ -2835,26 +2800,6 @@
     ]
   },
   {
-    "id": "orange-pigtails",
-    "file": "orange-pigtails-80d5ad85.webp",
-    "date": "2026-07-25",
-    "title": "橘色雙馬尾",
-    "english": "Orange Pigtails",
-    "alt": "橘髮扮演者舉起戴手套的雙手。 A cosplayer with orange pigtails lifts both gloved hands.",
-    "category": "動漫展",
-    "width": 1600,
-    "height": 2400,
-    "collections": [
-      "anime"
-    ],
-    "tags": [
-      "動漫展",
-      "扮裝"
-    ],
-    "stack": "set-red-and-blue",
-    "frame": 2
-  },
-  {
     "id": "twin-moons",
     "file": "twin-moons-2ec814a7.webp",
     "date": "2026-08-02",
@@ -2925,7 +2870,6 @@
     "category": "日常",
     "width": 2400,
     "height": 1600,
-    "highlight": 10,
     "collections": [
       "friends"
     ],
@@ -2933,7 +2877,9 @@
       "人物",
       "朋友",
       "日常"
-    ]
+    ],
+    "stack": "set-at-home",
+    "frame": 1
   },
   {
     "id": "silver-wings",
@@ -3230,8 +3176,7 @@
     "width": 1600,
     "height": 2400,
     "collections": [
-      "friends",
-      "table"
+      "friends"
     ],
     "tags": [
       "人物",
@@ -3239,7 +3184,7 @@
       "朋友"
     ],
     "stack": "set-tea-break",
-    "frame": 1
+    "frame": 2
   },
   {
     "id": "split-in-two",
@@ -3283,28 +3228,6 @@
     ],
     "stack": "set-meteors-3052",
     "frame": 2
-  },
-  {
-    "id": "a-wave-hello",
-    "file": "a-wave-hello-c905aeec.webp",
-    "date": "2026-08-07",
-    "title": "揮手",
-    "english": "A Wave Hello",
-    "alt": "戴眼鏡的男子在樓梯前抬手打招呼。 A man in glasses waves in front of a staircase.",
-    "category": "日常",
-    "width": 1600,
-    "height": 2400,
-    "collections": [
-      "hongkong",
-      "friends"
-    ],
-    "tags": [
-      "人物",
-      "香港",
-      "旅遊",
-      "朋友",
-      "日常"
-    ]
   },
   {
     "id": "a-line-in-the-sky",
@@ -3564,8 +3487,8 @@
     "id": "a-corner-of-glass",
     "file": "a-corner-of-glass-4e0f7f82.webp",
     "date": "2026-09-29",
-    "title": "玻璃轉角",
-    "english": "A Corner of Glass",
+    "title": "第六學院",
+    "english": "Sixth College",
     "alt": "草葉上方的玻璃大樓映出藍天。 A glass building reflects blue sky above the grass.",
     "category": "風景",
     "width": 1600,
@@ -3626,12 +3549,10 @@
     "width": 2400,
     "height": 1600,
     "collections": [
-      "friends",
-      "table"
+      "friends"
     ],
     "tags": [
       "人物",
-      "美食",
       "朋友",
       "日常"
     ]
@@ -3676,7 +3597,7 @@
       "扮裝"
     ],
     "stack": "set-violet-spell",
-    "frame": 1
+    "frame": 2
   },
   {
     "id": "screen-light",
@@ -3757,7 +3678,9 @@
       "舞台",
       "動漫展",
       "扮裝"
-    ]
+    ],
+    "stack": "set-silk-and-a-round-fan",
+    "frame": 4
   },
   {
     "id": "shoulder-to-shoulder",
@@ -3779,7 +3702,8 @@
       "朋友"
     ],
     "stack": "set-meeting-eyes",
-    "frame": 2
+    "frame": 1,
+    "highlight": 18
   },
   {
     "id": "above-the-street",
@@ -3876,7 +3800,7 @@
       "扮裝"
     ],
     "stack": "set-cat-ears",
-    "frame": 1
+    "frame": 2
   },
   {
     "id": "meteors-3029",
@@ -3921,7 +3845,7 @@
       "水族館"
     ],
     "stack": "set-clownfish-in-formation",
-    "frame": 1
+    "frame": 2
   },
   {
     "id": "golden-skin",
@@ -3961,25 +3885,6 @@
       "城市",
       "旅遊",
       "日常"
-    ]
-  },
-  {
-    "id": "looking-back-at-night",
-    "file": "looking-back-at-night-d5e70c2a.webp",
-    "date": "2026-07-29",
-    "title": "夜色回望",
-    "english": "Looking Back at Night",
-    "alt": "女子在露台欄杆前回頭。 A woman turns beside a terrace railing.",
-    "category": "人物",
-    "width": 1347,
-    "height": 2400,
-    "collections": [
-      "neon"
-    ],
-    "tags": [
-      "人物",
-      "夜景",
-      "剪影"
     ]
   },
   {
@@ -4118,7 +4023,7 @@
       "扮裝"
     ],
     "stack": "set-elfin-gesture",
-    "frame": 1
+    "frame": 2
   },
   {
     "id": "at-the-sideline",
@@ -4180,7 +4085,8 @@
     "tags": [
       "城市",
       "日常"
-    ]
+    ],
+    "highlight": 20
   },
   {
     "id": "roast-platter",
@@ -4251,8 +4157,7 @@
     "width": 1600,
     "height": 2400,
     "collections": [
-      "friends",
-      "table"
+      "friends"
     ],
     "tags": [
       "人物",
@@ -4278,7 +4183,9 @@
       "音樂",
       "舞台",
       "鋼琴"
-    ]
+    ],
+    "stack": "set-solo",
+    "frame": 3
   },
   {
     "id": "rabbit-in-the-hall",
@@ -4361,24 +4268,6 @@
     "frame": 3
   },
   {
-    "id": "orange-blossoms",
-    "file": "orange-blossoms-211d98dc.webp",
-    "date": "2026-08-06",
-    "title": "橘色花衫",
-    "english": "Orange Blossoms",
-    "alt": "身穿橘色花襯衫的男子低頭看著雙手。 A man in a bright floral shirt looks down at his hands.",
-    "category": "日常",
-    "width": 1600,
-    "height": 2400,
-    "collections": [
-      "table"
-    ],
-    "tags": [
-      "美食",
-      "日常"
-    ]
-  },
-  {
     "id": "in-costume",
     "file": "in-costume-37edb759.webp",
     "date": "2026-07-27",
@@ -4439,7 +4328,9 @@
       "香港",
       "城市",
       "旅遊"
-    ]
+    ],
+    "stack": "da879ea2-4bdf-4fcd-adae-592b94c85ac9",
+    "frame": 2
   },
   {
     "id": "arcade",
@@ -4714,7 +4605,9 @@
     ],
     "tags": [
       "靜物"
-    ]
+    ],
+    "stack": "dc5ac892-4213-41d0-ba55-03ad867b3750",
+    "frame": 1
   },
   {
     "id": "between-innings",
@@ -4754,7 +4647,7 @@
       "扮裝"
     ],
     "stack": "set-violet-spell",
-    "frame": 3
+    "frame": 4
   },
   {
     "id": "steam",
@@ -4774,7 +4667,8 @@
       "靜物"
     ],
     "stack": "set-flare",
-    "frame": 2
+    "frame": 1,
+    "highlight": 8
   },
   {
     "id": "waiting-under-streetlights",
@@ -4838,7 +4732,7 @@
       "扮裝"
     ],
     "stack": "set-red-and-blue",
-    "frame": 1
+    "frame": 2
   },
   {
     "id": "mountain-trio",
@@ -4880,25 +4774,6 @@
     ],
     "stack": "set-diverging-wakes",
     "frame": 2
-  },
-  {
-    "id": "by-the-jellyfish",
-    "file": "by-the-jellyfish-e7123440.webp",
-    "date": "2026-08-02",
-    "title": "水母缸旁",
-    "english": "By the Jellyfish",
-    "alt": "戴紙帽的女子靠著水母缸托腮。 A woman in a paper hat rests her chin in her hand beside a jellyfish tank.",
-    "category": "人物",
-    "width": 1800,
-    "height": 2400,
-    "collections": [
-      "aquarium"
-    ],
-    "tags": [
-      "人物",
-      "旅遊",
-      "水族館"
-    ]
   },
   {
     "id": "framed-in-gold",
@@ -4948,7 +4823,6 @@
     "category": "日常",
     "width": 1600,
     "height": 2400,
-    "highlight": 8,
     "collections": [
       "table"
     ],
@@ -4957,7 +4831,7 @@
       "日常"
     ],
     "stack": "set-flare",
-    "frame": 1
+    "frame": 2
   },
   {
     "id": "firework-red",
@@ -4998,7 +4872,7 @@
       "扮裝"
     ],
     "stack": "set-red-and-blue",
-    "frame": 3
+    "frame": 1
   },
   {
     "id": "meteors-3116",
@@ -5078,7 +4952,9 @@
       "城市",
       "旅遊",
       "日常"
-    ]
+    ],
+    "stack": "f1498d4d-2749-4db1-adbe-551ec7278b05",
+    "frame": 2
   },
   {
     "id": "wing-joints",
@@ -5110,7 +4986,7 @@
     "category": "靜物",
     "width": 1600,
     "height": 2400,
-    "highlight": 14,
+    "highlight": 13,
     "collections": [
       "objects"
     ],
@@ -5380,7 +5256,7 @@
       "模型"
     ],
     "stack": "set-a-shelf-of-characters",
-    "frame": 1
+    "frame": 2
   },
   {
     "id": "a-cup-in-hand",
@@ -5393,16 +5269,14 @@
     "width": 2400,
     "height": 1600,
     "collections": [
-      "friends",
-      "table"
+      "friends"
     ],
     "tags": [
       "人物",
-      "美食",
       "朋友"
     ],
     "stack": "set-tea-break",
-    "frame": 2
+    "frame": 1
   },
   {
     "id": "meteors-3063",
@@ -5562,7 +5436,8 @@
       "模型"
     ],
     "stack": "set-close-quarters",
-    "frame": 1
+    "frame": 1,
+    "featured": 6
   },
   {
     "id": "glazed-clay",
@@ -5640,8 +5515,8 @@
       "舞台",
       "吉他"
     ],
-    "stack": "set-electric",
-    "frame": 1
+    "stack": "set-down-the-neck",
+    "frame": 3
   },
   {
     "id": "small-figures-in-color",
@@ -5680,25 +5555,6 @@
     ]
   },
   {
-    "id": "autumn-color",
-    "file": "autumn-color-a397e430.webp",
-    "date": "2026-11-23",
-    "title": "秋色",
-    "english": "Autumn Color",
-    "alt": "紅葉下的黑衣男子。 A man in black beneath autumn leaves.",
-    "category": "人物",
-    "width": 1600,
-    "height": 2400,
-    "collections": [
-      "friends",
-      "garden"
-    ],
-    "tags": [
-      "人物",
-      "朋友"
-    ]
-  },
-  {
     "id": "dinner-at-home",
     "file": "dinner-at-home-4960170f.webp",
     "date": "2026-07-24",
@@ -5709,12 +5565,10 @@
     "width": 2400,
     "height": 1600,
     "collections": [
-      "friends",
-      "table"
+      "friends"
     ],
     "tags": [
       "人物",
-      "美食",
       "朋友",
       "日常"
     ]
@@ -5898,7 +5752,9 @@
       "人物",
       "旅遊",
       "水族館"
-    ]
+    ],
+    "stack": "cdea064e-b457-4127-8ef0-9714fe27372b",
+    "frame": 2
   },
   {
     "id": "in-miniature",
@@ -6246,7 +6102,7 @@
       "扮裝"
     ],
     "stack": "set-violet-spell",
-    "frame": 2
+    "frame": 3
   },
   {
     "id": "first-blossoms",
@@ -6304,7 +6160,7 @@
       "扮裝"
     ],
     "stack": "set-elfin-gesture",
-    "frame": 2
+    "frame": 1
   },
   {
     "id": "a-spot-of-blue",
@@ -6396,8 +6252,7 @@
     "width": 2400,
     "height": 1600,
     "collections": [
-      "friends",
-      "table"
+      "friends"
     ],
     "tags": [
       "人物",
@@ -6611,7 +6466,8 @@
       "夜景",
       "剪影",
       "城市"
-    ]
+    ],
+    "highlight": 19
   },
   {
     "id": "last-blue",
@@ -6656,7 +6512,7 @@
       "朋友"
     ],
     "stack": "set-meeting-eyes",
-    "frame": 1
+    "frame": 2
   },
   {
     "id": "in-full-voice",
@@ -6925,7 +6781,7 @@
       "扮裝"
     ],
     "stack": "set-cat-ears",
-    "frame": 2
+    "frame": 1
   },
   {
     "id": "in-profile-by-the-painting",
@@ -6945,7 +6801,7 @@
       "朋友"
     ],
     "stack": "set-in-the-wicker-chair",
-    "frame": 2
+    "frame": 1
   },
   {
     "id": "a-smile-on-the-sofa",
@@ -6965,7 +6821,7 @@
       "朋友"
     ],
     "stack": "set-at-home",
-    "frame": 2
+    "frame": 3
   },
   {
     "id": "a-turn-of-the-collar",
@@ -6985,7 +6841,7 @@
       "扮裝"
     ],
     "stack": "set-adjusting-the-collar",
-    "frame": 4
+    "frame": 1
   },
   {
     "id": "an-elfs-wink",
@@ -7025,27 +6881,7 @@
       "扮裝"
     ],
     "stack": "set-red-and-blue",
-    "frame": 4
-  },
-  {
-    "id": "a-two-finger-salute",
-    "file": "a-two-finger-salute-a2da9496281d.webp",
-    "date": "2026-07-25",
-    "title": "指尖敬禮",
-    "english": "A Two-Finger Salute",
-    "alt": "黑衣扮裝者在展場人群前舉手到額邊。 A cosplayer in black raises two fingers to her temple in the exhibition hall.",
-    "category": "動漫展",
-    "width": 1600,
-    "height": 2400,
-    "collections": [
-      "anime"
-    ],
-    "tags": [
-      "動漫展",
-      "扮裝"
-    ],
-    "stack": "set-red-and-blue",
-    "frame": 5
+    "frame": 3
   },
   {
     "id": "staff-and-beams-of-light",
@@ -7065,7 +6901,7 @@
       "扮裝"
     ],
     "stack": "set-violet-spell",
-    "frame": 4
+    "frame": 1
   },
   {
     "id": "a-smile-by-the-steps",
@@ -7289,25 +7125,6 @@
     "frame": 3
   },
   {
-    "id": "playback-in-the-stands",
-    "file": "playback-in-the-stands-07e4dd9ddf74.webp",
-    "date": "2026-07-29",
-    "title": "看台上的回放",
-    "english": "Playback in the Stands",
-    "alt": "兩名觀眾在棒球場看台上低頭看著同一個螢幕。 Two spectators lean over a screen in the baseball stands.",
-    "category": "日常",
-    "width": 1347,
-    "height": 2400,
-    "collections": [
-      "friends"
-    ],
-    "tags": [
-      "日常",
-      "朋友",
-      "體育"
-    ]
-  },
-  {
     "id": "a-smile-by-the-backstop",
     "file": "a-smile-by-the-backstop-5eaa64a1035d.webp",
     "date": "2026-07-29",
@@ -7431,7 +7248,7 @@
       "水族館"
     ],
     "stack": "set-clownfish-in-formation",
-    "frame": 2
+    "frame": 1
   },
   {
     "id": "through-the-fence",
@@ -7471,7 +7288,8 @@
       "靜物"
     ],
     "stack": "set-reading-light",
-    "frame": 2
+    "frame": 1,
+    "featured": 5
   },
   {
     "id": "three-beneath-a-field-of-stars",
@@ -7536,8 +7354,8 @@
       "舞台",
       "吉他"
     ],
-    "stack": "set-electric",
-    "frame": 3
+    "stack": "set-down-the-neck",
+    "frame": 4
   },
   {
     "id": "flowers-in-yarn",
@@ -7558,7 +7376,9 @@
       "香港",
       "旅遊",
       "花草"
-    ]
+    ],
+    "stack": "c1b9f77b-be89-4999-9a86-8bd31f6f6ead",
+    "frame": 2
   },
   {
     "id": "framed-in-blue",
@@ -7704,7 +7524,7 @@
       "靜物"
     ],
     "stack": "set-a-face-in-yarn",
-    "frame": 2
+    "frame": 1
   },
   {
     "id": "beneath-the-wings",
