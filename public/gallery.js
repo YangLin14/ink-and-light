@@ -98,21 +98,22 @@ function loadMore(focusFirst=false){
 }
 $('more').onclick=e=>loadMore(e.detail===0);
 
-// Reaching the footer alone shouldn't load a batch. Wait for a new gesture.
-function atBottom(){
+// Allow a small gap for fractional scrolling and mobile browser chrome.
+function nearBottom(){
   const page=document.scrollingElement;
-  return page.scrollHeight-page.clientHeight-page.scrollTop<=1;
+  return page.scrollHeight-page.clientHeight-page.scrollTop<=48;
 }
 function canScrollForMore(){
-  return shown<results.length && atBottom() && !document.querySelector('dialog[open]');
+  return shown<results.length && nearBottom() && !document.querySelector('dialog[open]');
 }
-let lastWheel=-Infinity,atBottomSince=Infinity;
+let lastWheel=-Infinity,lastDelta=0,nearBottomSince=Infinity;
 addEventListener('wheel',e=>{
-  // A passive wheel event can arrive after its own scroll, followed by momentum.
-  const fresh=e.timeStamp-lastWheel>150;
+  if(e.ctrlKey||e.shiftKey||e.deltaY<=Math.abs(e.deltaX))return;
+  // Let repeated wheel ticks through immediately, but ignore fading trackpad inertia.
+  const fading=e.timeStamp-lastWheel<50&&e.deltaY<lastDelta;
   lastWheel=e.timeStamp;
-  if(!fresh||e.timeStamp<=atBottomSince||e.ctrlKey||e.shiftKey)return;
-  if(e.deltaY>Math.abs(e.deltaX)&&canScrollForMore())loadMore();
+  lastDelta=e.deltaY;
+  if(!fading&&e.timeStamp>nearBottomSince&&canScrollForMore())loadMore();
 },{passive:true});
 
 let bottomTouch=null;
@@ -123,7 +124,7 @@ addEventListener('touchmove',e=>{
   if(!bottomTouch||e.touches.length!==1)return;
   const touch=e.touches[0];
   const dy=bottomTouch.clientY-touch.clientY;
-  if(dy>32&&dy>Math.abs(touch.clientX-bottomTouch.clientX)&&canScrollForMore()){
+  if(dy>=10&&dy>Math.abs(touch.clientX-bottomTouch.clientX)&&canScrollForMore()){
     bottomTouch=null;
     loadMore();
   }
@@ -302,9 +303,9 @@ function restore(){
 addEventListener('popstate',restore);
 const sections=[...document.querySelectorAll('.topbar nav a')];
 let currentSection;
-function updateNav(){
-  if(!atBottom())atBottomSince=Infinity;
-  else if(atBottomSince===Infinity)atBottomSince=performance.now();
+function updateNav(event){
+  if(!nearBottom())nearBottomSince=Infinity;
+  else if(nearBottomSince===Infinity)nearBottomSince=event?.timeStamp??performance.now();
   const offset=document.querySelector('.masthead').offsetHeight+10;
   const active=$('archive').getBoundingClientRect().top<=offset?'#archive':
     $('collections').getBoundingClientRect().top<=offset?'#collections':'#top';
