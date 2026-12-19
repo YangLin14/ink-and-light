@@ -5,6 +5,7 @@ import {promisify} from 'node:util';
 import {readFile,writeFile,mkdir,rename,rm,mkdtemp} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 import {collections,names} from '../public/curation.js';
+import {updatePhotoRoutes} from './routes.mjs';
 
 const run=promisify(execFile);
 const python=process.env.INK_PYTHON || (existsSync('/opt/anaconda3/bin/python3')?'/opt/anaconda3/bin/python3':'python3');
@@ -80,6 +81,7 @@ async function save(input){
     }
     return p;
   });
+  updatePhotoRoutes(photos,old);
   for(const rank of ['featured','highlight']){
     const ranked=photos.filter(x=>x[rank]).sort((a,b)=>a[rank]-b[rank]);
     check(ranked.length,'Keep at least one photo in '+rank);
@@ -190,7 +192,7 @@ createServer(async(req,res)=>{
       }finally{busy=false;}
     }
     if(req.method!=='GET')return send('text/plain','Method not allowed',405);
-    if(path==='/studio-version')return send('text/plain','publish-v2');
+    if(path==='/studio-version')return send('text/plain','publish-v3');
     if(path==='/library')return send(mime.json,JSON.stringify(await library()));
     const entry=inbox.find(x=>'/inbox/'+x.key===path);
     if(entry)return send('image/jpeg',await convert('preview',entry.name));

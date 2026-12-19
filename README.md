@@ -20,7 +20,9 @@ Highlights, Collections, About and Archive share one page. The header search jum
 
 The archive offers Landscape, Portraits, Still Life, Everyday, Architecture and Night. Collections can offer more specific filters, such as Sunset on the coast. A filter appears when it narrows the current collection, date and search results to a nonempty subset. Older links to Night Sky, Stage and Anime Con still work.
 
-Copy link in the archive shares the selected filters and sort order, for example `#archive?series=stars`. The viewer shares a single photo with `#photo/meteors-3052`. Use the deployed site's address when sharing externally.
+Copy link in the archive shares the selected filters and sort order, for example `#archive?series=stars`. The viewer shares a single frame using its English title, for example `#photos/you-were-there-at-dawn`. Older `#photo/<id>` links still open the original frame and update to the current address. Use the deployed site's address when sharing externally.
+
+Rename photographs in Studio to keep previously shared title links working. Studio records earlier names in `aliases` and assigns a numbered `slug` if a title is already taken. Keep each permanent photo ID unchanged so favorites and group references stay attached.
 
 A **collection** brings together work on a theme. A photo can belong to several collections. A **frame group** puts 2–5 views of the same subject or moment behind one archive tile. Open the tile to switch frames or compare them side by side. Each frame keeps its own date, likes, link and collection memberships.
 

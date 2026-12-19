@@ -47,6 +47,27 @@ function searchable(p){
 
 export const hasSubject=(p,subject)=>p.category===subject||p.tags?.includes(subject);
 
+// Keep permanent IDs for favorites, frame groups and old #photo/ links.
+export function titleSlug(p){
+  return p.english.normalize('NFKD').toLowerCase().replace(/\p{M}/gu,'')
+    .replace(/['’]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-')
+    .replace(/^-|-$/g,'')||p.id;
+}
+export const photoHash=p=>'#photos/'+(p.slug||titleSlug(p));
+export function indexPhotoRoutes(photos){
+  const routes=new Map();
+  function add(hash,p){
+    if(routes.has(hash))throw Error('Duplicate photo route '+hash);
+    routes.set(hash,p);
+  }
+  for(const p of photos){
+    add('#photo/'+p.id,p);
+    add(photoHash(p),p);
+    for(const alias of p.aliases||[])add('#photos/'+alias,p);
+  }
+  return routes;
+}
+
 // Opening and closing photographs frame each story. Studio controls the order in between.
 export const stories={
   stars:{

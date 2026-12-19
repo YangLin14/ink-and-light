@@ -1,4 +1,4 @@
-import {availableSubjects,collections,findPhotos,hasSubject,names,indexFrames,stories,subjectLabels} from './curation.js';
+import {availableSubjects,collections,findPhotos,hasSubject,names,indexFrames,indexPhotoRoutes,photoHash,stories,subjectLabels} from './curation.js';
 import {photoZoom} from './zoom.js';
 const $ = id => document.getElementById(id);
 const paths = {
@@ -18,6 +18,7 @@ document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML=icon(el.da
 const catalog = await fetch('photos/credits.json');
 const photos = (await catalog.json()).filter(p=>!p.hidden);
 const {framesOf,covers}=indexFrames(photos);
+const photoRoutes=indexPhotoRoutes(photos);
 // The Worker remembers this browser's favorites. Static previews use localStorage.
 const likesApi = catalog.headers.get('X-Likes-API');
 const localKey = p => 'ink-and-light:like:'+p.id;
@@ -395,7 +396,7 @@ $('search-open').onclick=()=>{
 function restore(){
   stopScroll();
   const hash=location.hash, state=history.state;
-  const photo=photos.find(p=>hash==='#photo/'+p.id);
+  const photo=photoRoutes.get(hash);
   if(viewer.open && !photo)viewer.close();
   expandSeries(state?.expanded||false);
   expandPicks(state?.allPicks||false);
@@ -446,7 +447,7 @@ async function copyLink(hash,note){
   noteTimer=setTimeout(()=>note.textContent='',2000);
 }
 $('share').onclick=()=>copyLink(archiveHash(),$('status'));
-$('photo-link').onclick=()=>copyLink('#photo/'+current.id,$('copy-note'));
+$('photo-link').onclick=()=>copyLink(photoHash(current),$('copy-note'));
 const status=msg=>{ $('status').textContent=msg; };
 async function loadLikes(){
   try{
@@ -556,7 +557,7 @@ function openPhoto(p,list,source){
   if(!p)return;
   if(source){
     remember();
-    history.pushState({...history.state,viewer:true,source:list===features?'hero':list===picks?'picks':'grid'},'','#photo/'+p.id);
+    history.pushState({...history.state,viewer:true,source:list===features?'hero':list===picks?'picks':'grid'},'',photoHash(p));
   }
   opener=source;
   sequence=list.map(list===results&&inFavorites()?item=>[item]:framesOf);
@@ -640,7 +641,7 @@ function renderViewer(){
   resetHeart();
   zoom.reset();
   $('copy-note').textContent='';
-  history.replaceState(history.state,'','#photo/'+current.id);
+  history.replaceState(history.state,'',photoHash(current));
   const p=current;
   const grouped=renderFrames();
   const reserved=grouped?254:190;
@@ -687,7 +688,7 @@ viewer.onclick=e=>{
 };
 viewer.onclose=()=>{
   resetHeart();
-  if(location.hash.startsWith('#photo/')){
+  if(photoRoutes.has(location.hash)){
     if(history.state?.viewer)history.back();
     else history.replaceState(null,'','#top');
   }

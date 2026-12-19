@@ -1,8 +1,10 @@
 import {existsSync} from 'node:fs';
 import {readFile,writeFile,mkdir,cp,rm} from 'node:fs/promises';
+import {indexPhotoRoutes} from '../public/curation.js';
 
 const catalog=JSON.parse(await readFile('public/photos/credits.json','utf8')).filter(p=>!p.hidden);
 if(new Set(catalog.map(p=>p.id)).size!==catalog.length)throw Error('Duplicate photo ID');
+indexPhotoRoutes(catalog);
 
 // Ship only the catalogued files. Keep large binaries out of the Worker bundle.
 const images=[];

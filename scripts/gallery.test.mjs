@@ -68,9 +68,42 @@ test('the gallery ships a complete set of responsive WebPs for each photo',async
   assert.ok(page.includes('href="photos/medium/'+hero.file+'"'));
 });
 
-import {availableSubjects,collections,findPhotos,indexFrames,stories,subjectLabels} from '../public/curation.js';
+import {availableSubjects,collections,findPhotos,indexFrames,indexPhotoRoutes,photoHash,stories,subjectLabels} from '../public/curation.js';
+import {updatePhotoRoutes} from '../studio/routes.mjs';
 import {readFile} from 'node:fs/promises';
 const visible=JSON.parse(await readFile(new URL('../public/photos/credits.json',import.meta.url),'utf8')).filter(p=>!p.hidden);
+
+test('each title URL and legacy ID link opens the same individual frame',()=>{
+  const routes=indexPhotoRoutes(visible);
+  for(const p of visible){
+    assert.match(photoHash(p),/^#photos\/[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    assert.equal(routes.get(photoHash(p)),p);
+    assert.equal(routes.get('#photo/'+p.id),p);
+    for(const alias of p.aliases||[])assert.equal(routes.get('#photos/'+alias),p);
+  }
+});
+
+test('Studio keeps old links through title changes, punctuation, duplicates and reordering',()=>{
+  const first={id:'first',english:'The Captain’s Invitation'};
+  const second={id:'the-captains-invitation',english:'Café & Rain'};
+  const previous=photos=>new Map(photos.map(p=>[p.id,p]));
+  const renamed={...first,english:'Café and Rain'};
+  const added={id:'new',english:'The Captain\'s Invitation'};
+  const next=[added,renamed,second];
+  updatePhotoRoutes(next,previous([first,second]));
+  const routes=indexPhotoRoutes(next);
+  assert.equal(photoHash(second),'#photos/cafe-and-rain');
+  assert.equal(photoHash(renamed),'#photos/cafe-and-rain-2');
+  assert.equal(photoHash(added),'#photos/the-captains-invitation-2');
+  assert.equal(routes.get('#photo/the-captains-invitation'),second);
+  assert.equal(routes.get('#photos/the-captains-invitation'),renamed);
+  const reverted={...renamed,english:first.english};
+  const final=[second,reverted,added];
+  updatePhotoRoutes(final,previous(next));
+  assert.equal(photoHash(reverted),photoHash(first));
+  assert.equal(indexPhotoRoutes(final).get(photoHash(renamed)),reverted);
+  assert.throws(()=>indexPhotoRoutes([first,renamed]),/Duplicate photo route/);
+});
 
 test('highlights and collections reference public photos without duplicating work',()=>{
   const picks=visible.filter(p=>p.highlight);
