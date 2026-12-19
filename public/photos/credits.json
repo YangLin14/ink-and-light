@@ -33,7 +33,7 @@
     "category": "人物",
     "width": 1600,
     "height": 2400,
-    "highlight": 18,
+    "highlight": 4,
     "collections": [
       "coast"
     ],
@@ -91,7 +91,7 @@
     ],
     "stack": "set-blue-hour",
     "frame": 1,
-    "highlight": 13
+    "highlight": 19
   },
   {
     "id": "a-figure-in-red",
@@ -174,7 +174,7 @@
     ],
     "stack": "set-piano-and-ink",
     "frame": 1,
-    "highlight": 8
+    "highlight": 9
   },
   {
     "id": "a-bowl-of-congee",
@@ -375,7 +375,7 @@
     "category": "人物",
     "width": 1600,
     "height": 2400,
-    "highlight": 10,
+    "highlight": 14,
     "collections": [
       "neon"
     ],
@@ -508,7 +508,7 @@
       "夜景",
       "星空"
     ],
-    "highlight": 19
+    "highlight": 7
   },
   {
     "id": "jersey-in-violet",
@@ -605,7 +605,7 @@
       "人物",
       "夜景"
     ],
-    "highlight": 5
+    "highlight": 13
   },
   {
     "id": "horizon-glow",
@@ -659,7 +659,7 @@
     "category": "舞台",
     "width": 2400,
     "height": 1600,
-    "highlight": 4,
+    "highlight": 20,
     "collections": [
       "stage"
     ],
@@ -975,7 +975,7 @@
       "夜景",
       "星空"
     ],
-    "highlight": 17
+    "highlight": 6
   },
   {
     "id": "beside-the-pier",
@@ -2363,7 +2363,7 @@
     "category": "風景",
     "width": 2400,
     "height": 1600,
-    "highlight": 6,
+    "highlight": 8,
     "collections": [
       "garden"
     ],
@@ -2404,7 +2404,7 @@
     "category": "動漫展",
     "width": 2400,
     "height": 1600,
-    "highlight": 11,
+    "highlight": 17,
     "collections": [
       "anime"
     ],
@@ -2567,7 +2567,7 @@
     "category": "風景",
     "width": 2400,
     "height": 1600,
-    "highlight": 12,
+    "highlight": 5,
     "collections": [
       "coast"
     ],
@@ -2994,7 +2994,7 @@
     ],
     "stack": "set-camera-in-the-dark",
     "frame": 1,
-    "highlight": 20
+    "highlight": 16
   },
   {
     "id": "tiny-guitarist",
@@ -3640,7 +3640,7 @@
     ],
     "stack": "set-meeting-eyes",
     "frame": 1,
-    "highlight": 14
+    "highlight": 21
   },
   {
     "id": "above-the-street",
@@ -3823,7 +3823,7 @@
       "旅遊",
       "日常"
     ],
-    "highlight": 21
+    "highlight": 22
   },
   {
     "id": "a-raised-palm",
@@ -4026,7 +4026,7 @@
       "城市",
       "日常"
     ],
-    "highlight": 16
+    "highlight": 10
   },
   {
     "id": "roast-platter",
@@ -4608,7 +4608,7 @@
     ],
     "stack": "set-flare",
     "frame": 1,
-    "highlight": 9
+    "highlight": 11
   },
   {
     "id": "waiting-under-streetlights",
@@ -5381,7 +5381,7 @@
     ],
     "stack": "set-close-quarters",
     "frame": 1,
-    "highlight": 22
+    "highlight": 18
   },
   {
     "id": "glazed-clay",
@@ -7684,7 +7684,7 @@
       "動漫展",
       "扮裝"
     ],
-    "highlight": 7,
+    "highlight": 12,
     "stack": "set-the-red-brim",
     "frame": 1
   },
