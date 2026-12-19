@@ -28,7 +28,7 @@ const collectionSubjects = {
   friends:['體育'], aquarium:['動物'], neon:['剪影'], stage:['演唱','吉他'], garden:['花草']
 };
 const tags = {
-  ...subjectLabels, 夜景:'night lights', 海岸:'coast beach sea',
+  ...subjectLabels, 夜景:'night lights', 日出:'sunrise dawn 晨光', 海岸:'coast beach sea',
   星空:'night sky stars stargazing', 香港:'hong kong', 城市:'city street', 旅遊:'travel',
   朋友:'friends', 音樂:'music', 鋼琴:'piano', 模型:'figures figurines models',
   扮裝:'cosplay 角色扮演', 花草:'flowers plants', 水族館:'aquarium'

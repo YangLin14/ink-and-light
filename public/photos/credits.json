@@ -71,7 +71,7 @@
     ],
     "stack": "set-meteors-3052",
     "frame": 1,
-    "highlight": 21
+    "highlight": 20
   },
   {
     "id": "blue-hour",
@@ -924,9 +924,9 @@
     "id": "before-sunset",
     "file": "before-sunset-d03927f0.webp",
     "date": "2026-11-22",
-    "title": "趁太陽還在",
-    "english": "While the Sun Is Still Here",
-    "alt": "夕陽從兩個相擁的人身旁透出。 Sunlight flares beside two people holding each other.",
+    "title": "天亮時，你在",
+    "english": "You Were There at Dawn",
+    "alt": "兩人背對鏡頭相擁，晨光從身旁透出。 Two people embrace with their backs to the camera as the sun rises beside them.",
     "category": "日常",
     "width": 2400,
     "height": 1600,
@@ -937,11 +937,11 @@
     "tags": [
       "人物",
       "剪影",
-      "夕陽",
+      "日出",
       "朋友",
       "日常"
     ],
-    "highlight": 19
+    "highlight": 21
   },
   {
     "id": "filming-the-display",
@@ -2626,7 +2626,7 @@
     ],
     "stack": "set-sunset-on-the-rocks",
     "frame": 1,
-    "highlight": 20
+    "highlight": 19
   },
   {
     "id": "blue-on-yellow",

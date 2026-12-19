@@ -332,9 +332,45 @@ function remember(){
   history.replaceState({y:scrollY,archive:archiveHash(),shown,expanded:$('show-series').getAttribute('aria-expanded')==='true',
     allPicks:$('show-picks').getAttribute('aria-expanded')==='true'},'');
 }
-function jump(id){
+const landscapePhone=matchMedia('(pointer: coarse) and (max-height: 540px)');
+let scrollFrame;
+function stopScroll(){
+  cancelAnimationFrame(scrollFrame);
+  scrollFrame=undefined;
+}
+// A touch, wheel tick or keyboard action immediately returns control to the visitor.
+for(const event of ['pointerdown','wheel','keydown','pagehide']){
+  addEventListener(event,stopScroll,{passive:true});
+}
+function scrollOnPhone(target){
+  const from=scrollY;
+  const margin=parseFloat(getComputedStyle(target).scrollMarginTop);
+  const distance=target.getBoundingClientRect().top-margin;
+  if(Math.abs(distance)<1)return;
+  const screens=Math.abs(distance)/innerHeight;
+  const duration=Math.min(2200,520+320*Math.sqrt(screens));
+  const start=performance.now();
+  function step(now){
+    const t=Math.min(1,Math.max(0,(now-start)/duration));
+    if(t===1||reduced.matches){
+      // Recheck the section edge after any layout changes during the scroll.
+      target.scrollIntoView({behavior:'instant'});
+      scrollFrame=undefined;
+      return;
+    }
+    // Peak speed at one third of the trip, then ease to a stop.
+    const progress=t*t*(6-8*t+3*t*t);
+    scrollTo({top:from+distance*progress,behavior:'instant'});
+    scrollFrame=requestAnimationFrame(step);
+  }
+  scrollFrame=requestAnimationFrame(step);
+}
+function jump(id,animate=false){
+  stopScroll();
   const target=$(id);
-  target.scrollIntoView({behavior:id==='top'&&!reduced.matches?'smooth':'instant'});
+  if(!animate||reduced.matches)target.scrollIntoView({behavior:'instant'});
+  else if(phone.matches||landscapePhone.matches)scrollOnPhone(target);
+  else target.scrollIntoView({behavior:'smooth'});
   target.tabIndex=-1;
   target.focus({preventScroll:true});
 }
@@ -342,7 +378,7 @@ function navigate(hash){
   remember();
   history.pushState(null,'',hash);
   if(hash.startsWith('#archive') && hash!==archiveHash())applyFilters(hash);
-  jump(hash.slice(1).split('?')[0]);
+  jump(hash.slice(1).split('?')[0],true);
 }
 document.addEventListener('click',e=>{
   const link=e.target.closest('a[href^="#"]');
@@ -357,6 +393,7 @@ $('search-open').onclick=()=>{
   $('q').select();
 };
 function restore(){
+  stopScroll();
   const hash=location.hash, state=history.state;
   const photo=photos.find(p=>hash==='#photo/'+p.id);
   if(viewer.open && !photo)viewer.close();
@@ -384,7 +421,7 @@ function updateNav(event){
   const offset=document.querySelector('.masthead').offsetHeight+10;
   const active=$('archive').getBoundingClientRect().top<=offset?'#archive':
     $('about').getBoundingClientRect().top<=offset?'#about':
-    $('collections').getBoundingClientRect().top<=offset?'#collections':'#top';
+    $('collections').getBoundingClientRect().top<=offset?'#collections':'#highlights';
   if(active!==currentSection){
     for(const link of sections){
       if(link.hash===active)link.setAttribute('aria-current','location');
