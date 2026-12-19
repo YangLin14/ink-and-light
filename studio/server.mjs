@@ -4,7 +4,7 @@ import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {readFile,writeFile,mkdir,rename,rm,mkdtemp} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
-import {collections,names} from '../public/curation.js';
+import {collections,indexPhotoRoutes,names,readRoute} from '../public/curation.js';
 import {updatePhotoRoutes} from './routes.mjs';
 
 const run=promisify(execFile);
@@ -192,14 +192,15 @@ createServer(async(req,res)=>{
       }finally{busy=false;}
     }
     if(req.method!=='GET')return send('text/plain','Method not allowed',405);
-    if(path==='/studio-version')return send('text/plain','publish-v3');
+    if(path==='/studio-version')return send('text/plain','publish-v4');
     if(path==='/library')return send(mime.json,JSON.stringify(await library()));
     const entry=inbox.find(x=>'/inbox/'+x.key===path);
     if(entry)return send('image/jpeg',await convert('preview',entry.name));
-    // A reloaded photo address in the preview needs the gallery page under /preview/.
-    if(/^\/preview\/photo\/[a-z0-9-]+$/.test(path)){
+    // Reloaded addresses such as /preview/archive need the gallery page with the preview root as its base.
+    const view=path.startsWith('/preview/')&&path!=='/preview/'&&!path.includes('.')?readRoute({pathname:path,search:'',hash:''},'/preview/'):null;
+    if(view&&(view.photo?indexPhotoRoutes(JSON.parse(await readFile(catalog,'utf8')).filter(p=>!p.hidden)).has(view.photo):view.path)){
       const page=await readFile('public/index.html','utf8');
-      return send(mime.html,page.replace('<meta charset="utf-8">','<meta charset="utf-8"><base href="/preview/">'));
+      return send(mime.html,page.replace('<base href="./">','<base href="/preview/">'));
     }
     const file=path==='/'?'studio/index.html':path==='/preview/'?'public/index.html':
       /^\/preview\/[a-z0-9/-]+\.(js|css|json|webp|woff|svg)$/.test(path)?path.replace('/preview/','public/'):'';

@@ -1,9 +1,10 @@
-import {availableSubjects,collections,findPhotos,hasSubject,names,indexFrames,indexPhotoRoutes,photoPath,photoRouteKey,stories,subjectLabels} from './curation.js';
+import {availableSubjects,collections,findPhotos,hasSubject,names,indexFrames,indexPhotoRoutes,photoPath,readRoute,isViewHash,archivePath,collectionPath,viewMeta,headTags,photoTitle,stories,subjectLabels} from './curation.js';
 import {photoZoom} from './zoom.js';
 const $ = id => document.getElementById(id);
-// Photo pages live at /photo/<slug>, so resolve every URL from the gallery root.
+// Views live at paths such as /archive and /photo/<slug>, so resolve every URL from the gallery root.
 const root = new URL('./', import.meta.url);
 const at = url => new URL(url, root).href;
+const route = () => readRoute(location, root.pathname);
 const paths = {
   stack:'<rect x="7" y="4" width="14" height="13" rx="2"/><path d="M3 8v10a3 3 0 0 0 3 3h11"/>',
   grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
@@ -22,7 +23,19 @@ const catalog = await fetch(at('photos/credits.json'));
 const photos = (await catalog.json()).filter(p=>!p.hidden);
 const {framesOf,covers}=indexFrames(photos);
 const photoRoutes=indexPhotoRoutes(photos);
-const routedPhoto=()=>photoRoutes.get(photoRouteKey(location));
+const routedPhoto=()=>photoRoutes.get(route().photo);
+// Navigating to a view gives it the same head as loading its page: title, description, preview and robots tags.
+function updateHead(){
+  const here=route(),meta=viewMeta(photos,here,photoRoutes.get(here.photo));
+  document.title=meta.title;
+  document.querySelector('meta[name="description"]').content=meta.description;
+  document.head.querySelectorAll('meta[property^="og:"],meta[name^="twitter:"],meta[name="robots"],link[rel="canonical"]').forEach(node=>node.remove());
+  for(const [tag,attrs] of headTags(meta)){
+    const node=document.createElement(tag);
+    for(const [name,value] of Object.entries(attrs))node.setAttribute(name,value);
+    document.head.append(node);
+  }
+}
 // The Worker remembers this browser's favorites. Static previews use localStorage.
 const likesApi = catalog.headers.get('X-Likes-API');
 const localKey = p => 'ink-and-light:like:'+p.id;
@@ -50,9 +63,6 @@ const cards=new Map();
 const summary=p=>votes[p.id]||{liked:false};
 const likeLabel=p=>(summary(p).liked?'取消收藏 / Remove from favorites':'收藏 / Add to favorites')+' '+photoTitle(p);
 
-const photoTitle = p => [p.title, p.english].filter(Boolean).join(' · ');
-// Match the titles of the generated photo pages so history entries read well.
-const homeTitle = '墨光 Ink & Light｜攝影作品集';
 const categoryLabel = c => subjectLabels[c] ? c + ' / ' + subjectLabels[c] : c;
 
 function renderLike(button,p){
@@ -183,13 +193,7 @@ addEventListener('keydown',e=>{
 function filters(){
   return {category,series:$('series').value,period:$('period').value,q:$('q').value,sort:$('sort').value};
 }
-function archiveHash(){
-  const params=new URLSearchParams();
-  for(const [key,value] of Object.entries(filters())){
-    if(value && !(key==='sort' && value==='curated'))params.set(key,value);
-  }
-  return '#archive'+(params.size?'?'+params:'');
-}
+const archiveRoute=()=>archivePath(filters());
 function renderGrid(limit=batch,scopeChanged=false){
   const focused=document.activeElement?.dataset.focus;
   for(const img of $('grid').querySelectorAll('img'))thumbs.unobserve(img);
@@ -216,7 +220,7 @@ function renderGrid(limit=batch,scopeChanged=false){
   $('empty').hidden=results.length>0||(saved&&!ready);
   $('empty').firstChild.textContent=saved&&!pool.length?'點一下愛心，將照片收藏在這裡。':'沒有符合的作品。';
   $('empty').querySelector('span').textContent=saved&&!pool.length?'Tap a heart to save a photo here.':'No matching photos.';
-  $('reset').hidden=archiveHash()==='#archive';
+  $('reset').hidden=archiveRoute()==='archive';
   $('categories').hidden=!subjects.length&&!category;
   for(const node of $('categories').children){
     // Keep old shared links (e.g. Anime Con) visible and easy to clear.
@@ -225,13 +229,12 @@ function renderGrid(limit=batch,scopeChanged=false){
   }
   if(focused)document.querySelector('[data-focus="'+CSS.escape(focused)+'"]')?.focus({preventScroll:true});
 }
-function applyFilters(hash,limit=batch){
-  const params=new URLSearchParams(hash.split('?')[1]);
-  category=categoryNames.includes(params.get('category'))?params.get('category'):'';
-  $('q').value=params.get('q')||'';
+function applyFilters(wanted={},limit=batch){
+  category=categoryNames.includes(wanted.category)?wanted.category:'';
+  $('q').value=wanted.q||'';
   for(const id of ['series','period','sort']){
     const select=$(id);
-    select.value=params.get(id)||'';
+    select.value=wanted[id]||'';
     if(select.selectedIndex<0)select.selectedIndex=0;
   }
   renderGrid(limit);
@@ -239,7 +242,8 @@ function applyFilters(hash,limit=batch){
 function updateFilters(event){
   const control=event?.target.id;
   renderGrid(batch,control==='series'||control==='period');
-  history.replaceState(null,'',at(archiveHash()));
+  history.replaceState(null,'',at(archiveRoute()));
+  updateHead();
   if(control==='series')$('archive').scrollIntoView({behavior:'instant'});
 }
 for(const c of ['',...categoryNames]){
@@ -261,8 +265,9 @@ for(const year of new Set(months.map(m=>m.slice(0,4)))){
 for(const id of ['series','period','sort'])$(id).onchange=updateFilters;
 $('q').oninput=updateFilters;
 $('reset').onclick=$('clear-empty').onclick=()=>{
-  applyFilters('#archive');
-  history.replaceState(null,'',at('#archive'));
+  applyFilters({});
+  history.replaceState(null,'',at('archive'));
+  updateHead();
   $('q').focus({preventScroll:true});
 };
 
@@ -274,7 +279,7 @@ for(const s of collections){
   $('series').append(new Option(s.title+' / '+s.english,s.id));
   const photo=items.find(p=>p.id===s.cover)||items[0];
   const link=el('a','cover'), img=el('img');
-  link.href='#archive?series='+s.id;
+  link.href=at(collectionPath(s));
   img.alt='';img.decoding='async';img.dataset.src=path(photo,'thumb/');
   if(s.position)img.style.objectPosition=s.position;
   thumbs.observe(img);
@@ -315,7 +320,7 @@ function showStory(id){
   $('story-en').textContent=stories[id].en;
   $('story-details').textContent=s.range+' · '+s.count+' 幅 / '+(s.count===1?'Photograph':'Photographs');
 }
-$('favorites').onclick=()=>navigate(inFavorites()?'#archive':'#archive?series=favorites');
+$('favorites').onclick=()=>navigate(inFavorites()?'archive':'favorites');
 // Keep the platform picker, with a two-line caption where space is tight.
 for(const select of document.querySelectorAll('.archive-tools select')){
   const wrap=el('div','picker'),caption=el('span');
@@ -336,7 +341,7 @@ $('show-series').onclick=()=>expandSeries($('show-series').getAttribute('aria-ex
 // Save the visible batch and scroll position once per jump. Typing never adds Back steps.
 history.scrollRestoration='manual';
 function remember(){
-  history.replaceState({y:scrollY,archive:archiveHash(),shown,expanded:$('show-series').getAttribute('aria-expanded')==='true',
+  history.replaceState({y:scrollY,filters:filters(),shown,expanded:$('show-series').getAttribute('aria-expanded')==='true',
     allPicks:$('show-picks').getAttribute('aria-expanded')==='true'},'');
 }
 const landscapePhone=matchMedia('(pointer: coarse) and (max-height: 540px)');
@@ -381,35 +386,51 @@ function jump(id,animate=false){
   target.tabIndex=-1;
   target.focus({preventScroll:true});
 }
-function navigate(hash){
+// Only intentional navigation changes the address. Scrolling never does.
+function navigate(path){
   remember();
-  history.pushState(null,'',at(hash));
-  if(hash.startsWith('#archive') && hash!==archiveHash())applyFilters(hash);
-  jump(hash.slice(1).split('?')[0],true);
+  history.pushState(null,'',at(path));
+  const next=route();
+  if(next.filters&&archivePath(next.filters)!==archiveRoute())applyFilters(next.filters);
+  updateHead();
+  jump(next.section,true);
+}
+// The page ships with #section links so they work before this script runs. Switch them to clean addresses.
+for(const link of document.querySelectorAll('a[href*="#"]')){
+  if(link.origin===location.origin&&link.hash)link.setAttribute('href',readRoute({pathname:root.pathname,search:'',hash:link.hash},root.pathname).path||'./');
 }
 document.addEventListener('click',e=>{
-  const link=e.target.closest('a[href^="#"]');
-  if(!link||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+  const link=e.target.closest('a[href]');
+  if(!link||link.target||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+  if(link.origin!==location.origin||!link.pathname.startsWith(root.pathname))return;
+  const next=readRoute(link,root.pathname);
+  // Leave other files, such as the font license, to the browser.
+  if(next.section==='top'&&!next.photo&&!['','index.html'].includes(link.pathname.slice(root.pathname.length)))return;
   e.preventDefault();
-  navigate(link.matches('nav [href="#archive"]')?archiveHash():link.hash);
+  navigate(link.matches('nav [href="archive"]')?archiveRoute():link.href.slice(root.href.length));
 });
 $('search-open').onclick=()=>{
   const query=$('q').value;
-  navigate(query?'#archive?'+new URLSearchParams({q:query}):'#archive');
+  navigate(query?'archive?'+new URLSearchParams({q:query}):'archive');
   $('q').focus({preventScroll:true});
   $('q').select();
 };
-function restore(){
+function restore(initial=false){
   stopScroll();
-  const hash=location.hash, state=history.state;
-  const photo=routedPhoto();
-  // Older #photos/ and #photo/ links and renamed titles move to the current address.
-  if(photo&&location.href!==at(photoPath(photo)))history.replaceState(state,'',at(photoPath(photo)));
+  const state=history.state, here=route();
+  const photo=photoRoutes.get(here.photo);
+  // Older # links and renamed titles move to the current address.
+  // Keep ordinary fragments, such as #about-title. Remove only hashes the router has read as a view.
+  const address=at(photo?photoPath(photo):here.path??'')+(isViewHash(location.hash)?'':location.hash);
+  if(location.href!==address)history.replaceState(state,'',address);
+  updateHead();
   if(viewer.open && !photo)viewer.close();
   expandSeries(state?.expanded||false);
   expandPicks(state?.allPicks||false);
-  const archive=state?.archive||(hash.startsWith('#archive')?hash:'#archive');
-  if(archive!==archiveHash()||!shown||(state?.shown && state.shown!==shown))applyFilters(archive,state?.shown||batch);
+  // Entries saved before clean addresses kept the filters as an #archive?… string.
+  const saved=state?.filters||(typeof state?.archive==='string'&&readRoute({pathname:root.pathname,search:'',hash:state.archive},root.pathname).filters);
+  const wanted=saved||here.filters||{};
+  if(archivePath(wanted)!==archiveRoute()||!shown||(state?.shown && state.shown!==shown))applyFilters(wanted,state?.shown||batch);
   if(state?.y!=null){
     scrollTo({top:state.y,behavior:'instant'});
     if(!photo)return;
@@ -418,22 +439,21 @@ function restore(){
     const list=state?.source==='picks'?picks:state?.source==='hero'?features:results;
     const found=list===results&&inFavorites()?list.includes(photo):list.some(p=>framesOf(p).includes(photo));
     openPhoto(photo,found?list:covers(photos),null);
-  }else if(hash.startsWith('#archive')||hash==='#collection')jump('archive');
-  else if(['#collections','#highlights','#top','#about'].includes(hash))jump(hash.slice(1));
+  }else if(!initial||here.section!=='top')jump(here.section);
 }
-addEventListener('popstate',restore);
+addEventListener('popstate',()=>restore());
 const sections=[...document.querySelectorAll('.topbar nav a')];
 let currentSection;
 function updateNav(event){
   if(!nearBottom())nearBottomSince=Infinity;
   else if(nearBottomSince===Infinity)nearBottomSince=event?.timeStamp??performance.now();
   const offset=document.querySelector('.masthead').offsetHeight+10;
-  const active=$('archive').getBoundingClientRect().top<=offset?'#archive':
-    $('about').getBoundingClientRect().top<=offset?'#about':
-    $('collections').getBoundingClientRect().top<=offset?'#collections':'#highlights';
+  const active=$('archive').getBoundingClientRect().top<=offset?'archive':
+    $('about').getBoundingClientRect().top<=offset?'about':
+    $('collections').getBoundingClientRect().top<=offset?'collections':'highlights';
   if(active!==currentSection){
     for(const link of sections){
-      if(link.hash===active)link.setAttribute('aria-current','location');
+      if(link.getAttribute('href')===active)link.setAttribute('aria-current','location');
       else link.removeAttribute('aria-current');
     }
     currentSection=active;
@@ -445,8 +465,8 @@ addEventListener('scroll',updateNav,{passive:true});
 addEventListener('resize',updateNav);
 
 let noteTimer;
-async function copyLink(hash,note){
-  const url=at(hash);
+async function copyLink(path,note){
+  const url=at(path);
   try{await navigator.clipboard.writeText(url);}
   catch{window.prompt('複製連結 / Copy link',url);return;}
   clearTimeout(noteTimer);
@@ -454,7 +474,7 @@ async function copyLink(hash,note){
   note.textContent='已複製連結 / Link copied';
   noteTimer=setTimeout(()=>note.textContent='',2000);
 }
-$('share').onclick=()=>copyLink(archiveHash(),$('status'));
+$('share').onclick=()=>copyLink(archiveRoute(),$('status'));
 $('photo-link').onclick=()=>copyLink(photoPath(current),$('copy-note'));
 const status=msg=>{ $('status').textContent=msg; };
 async function loadLikes(){
@@ -651,7 +671,7 @@ function renderViewer(){
   $('copy-note').textContent='';
   history.replaceState(history.state,'',at(photoPath(current)));
   const p=current;
-  document.title=photoTitle(p)+'｜墨光 Ink & Light';
+  updateHead();
   const grouped=renderFrames();
   const reserved=grouped?254:190;
   const ratio=p.width/p.height;
@@ -697,11 +717,11 @@ viewer.onclick=e=>{
 };
 viewer.onclose=()=>{
   resetHeart();
-  document.title=homeTitle;
   if(routedPhoto()){
     if(history.state?.viewer)history.back();
     else history.replaceState(null,'',root.href);
   }
+  updateHead();
   frames.replaceChildren();frames.dataset.cover='';comparison.replaceChildren();
   zoom.reset();
   current=null;
@@ -711,7 +731,7 @@ viewer.onclose=()=>{
 };
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 appendCards($('picks'),picks,0,picks.length,pickCards);
-showSlide(0);restart();restore();updateNav();loadLikes();
+showSlide(0);restart();restore(true);updateNav();loadLikes();
 const hero=document.querySelector('.hero');
 new IntersectionObserver(([entry])=>{
   heroVisible=entry.isIntersecting;

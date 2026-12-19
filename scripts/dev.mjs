@@ -8,13 +8,13 @@ const {default:worker}=await import('../dist/server/index.js');
 mkdirSync('.local',{recursive:true});
 const DB=localDatabase('.local/gallery.db');
 const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.json':'application/json','.woff':'font/woff','.webp':'image/webp','.svg':'image/svg+xml','.txt':'text/plain'};
-// Mirror Cloudflare: extensionless photo pages and redirects for renamed titles.
+// Mirror Cloudflare: extensionless pages such as /archive and redirects for renamed titles.
 const moved=new Map(existsSync('dist/public/_redirects')?(await readFile('dist/public/_redirects','utf8')).trim().split('\n').map(line=>line.split(' ')):[]);
 const ASSETS={async fetch(request){
   if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405});
   const path=new URL(request.url).pathname;
   if(moved.has(path))return new Response(null,{status:301,headers:{Location:moved.get(path)}});
-  const file=path==='/'?'/index.html':/^\/photo\/[a-z0-9-]+$/.test(path)?path+'.html':path;
+  const file=path==='/'?'/index.html':/^\/[a-z0-9-]+(?:\/[a-z0-9-]+)?$/.test(path)?path+'.html':path;
   const type=types[extname(file)];
   if(!type||!/^\/[a-z0-9/-]+\.[a-z]+$/.test(file))return new Response(null,{status:404});
   try{

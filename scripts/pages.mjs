@@ -1,18 +1,9 @@
-import {photoPath} from '../public/curation.js';
+import {collectionPath,collections,headTags,homeDescription,photoPath,readRoute,sections,siteUrl,viewMeta} from '../public/curation.js';
+export {monthRange,previewImage} from '../public/curation.js';
 
-// Link previews always point at the custom domain, wherever the build runs.
-export const site='https://inkandlight.page';
-const siteName='墨光 Ink & Light';
-const byline=siteName+' — Yang Lin';
+export const site=siteUrl;
 const escape=text=>String(text).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-const photoTitle=p=>[p.title,p.english].filter(Boolean).join(' · ');
-
-// Apple recommends previews at least 900 px wide. Narrow portraits use the 2400 px file.
-export function previewImage(p){
-  const scale=1440/Math.max(p.width,p.height);
-  const medium={file:'photos/medium/'+p.file,width:Math.round(p.width*scale),height:Math.round(p.height*scale)};
-  return medium.width>=900?medium:{file:'photos/'+p.file,width:p.width,height:p.height};
-}
+const render=([tag,attrs])=>'<'+tag+Object.entries(attrs).map(([key,value])=>' '+key+'="'+escape(value)+'"').join('')+'>';
 
 function replaceOnce(html,pattern,replacement){
   const matches=html.match(new RegExp(pattern,'g'));
@@ -20,38 +11,37 @@ function replaceOnce(html,pattern,replacement){
   return html.replace(pattern,()=>replacement);
 }
 
-function shareTags({title,description,url,photo,alt}){
-  const image=previewImage(photo);
-  const tags=[
-    ['og:site_name',siteName],['og:type','website'],['og:locale','zh_TW'],
-    ['og:title',title],['og:description',description],['og:url',url],
-    ['og:image',site+'/'+image.file],['og:image:type','image/webp'],
-    ['og:image:width',image.width],['og:image:height',image.height],['og:image:alt',alt],
-    ['twitter:card','summary_large_image']
-  ];
-  return tags.map(([key,value])=>'<meta '+(key.startsWith('og:')?'property':'name')+'="'+key+'" content="'+escape(value)+'">').join('\n')
-    +'\n<link rel="canonical" href="'+escape(url)+'">\n';
-}
-
-export function homePage(template,photos){
-  const cover=photos.find(p=>p.featured===1);
-  const description=template.match(/<meta name="description" content="([^"]*)">/)?.[1];
-  if(!cover||!description)throw Error('The home page needs a first slide and a description.');
-  return replaceOnce(template,'</head>',shareTags({
-    title:siteName+'｜攝影作品集',description:description.replaceAll('&amp;','&'),
-    url:site+'/',photo:cover,alt:cover.alt
-  })+'</head>');
-}
-
-// Each photo page is the gallery itself, with its own preview tags. The script opens the viewer.
-export function photoPage(template,p){
-  const url=site+'/'+photoPath(p);
-  let html=replaceOnce(template,'<meta charset="utf-8">','<meta charset="utf-8"><base href="/">');
-  html=replaceOnce(html,/<title>[^<]*<\/title>/,'<title>'+escape(photoTitle(p))+'｜墨光 Ink &amp; Light</title>');
-  html=replaceOnce(html,/<meta name="description" content="[^"]*">/,'<meta name="description" content="'+escape(p.alt)+'">');
+// Every page is the gallery itself with the head of its view. The script reads the address and shows that view.
+function page(template,path,meta,preload){
+  // A base relative to the page's depth keeps assets under the gallery root, even in a subfolder.
+  let html=replaceOnce(template,'<base href="./">','<base href="'+(path.includes('/')?'../':'./')+'">');
+  // Section links resolve against the base, so point them at this page to stay on it before the script loads.
+  if(path)html=html.replaceAll('href="#','href="'+path+'#');
+  html=replaceOnce(html,/<title>[^<]*<\/title>/,'<title>'+escape(meta.title)+'</title>');
+  html=replaceOnce(html,/<meta name="description" content="[^"]*">/,'<meta name="description" content="'+escape(meta.description)+'">');
   // Fetch the shared frame's preview first instead of the opening slide.
-  html=replaceOnce(html,/<link rel="preload" as="image"[^>]*>/,'<link rel="preload" as="image" href="photos/thumb/'+escape(p.file)+'" fetchpriority="high">');
-  return replaceOnce(html,'</head>',shareTags({title:photoTitle(p),description:byline,url,photo:p,alt:p.alt})+'</head>');
+  if(preload)html=replaceOnce(html,/<link rel="preload" as="image"[^>]*>/,'<link rel="preload" as="image" href="photos/thumb/'+escape(preload.file)+'" fetchpriority="high">');
+  return replaceOnce(html,'</head>',headTags(meta).map(render).join('\n')+'\n</head>');
+}
+
+function checkTemplate(template){
+  if(!template.includes('<meta name="description" content="'+homeDescription+'">'))throw Error('Keep the index.html description in step with homeDescription in curation.js.');
+}
+const view=(template,photos,path)=>page(template,path,viewMeta(photos,readRoute({pathname:'/'+path,search:'',hash:''})));
+export const homePage=(template,photos)=>(checkTemplate(template),view(template,photos,''));
+export const photoPage=(template,p)=>page(template,photoPath(p),viewMeta([],{},p),p);
+
+// Every address the build writes, relative to the site root, without .html.
+export function sitePages(template,photos){
+  if(!photos.some(p=>p.featured===1))throw Error('The home page needs a first slide.');
+  const pages=new Map([['index',homePage(template,photos)]]);
+  for(const section of [...sections,'favorites'])pages.set(section,view(template,photos,section));
+  for(const s of collections){
+    if(photos.some(p=>p.collections?.includes(s.id)))pages.set(collectionPath(s),view(template,photos,collectionPath(s)));
+  }
+  for(const p of photos)pages.set(photoPath(p),photoPage(template,p));
+  for(const path of pages.keys())if(!/^[a-z0-9-]+(?:\/[a-z0-9-]+)?$/.test(path))throw Error('Invalid page address '+path);
+  return pages;
 }
 
 export function redirects(photos){

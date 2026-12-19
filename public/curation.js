@@ -69,13 +69,123 @@ export function indexPhotoRoutes(photos){
   }
   return routes;
 }
-// Map /photo/<slug> and the older #photos/<slug> and #photo/<id> links to route keys.
-export function photoRouteKey({pathname,hash}){
-  const path=pathname.match(/\/photo\/([a-z0-9-]+)$/);
-  if(path)return 'photo/'+path[1];
-  const legacy=hash.match(/^#(photos?)\/([a-z0-9-]+)$/);
-  if(!legacy)return '';
-  return (legacy[1]==='photos'?'photo/':'#photo/')+legacy[2];
+
+// Every view has a clean address relative to the gallery root.
+export const sections=['highlights','collections','archive','about'];
+export const collectionPath=s=>'collection/'+titleSlug(s);
+const collectionSlugs=new Map(collections.map(s=>[titleSlug(s),s.id]));
+export function archivePath({series='',category='',period='',q='',sort=''}={}){
+  const params=new URLSearchParams();
+  for(const [key,value] of Object.entries({category,period,q,sort})){
+    if(value&&!(key==='sort'&&value==='curated'))params.set(key,value);
+  }
+  const s=collections.find(c=>c.id===series);
+  const base=series==='favorites'?'favorites':s?collectionPath(s):'archive';
+  return base+(params.size?'?'+params:'');
+}
+function readFilters(params,series=''){
+  const filters={series:series||params.get('series')||''};
+  for(const key of ['category','period','q','sort'])filters[key]=params.get(key)||'';
+  return filters;
+}
+// Returns the section to show, any archive filters, a photo route key and the current address.
+// Hashes that name a view, from before clean addresses or from a section link clicked before the script loads.
+export const isViewHash=hash=>/^(top|highlights|collections|archive|about|collection)$|^photos?\//.test(hash.slice(1).split('?')[0]);
+export function readRoute({pathname,search,hash},root='/'){
+  let path=pathname.startsWith(root)?pathname.slice(root.length):'';
+  // Local servers may open the generated files directly, such as /archive.html.
+  path=path.replace(/\.html$/,'');
+  if(path==='index')path='';
+  let params=new URLSearchParams(search);
+  // Older links kept the view in the hash: #archive?series=stars, #about, #photos/<slug>, #photo/<id>.
+  // A view hash also wins over the path: a section link clicked before the script loads gives /about#archive.
+  const [name,query='']=hash.slice(1).split('?');
+  if(isViewHash(hash)){
+    if(name.startsWith('photo/'))return {section:'top',photo:'#'+name};
+    path=name.startsWith('photos/')?'photo/'+name.slice(7):name==='collection'?'archive':name==='top'?'':name;
+    params=new URLSearchParams(query);
+  }
+  const [first,second,extra]=path.split('/');
+  if(first==='photo'&&/^[a-z0-9-]+$/.test(second||'')&&extra===undefined)return {section:'top',photo:path};
+  let filters;
+  if(first==='collection'&&collectionSlugs.has(second)&&extra===undefined)filters=readFilters(params,collectionSlugs.get(second));
+  else if(path==='favorites')filters=readFilters(params,'favorites');
+  else if(path==='archive')filters=readFilters(params);
+  else{
+    const section=sections.includes(path)?path:'top';
+    return {section,path:section==='top'?'':section};
+  }
+  return {section:'archive',filters,path:archivePath(filters)};
+}
+
+const site='墨光 Ink & Light';
+export const homeTitle=site+'｜攝影作品集';
+export const sectionTitles={highlights:'精選作品 Highlights',collections:'攝影系列 Collections',archive:'典藏 Archive',about:'關於 About',favorites:'心之所藏 Favorites'};
+export const collectionTitle=s=>s.title+' · '+s.english;
+export function routeTitle(route){
+  const series=route.filters?.series;
+  const s=collections.find(c=>c.id===series);
+  const name=s?collectionTitle(s):sectionTitles[series==='favorites'?'favorites':route.section];
+  return name?name+'｜'+site:homeTitle;
+}
+
+// Shared links always name the public site, even from Studio or a local server.
+export const siteUrl='https://inkandlight.page';
+export const homeDescription='墨光攝影集，收藏星空、風景、日常、人物與相聚的片刻。';
+const byline=site+' — Yang Lin';
+export const photoTitle=p=>[p.title,p.english].filter(Boolean).join(' · ');
+const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+// Apple recommends previews at least 900 px wide. Narrow portraits use the 2400 px file.
+export function previewImage(p){
+  const scale=1440/Math.max(p.width,p.height);
+  const medium={file:'photos/medium/'+p.file,width:Math.round(p.width*scale),height:Math.round(p.height*scale)};
+  return medium.width>=900?medium:{file:'photos/'+p.file,width:p.width,height:p.height};
+}
+
+// "December 2026", "August – December 2026" or "August 2025 – December 2026".
+export function monthRange(dates){
+  const sorted=[...dates].sort();
+  const [first,last]=[sorted[0],sorted.at(-1)].map(d=>({year:d.slice(0,4),month:monthNames[d.slice(5,7)-1]}));
+  if(first.year!==last.year)return first.month+' '+first.year+' – '+last.month+' '+last.year;
+  if(first.month!==last.month)return first.month+' – '+last.month+' '+last.year;
+  return last.month+' '+last.year;
+}
+
+// The head of every view. The build writes it into each page and in-page navigation applies the same.
+export function viewMeta(photos,route,photo){
+  if(photo){
+    const title=photoTitle(photo);
+    return {title:title+'｜'+site,description:photo.alt,path:photoPath(photo),preview:{title,description:byline,photo}};
+  }
+  const series=route.filters?.series;
+  // Favorites differ for each browser, so the view stays out of search results and has no preview.
+  if(series==='favorites')return {title:routeTitle(route),description:homeDescription,noindex:true};
+  const opening=photos.find(p=>p.featured===1)||photos[0];
+  const s=collections.find(c=>c.id===series);
+  if(s){
+    const members=findPhotos(photos,{series:s.id});
+    const story=stories[s.id]?.zh.split('\n')[0];
+    const count=members.length+(members.length===1?' photograph':' photographs');
+    return {title:routeTitle(route),description:story||homeDescription,path:route.path,preview:{
+      title:collectionTitle(s),photo:members.find(p=>p.id===s.cover)||members[0]||opening,
+      description:[count+(members.length?' · '+monthRange(members.map(p=>p.date)):''),story,byline].filter(Boolean).join('\n')
+    }};
+  }
+  const portrait=route.section==='about'&&photos.find(p=>p.id==='camera-in-the-dark');
+  const name=sectionTitles[route.section];
+  return {title:routeTitle(route),description:homeDescription,path:route.path??'',preview:{
+    title:name||homeTitle,description:homeDescription,photo:portrait||opening
+  }};
+}
+export function headTags({path,preview,noindex}){
+  if(noindex)return [['meta',{name:'robots',content:'noindex'}]];
+  // A static page cannot see the query string, so filtered views share the canonical address of their view.
+  const url=siteUrl+'/'+path.split('?')[0],image=previewImage(preview.photo);
+  const og=[['site_name',site],['type','website'],['locale','zh_TW'],['title',preview.title],['description',preview.description],['url',url],
+    ['image',siteUrl+'/'+image.file],['image:type','image/webp'],['image:width',image.width],['image:height',image.height],['image:alt',preview.photo.alt]];
+  return [...og.map(([key,value])=>['meta',{property:'og:'+key,content:String(value)}]),
+    ['meta',{name:'twitter:card',content:'summary_large_image'}],['link',{rel:'canonical',href:url}]];
 }
 
 // Opening and closing photographs frame each story. Studio controls the order in between.
