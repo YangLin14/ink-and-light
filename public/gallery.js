@@ -90,11 +90,50 @@ function showUntil(limit){
   $('progress').textContent=shown+' / '+results.length+' 組及單張 · Entries';
   $('more-row').hidden=shown===results.length;
 }
-$('more').onclick=e=>{
+function loadMore(focusFirst=false){
+  if(shown>=results.length)return;
   const start=shown;
   showUntil(shown+batch);
-  if(e.detail===0)$('grid').children[start].querySelector('.tile').focus();
-};
+  if(focusFirst)$('grid').children[start].querySelector('.tile').focus();
+}
+$('more').onclick=e=>loadMore(e.detail===0);
+
+// Reaching the footer alone shouldn't load a batch. Wait for a new gesture.
+function atBottom(){
+  const page=document.scrollingElement;
+  return page.scrollHeight-page.clientHeight-page.scrollTop<=1;
+}
+function canScrollForMore(){
+  return shown<results.length && atBottom() && !document.querySelector('dialog[open]');
+}
+let lastWheel=-Infinity,atBottomSince=Infinity;
+addEventListener('wheel',e=>{
+  // A passive wheel event can arrive after its own scroll, followed by momentum.
+  const fresh=e.timeStamp-lastWheel>150;
+  lastWheel=e.timeStamp;
+  if(!fresh||e.timeStamp<=atBottomSince||e.ctrlKey||e.shiftKey)return;
+  if(e.deltaY>Math.abs(e.deltaX)&&canScrollForMore())loadMore();
+},{passive:true});
+
+let bottomTouch=null;
+addEventListener('touchstart',e=>{
+  bottomTouch=e.touches.length===1&&canScrollForMore()?e.touches[0]:null;
+},{passive:true});
+addEventListener('touchmove',e=>{
+  if(!bottomTouch||e.touches.length!==1)return;
+  const touch=e.touches[0];
+  const dy=bottomTouch.clientY-touch.clientY;
+  if(dy>32&&dy>Math.abs(touch.clientX-bottomTouch.clientX)&&canScrollForMore()){
+    bottomTouch=null;
+    loadMore();
+  }
+},{passive:true});
+addEventListener('keydown',e=>{
+  if(e.defaultPrevented||e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+  if(!['ArrowDown','PageDown',' '].includes(e.key)||e.target.closest('input,select,textarea,button,[contenteditable]'))return;
+  if(canScrollForMore())loadMore();
+});
+
 function filters(){
   return {category,series:$('series').value,period:$('period').value,q:$('q').value,sort:$('sort').value};
 }
@@ -264,6 +303,8 @@ addEventListener('popstate',restore);
 const sections=[...document.querySelectorAll('.topbar nav a')];
 let currentSection;
 function updateNav(){
+  if(!atBottom())atBottomSince=Infinity;
+  else if(atBottomSince===Infinity)atBottomSince=performance.now();
   const offset=document.querySelector('.masthead').offsetHeight+10;
   const active=$('archive').getBoundingClientRect().top<=offset?'#archive':
     $('collections').getBoundingClientRect().top<=offset?'#collections':'#top';
