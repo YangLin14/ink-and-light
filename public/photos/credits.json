@@ -734,8 +734,8 @@
     "id": "the-patterned-chair",
     "file": "the-patterned-chair-a35ba469.webp",
     "date": "2026-08-08",
-    "title": "花椅",
-    "english": "The Patterned Chair",
+    "title": "微醺的王座",
+    "english": "The Throne of Mellow Intoxication",
     "alt": "戴眼鏡的男子手拿飲料靠著椅背。 A man in glasses leans back with a drink.",
     "category": "人物",
     "width": 2400,
@@ -1144,8 +1144,8 @@
     "id": "coastal-pause",
     "file": "coastal-pause-7f1d996f.webp",
     "date": "2026-11-26",
-    "title": "海岸停留",
-    "english": "Coastal Pause",
+    "title": "心向山海",
+    "english": "Heart Set on Mountains and Seas",
     "alt": "一個人坐在海邊的樹樁上。 A man sits on a stump overlooking the beach.",
     "category": "人物",
     "width": 2400,
@@ -3441,8 +3441,8 @@
     "id": "under-a-golden-ceiling",
     "file": "under-a-golden-ceiling-ad58e233.webp",
     "date": "2026-06-28",
-    "title": "金色穹頂",
-    "english": "Under a Golden Ceiling",
+    "title": "杯中歲月",
+    "english": "Years in a Cup",
     "alt": "男子在金色天花板下舉杯。 A man lifts his drink beneath a curved gold ceiling.",
     "category": "人物",
     "width": 1800,
@@ -6157,8 +6157,8 @@
     "id": "out-to-sea-36c3c",
     "file": "out-to-sea-36c3c-9f7caeb5.webp",
     "date": "2026-11-26",
-    "title": "海的方向",
-    "english": "Out to Sea",
+    "title": "自由的方向",
+    "english": "The Way to Freedom",
     "alt": "男子站在樹樁上伸手指向海面。 A man on a tree stump points toward the sea.",
     "category": "人物",
     "width": 2400,
@@ -8011,8 +8011,8 @@
     "id": "album-5942-armchair-in-warm-light",
     "file": "album-5942-armchair-in-warm-light-6dcc51a36ed3.webp",
     "date": "2026-08-08",
-    "title": "暖燈下的花椅",
-    "english": "Armchair in Warm Light",
+    "title": "江山在握",
+    "english": "Holding the Realm in One's Grasp",
     "alt": "男子靠著花紋椅背，手中拿著一杯飲料。 A man rests against a patterned chair with a drink in hand.",
     "category": "人物",
     "width": 2400,
@@ -8025,7 +8025,7 @@
       "朋友"
     ],
     "stack": "813c804e-caf2-4625-b057-cfceff13d9d9",
-    "frame": 2
+    "frame": 1
   },
   {
     "id": "album-5945-raising-a-glass",
@@ -8045,7 +8045,7 @@
       "朋友"
     ],
     "stack": "813c804e-caf2-4625-b057-cfceff13d9d9",
-    "frame": 1
+    "frame": 2
   },
   {
     "id": "album-5951-chair-in-the-shadows",
@@ -8378,8 +8378,8 @@
     "id": "album-1270-seated-above-the-shore",
     "file": "album-1270-seated-above-the-shore-14f390442de9.webp",
     "date": "2026-11-26",
-    "title": "海邊落座",
-    "english": "Seated Above the Shore",
+    "title": "獨坐天涯",
+    "english": "Sitting Alone at the Edge of the World",
     "alt": "戴墨鏡的男子坐在樹樁上，海浪沿著沙灘延伸。 A man in sunglasses sits on a stump above the surf.",
     "category": "人物",
     "width": 2400,
