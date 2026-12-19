@@ -4,7 +4,7 @@ Ink & Light is a bilingual photography portfolio with a featured slideshow, cate
 
 ## Run locally
 
-Open `public/index.html` with VS Code Live Server for a static preview. Likes in this preview stay in your browser.
+Open `public/index.html` with VS Code Live Server for a static preview. Likes in this preview stay in your browser. Photo addresses such as `/photo/<title>` work while browsing, but reloading one needs `npm run dev`.
 
 For persistent favorites, use Node.js 22.13 or later. The gallery has no runtime package dependencies.
 
@@ -20,9 +20,9 @@ Highlights, Collections, About and Archive share one page. The header search jum
 
 The archive offers Landscape, Portraits, Still Life, Everyday, Architecture and Night. Collections can offer more specific filters, such as Sunset on the coast. A filter appears when it narrows the current collection, date and search results to a nonempty subset. Older links to Night Sky, Stage and Anime Con still work.
 
-Copy link in the archive shares the selected filters and sort order, for example `#archive?series=stars`. The viewer shares a single frame using its English title, for example `#photos/you-were-there-at-dawn`. Older `#photo/<id>` links still open the original frame and update to the current address. Use the deployed site's address when sharing externally.
+Copy link in the archive shares the selected filters and sort order, for example `#archive?series=stars`. The viewer shares a single frame using its English title, for example `inkandlight.page/photo/you-were-there-at-dawn`. Each photo has its own page with a link preview showing the photograph, its bilingual title and the site name. Older `#photos/<title>` and `#photo/<id>` links still open the same frame and update to the current address. Use the deployed site's address when sharing externally.
 
-Rename photographs in Studio to keep previously shared title links working. Studio records earlier names in `aliases` and assigns a numbered `slug` if a title is already taken. Keep each permanent photo ID unchanged so favorites and group references stay attached.
+Rename photographs in Studio to keep previously shared title links working. Studio records earlier names in `aliases` and assigns a numbered `slug` if a title is already taken. The build redirects earlier names to the current address. Keep each permanent photo ID unchanged so favorites and group references stay attached.
 
 A **collection** brings together work on a theme. A photo can belong to several collections. A **frame group** puts 2–5 views of the same subject or moment behind one archive tile. Open the tile to switch frames or compare them side by side. Each frame keeps its own date, likes, link and collection memberships.
 
@@ -70,7 +70,7 @@ Cloudflare Workers builds the `ink-and-light` project from `main` with `npx wran
 
 The GitHub repository is public. Keep unpublished files and their metadata outside `public/`, for example in the ignored `.local/` directory. The `hidden` flag excludes a photo from the build but leaves any committed files visible on GitHub.
 
-Run `npm run build` to generate the static gallery in `dist/public` and the likes Worker in `dist/server/index.js`. Static hosting alone supports browser-local likes.
+Run `npm run build` to generate the static gallery in `dist/public` and the likes Worker in `dist/server/index.js`. The build also writes one page per photo to `dist/public/photo/<title>.html` with Open Graph tags, and `_redirects` for renamed titles. Cloudflare serves these pages at `/photo/<title>` without running the Worker. Previews use the medium WebP, or the 2400 px file when the medium one is narrower than 900 px. `scripts/pages.mjs` sets the canonical domain, `https://inkandlight.page`. Generated pages are not committed. Static hosting alone supports browser-local likes.
 
 Wrangler binds the D1 database `ink-and-light-likes` as `DB` and static files as `ASSETS`. The first likes request creates the table from `drizzle/0001_photo_likes.sql` if needed. The Worker handles `/api/*` and advertises the shared API on `/photos/credits.json`. Image requests can go directly to static hosting. The Sites project ID lives in `.openai/hosting.json`. Use your own Site ID when creating an independent copy.
 

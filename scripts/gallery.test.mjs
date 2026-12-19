@@ -68,19 +68,56 @@ test('the gallery ships a complete set of responsive WebPs for each photo',async
   assert.ok(page.includes('href="photos/medium/'+hero.file+'"'));
 });
 
-import {availableSubjects,collections,findPhotos,indexFrames,indexPhotoRoutes,photoHash,stories,subjectLabels} from '../public/curation.js';
+import {availableSubjects,collections,findPhotos,indexFrames,indexPhotoRoutes,photoPath,photoRouteKey,stories,subjectLabels} from '../public/curation.js';
+import {homePage,photoPage,previewImage,redirects,site} from './pages.mjs';
 import {updatePhotoRoutes} from '../studio/routes.mjs';
 import {readFile} from 'node:fs/promises';
 const visible=JSON.parse(await readFile(new URL('../public/photos/credits.json',import.meta.url),'utf8')).filter(p=>!p.hidden);
 
-test('each title URL and legacy ID link opens the same individual frame',()=>{
+const open=(routes,url)=>routes.get(photoRouteKey(new URL(url,site)));
+test('each photo address and older hash link opens the same individual frame',()=>{
   const routes=indexPhotoRoutes(visible);
   for(const p of visible){
-    assert.match(photoHash(p),/^#photos\/[a-z0-9]+(?:-[a-z0-9]+)*$/);
-    assert.equal(routes.get(photoHash(p)),p);
-    assert.equal(routes.get('#photo/'+p.id),p);
-    for(const alias of p.aliases||[])assert.equal(routes.get('#photos/'+alias),p);
+    assert.match(photoPath(p),/^photo\/[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    assert.equal(open(routes,'/'+photoPath(p)),p);
+    assert.equal(open(routes,'/preview/'+photoPath(p)),p);
+    assert.equal(open(routes,'/#photos/'+photoPath(p).slice(6)),p);
+    assert.equal(open(routes,'/#photo/'+p.id),p);
+    for(const alias of p.aliases||[])assert.equal(open(routes,'/photo/'+alias),p);
   }
+  for(const url of ['/','/#archive?series=stars','/#about','/photo/','/photos/x.webp'])assert.equal(open(routes,url),undefined);
+});
+
+test('photo pages carry their own link preview and load the gallery from the site root',async()=>{
+  const template=await readFile(new URL('../public/index.html',import.meta.url),'utf8');
+  const p=visible.find(x=>x.id==='the-patterned-chair')||visible[0];
+  const page=photoPage(template,p);
+  const meta=key=>page.match(new RegExp('<meta (?:property|name)="'+key+'" content="([^"]*)">'))?.[1];
+  assert.ok(page.includes('<base href="/">'));
+  assert.equal(meta('og:url'),site+'/'+photoPath(p));
+  assert.ok(page.includes('<link rel="canonical" href="'+site+'/'+photoPath(p)+'">'));
+  assert.equal(meta('og:title'),[p.title,p.english].join(' · ').replaceAll('&','&amp;'));
+  assert.equal(meta('og:description'),'墨光 Ink &amp; Light — Yang Lin');
+  assert.equal(meta('og:site_name'),'墨光 Ink &amp; Light');
+  assert.ok(meta('og:image').startsWith(site+'/photos/'));
+  assert.ok(meta('og:image:alt'));
+  assert.equal(meta('twitter:card'),'summary_large_image');
+  assert.ok(page.includes('href="photos/thumb/'+p.file+'"'));
+  assert.equal(page.match(/<title>/g).length,1);
+  const home=homePage(template,visible);
+  assert.equal(home.match(/property="og:url" content="([^"]*)"/)[1],site+'/');
+  assert.ok(!home.includes('<base'));
+  const tricky={...p,title:'"<夜>"',english:'Rock & Roll',alt:'a "quoted" <alt>'};
+  assert.ok(photoPage(template,tricky).includes('content="&quot;&lt;夜&gt;&quot; · Rock &amp; Roll"'));
+});
+
+test('every preview image is at least 900 pixels wide and aliases redirect to the current title',()=>{
+  for(const p of visible){
+    const image=previewImage(p);
+    assert.ok(image.width>=900||image.width===p.width,p.file);
+    assert.ok(Math.abs(image.width/image.height-p.width/p.height)<0.01,p.file);
+  }
+  assert.equal(redirects([{id:'a',english:'New Name',aliases:['old-name']}]),'/photo/old-name /photo/new-name 301\n');
 });
 
 test('Studio keeps old links through title changes, punctuation, duplicates and reordering',()=>{
@@ -92,16 +129,18 @@ test('Studio keeps old links through title changes, punctuation, duplicates and 
   const next=[added,renamed,second];
   updatePhotoRoutes(next,previous([first,second]));
   const routes=indexPhotoRoutes(next);
-  assert.equal(photoHash(second),'#photos/cafe-and-rain');
-  assert.equal(photoHash(renamed),'#photos/cafe-and-rain-2');
-  assert.equal(photoHash(added),'#photos/the-captains-invitation-2');
-  assert.equal(routes.get('#photo/the-captains-invitation'),second);
-  assert.equal(routes.get('#photos/the-captains-invitation'),renamed);
+  assert.equal(photoPath(second),'photo/cafe-and-rain');
+  assert.equal(photoPath(renamed),'photo/cafe-and-rain-2');
+  assert.equal(photoPath(added),'photo/the-captains-invitation-2');
+  assert.equal(open(routes,'/#photo/the-captains-invitation'),second);
+  assert.equal(open(routes,'/#photos/the-captains-invitation'),renamed);
+  assert.equal(open(routes,'/photo/the-captains-invitation'),renamed);
+  assert.equal(redirects(next),'/photo/the-captains-invitation /photo/cafe-and-rain-2 301\n');
   const reverted={...renamed,english:first.english};
   const final=[second,reverted,added];
   updatePhotoRoutes(final,previous(next));
-  assert.equal(photoHash(reverted),photoHash(first));
-  assert.equal(indexPhotoRoutes(final).get(photoHash(renamed)),reverted);
+  assert.equal(photoPath(reverted),photoPath(first));
+  assert.equal(indexPhotoRoutes(final).get(photoPath(renamed)),reverted);
   assert.throws(()=>indexPhotoRoutes([first,renamed]),/Duplicate photo route/);
 });
 

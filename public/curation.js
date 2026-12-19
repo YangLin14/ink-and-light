@@ -53,19 +53,29 @@ export function titleSlug(p){
     .replace(/['’]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-')
     .replace(/^-|-$/g,'')||p.id;
 }
-export const photoHash=p=>'#photos/'+(p.slug||titleSlug(p));
+export const photoSlug=p=>p.slug||titleSlug(p);
+// Relative to the gallery root: / on the site, /preview/ in Studio.
+export const photoPath=p=>'photo/'+photoSlug(p);
 export function indexPhotoRoutes(photos){
   const routes=new Map();
-  function add(hash,p){
-    if(routes.has(hash))throw Error('Duplicate photo route '+hash);
-    routes.set(hash,p);
+  function add(key,p){
+    if(routes.has(key))throw Error('Duplicate photo route '+key);
+    routes.set(key,p);
   }
   for(const p of photos){
     add('#photo/'+p.id,p);
-    add(photoHash(p),p);
-    for(const alias of p.aliases||[])add('#photos/'+alias,p);
+    add(photoPath(p),p);
+    for(const alias of p.aliases||[])add('photo/'+alias,p);
   }
   return routes;
+}
+// Map /photo/<slug> and the older #photos/<slug> and #photo/<id> links to route keys.
+export function photoRouteKey({pathname,hash}){
+  const path=pathname.match(/\/photo\/([a-z0-9-]+)$/);
+  if(path)return 'photo/'+path[1];
+  const legacy=hash.match(/^#(photos?)\/([a-z0-9-]+)$/);
+  if(!legacy)return '';
+  return (legacy[1]==='photos'?'photo/':'#photo/')+legacy[2];
 }
 
 // Opening and closing photographs frame each story. Studio controls the order in between.

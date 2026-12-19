@@ -1,6 +1,9 @@
-import {availableSubjects,collections,findPhotos,hasSubject,names,indexFrames,indexPhotoRoutes,photoHash,stories,subjectLabels} from './curation.js';
+import {availableSubjects,collections,findPhotos,hasSubject,names,indexFrames,indexPhotoRoutes,photoPath,photoRouteKey,stories,subjectLabels} from './curation.js';
 import {photoZoom} from './zoom.js';
 const $ = id => document.getElementById(id);
+// Photo pages live at /photo/<slug>, so resolve every URL from the gallery root.
+const root = new URL('./', import.meta.url);
+const at = url => new URL(url, root).href;
 const paths = {
   stack:'<rect x="7" y="4" width="14" height="13" rx="2"/><path d="M3 8v10a3 3 0 0 0 3 3h11"/>',
   grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
@@ -15,10 +18,11 @@ const paths = {
 };
 const icon = name => '<svg aria-hidden="true" viewBox="0 0 24 24">'+paths[name]+'</svg>';
 document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML=icon(el.dataset.icon); });
-const catalog = await fetch('photos/credits.json');
+const catalog = await fetch(at('photos/credits.json'));
 const photos = (await catalog.json()).filter(p=>!p.hidden);
 const {framesOf,covers}=indexFrames(photos);
 const photoRoutes=indexPhotoRoutes(photos);
+const routedPhoto=()=>photoRoutes.get(photoRouteKey(location));
 // The Worker remembers this browser's favorites. Static previews use localStorage.
 const likesApi = catalog.headers.get('X-Likes-API');
 const localKey = p => 'ink-and-light:like:'+p.id;
@@ -29,7 +33,7 @@ const pending=new Set(), reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let playing=!reduced.matches;
 const viewer=$('viewer'), image=$('picture');
 const el=(tag,cls,txt)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(txt!==undefined)node.textContent=txt;return node;};
-const path=(p,size='')=>'photos/'+size+encodeURIComponent(p.file);
+const path=(p,size='')=>root.pathname+'photos/'+size+encodeURIComponent(p.file);
 // Reserve each frame's aspect ratio up front, then fetch just ahead of scrolling.
 const thumbs=new IntersectionObserver(entries=>{
   for(const {target,isIntersecting} of entries){
@@ -47,6 +51,8 @@ const summary=p=>votes[p.id]||{liked:false};
 const likeLabel=p=>(summary(p).liked?'取消收藏 / Remove from favorites':'收藏 / Add to favorites')+' '+photoTitle(p);
 
 const photoTitle = p => [p.title, p.english].filter(Boolean).join(' · ');
+// Match the titles of the generated photo pages so history entries read well.
+const homeTitle = '墨光 Ink & Light｜攝影作品集';
 const categoryLabel = c => subjectLabels[c] ? c + ' / ' + subjectLabels[c] : c;
 
 function renderLike(button,p){
@@ -233,7 +239,7 @@ function applyFilters(hash,limit=batch){
 function updateFilters(event){
   const control=event?.target.id;
   renderGrid(batch,control==='series'||control==='period');
-  history.replaceState(null,'',archiveHash());
+  history.replaceState(null,'',at(archiveHash()));
   if(control==='series')$('archive').scrollIntoView({behavior:'instant'});
 }
 for(const c of ['',...categoryNames]){
@@ -256,7 +262,7 @@ for(const id of ['series','period','sort'])$(id).onchange=updateFilters;
 $('q').oninput=updateFilters;
 $('reset').onclick=$('clear-empty').onclick=()=>{
   applyFilters('#archive');
-  history.replaceState(null,'','#archive');
+  history.replaceState(null,'',at('#archive'));
   $('q').focus({preventScroll:true});
 };
 
@@ -377,7 +383,7 @@ function jump(id,animate=false){
 }
 function navigate(hash){
   remember();
-  history.pushState(null,'',hash);
+  history.pushState(null,'',at(hash));
   if(hash.startsWith('#archive') && hash!==archiveHash())applyFilters(hash);
   jump(hash.slice(1).split('?')[0],true);
 }
@@ -396,7 +402,9 @@ $('search-open').onclick=()=>{
 function restore(){
   stopScroll();
   const hash=location.hash, state=history.state;
-  const photo=photoRoutes.get(hash);
+  const photo=routedPhoto();
+  // Older #photos/ and #photo/ links and renamed titles move to the current address.
+  if(photo&&location.href!==at(photoPath(photo)))history.replaceState(state,'',at(photoPath(photo)));
   if(viewer.open && !photo)viewer.close();
   expandSeries(state?.expanded||false);
   expandPicks(state?.allPicks||false);
@@ -438,7 +446,7 @@ addEventListener('resize',updateNav);
 
 let noteTimer;
 async function copyLink(hash,note){
-  const url=new URL(hash,location.href).href;
+  const url=at(hash);
   try{await navigator.clipboard.writeText(url);}
   catch{window.prompt('複製連結 / Copy link',url);return;}
   clearTimeout(noteTimer);
@@ -447,7 +455,7 @@ async function copyLink(hash,note){
   noteTimer=setTimeout(()=>note.textContent='',2000);
 }
 $('share').onclick=()=>copyLink(archiveHash(),$('status'));
-$('photo-link').onclick=()=>copyLink(photoHash(current),$('copy-note'));
+$('photo-link').onclick=()=>copyLink(photoPath(current),$('copy-note'));
 const status=msg=>{ $('status').textContent=msg; };
 async function loadLikes(){
   try{
@@ -557,7 +565,7 @@ function openPhoto(p,list,source){
   if(!p)return;
   if(source){
     remember();
-    history.pushState({...history.state,viewer:true,source:list===features?'hero':list===picks?'picks':'grid'},'',photoHash(p));
+    history.pushState({...history.state,viewer:true,source:list===features?'hero':list===picks?'picks':'grid'},'',at(photoPath(p)));
   }
   opener=source;
   sequence=list.map(list===results&&inFavorites()?item=>[item]:framesOf);
@@ -641,8 +649,9 @@ function renderViewer(){
   resetHeart();
   zoom.reset();
   $('copy-note').textContent='';
-  history.replaceState(history.state,'',photoHash(current));
+  history.replaceState(history.state,'',at(photoPath(current)));
   const p=current;
+  document.title=photoTitle(p)+'｜墨光 Ink & Light';
   const grouped=renderFrames();
   const reserved=grouped?254:190;
   const ratio=p.width/p.height;
@@ -688,9 +697,10 @@ viewer.onclick=e=>{
 };
 viewer.onclose=()=>{
   resetHeart();
-  if(photoRoutes.has(location.hash)){
+  document.title=homeTitle;
+  if(routedPhoto()){
     if(history.state?.viewer)history.back();
-    else history.replaceState(null,'','#top');
+    else history.replaceState(null,'',root.href);
   }
   frames.replaceChildren();frames.dataset.cover='';comparison.replaceChildren();
   zoom.reset();

@@ -196,6 +196,11 @@ createServer(async(req,res)=>{
     if(path==='/library')return send(mime.json,JSON.stringify(await library()));
     const entry=inbox.find(x=>'/inbox/'+x.key===path);
     if(entry)return send('image/jpeg',await convert('preview',entry.name));
+    // A reloaded photo address in the preview needs the gallery page under /preview/.
+    if(/^\/preview\/photo\/[a-z0-9-]+$/.test(path)){
+      const page=await readFile('public/index.html','utf8');
+      return send(mime.html,page.replace('<meta charset="utf-8">','<meta charset="utf-8"><base href="/preview/">'));
+    }
     const file=path==='/'?'studio/index.html':path==='/preview/'?'public/index.html':
       /^\/preview\/[a-z0-9/-]+\.(js|css|json|webp|woff|svg)$/.test(path)?path.replace('/preview/','public/'):'';
     if(file)return send(mime[file.split('.').at(-1)],await readFile(file));
