@@ -3,7 +3,7 @@ export const collections = [
   ['stars', '星夜之約', 'Under the Stars', 'meteors-3052', '50% 78%'],
   ['hongkong', '港城漫遊', 'Hong Kong Diaries', 'victoria-harbour'],
   ['anime', '次元之間', 'Beyond Reality', 'taking-aim', '50% 32%'],
-  ['piano', '琴與墨', 'Piano & Ink', 'piano-and-ink', '50% 48%'],
+  ['piano', '琴與墨', 'Piano & Ink', 'from-the-piano-bench', '50% 48%'],
   ['coast', '海岸線', 'Along the Coast', 'sunset-on-the-rocks'],
   ['friends', '我們的日子', 'Days Together', 'shared-laughter'],
   ['aquarium', '水下世界', 'Underwater Worlds', 'under-the-waves'],
