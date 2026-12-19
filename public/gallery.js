@@ -301,8 +301,17 @@ async function loadLikes(){
   for(const [photo,button] of pickCards)renderLike(button,photo);
   if(current)renderLike($('picture-like'),current);
 }
+const heart=viewer.querySelector('.burst');
+let viewVersion=0;
+function resetHeart(){
+  // A delayed like response belongs only to the view that requested it.
+  viewVersion++;
+  heart.classList.remove('flash');
+}
+heart.onanimationend=()=>heart.classList.remove('flash');
 async function changeLike(p,liked){
   if(!ready||pending.has(p.id)||summary(p).liked===liked)return;
+  const view=viewer.open&&current===p&&!stage.hidden?viewVersion:null;
   pending.add(p.id);
   try{
     if(likesApi){
@@ -315,7 +324,7 @@ async function changeLike(p,liked){
       votes[p.id]={count:Number(liked),liked};
     }
     status('');
-    if(liked&&viewer.open&&current===p){const heart=document.querySelector('.burst');heart.classList.remove('flash');void heart.offsetWidth;heart.classList.add('flash');}
+    if(viewer.open&&view===viewVersion)heart.classList.toggle('flash',liked&&!reduced.matches);
   }catch{status('按讚沒有儲存成功，請再試一次。 Please try again.');}
   finally{
     pending.delete(p.id);
@@ -381,6 +390,7 @@ function openPhoto(p,list,source){
 const strip=$('filmstrip'),frames=$('frames'),comparison=$('compare-grid');
 const stage=viewer.querySelector('.viewer-stage');
 function compare(show){
+  if(show)resetHeart();
   stage.hidden=show;
   comparison.hidden=!show;
   $('compare').setAttribute('aria-pressed',String(show));
@@ -430,6 +440,7 @@ function renderFrames(){
   return !strip.hidden;
 }
 function renderViewer(){
+  resetHeart();
   $('copy-note').textContent='';
   history.replaceState(history.state,'','#photo/'+current.id);
   const p=current;
@@ -478,6 +489,7 @@ viewer.onclick=e=>{
   if(!e.composedPath().some(node=>node.matches?.('button,#picture-wrap,#filmstrip,#compare-grid,.viewer-foot h2,.viewer-foot span')))viewer.close();
 };
 viewer.onclose=()=>{
+  resetHeart();
   if(location.hash.startsWith('#photo/')){
     if(history.state?.viewer)history.back();
     else history.replaceState(null,'','#top');
