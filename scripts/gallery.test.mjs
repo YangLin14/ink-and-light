@@ -71,6 +71,8 @@ const visible=JSON.parse(await readFile(new URL('../public/photos/credits.json',
 
 test('highlights and collections reference public photos without duplicating work',()=>{
   const picks=visible.filter(p=>p.highlight);
+  const slides=visible.filter(p=>p.featured);
+  assert.deepEqual(slides.map(p=>p.featured).sort((a,b)=>a-b),slides.map((_,i)=>i+1));
   assert.ok(picks.length);
   assert.deepEqual(picks.map(p=>p.highlight).sort((a,b)=>a-b),picks.map((_,i)=>i+1));
   assert.ok(picks.every(p=>!p.featured));
@@ -89,8 +91,10 @@ test('search combines tags, bilingual titles, date, collection and secondary sub
   const results=findPhotos(visible,{category:'人物',series:'stars',period:'2026-12',q:'silhouette 2026.12.14'});
   assert.ok(results.some(p=>p.id==='meteors-3052'));
   assert.ok(results.every(p=>p.date==='2026-12-14' && p.tags.includes('人物') && p.collections.includes('stars')));
-  assert.equal(findPhotos(visible,{q:'指向星空 AMONG 2026/12/14'})[0].id,'meteors-3052');
-  assert.deepEqual(findPhotos(visible,{q:'指向星空',series:'anime'}),[]);
+  const star=visible.find(p=>p.id==='meteors-3052');
+  const query=star.title+' '+star.english.toUpperCase()+' 2026/12/14';
+  assert.equal(findPhotos(visible,{q:query})[0].id,star.id);
+  assert.deepEqual(findPhotos(visible,{q:star.title,series:'anime'}),[]);
   assert.ok(findPhotos(visible,{category:'動漫展',q:'cosplay'}).length);
   assert.ok(findPhotos(visible,{category:'動漫展',q:'figurines'}).length);
 });

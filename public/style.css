@@ -31,6 +31,18 @@ dialog{border:0;color:var(--ink)}body:has(dialog[open]){overflow:hidden}dialog::
   padding-left: 36%;
   background: #111b18;
 }
+.hero-image.uncropped { object-fit: contain; background: #030303; }
+.hero-story[data-placement="upper-right"] {
+  margin-left: auto;
+  align-self: flex-start;
+  margin-top: clamp(24px, 3vw, 54px);
+}
+.hero-story[data-placement="upper-right"] .hero-meta { margin-top: 12px; }
+/* Limit panoramic cropping on wide monitors. */
+.hero-image[data-caption^="upper"]:not(.uncropped) {
+  padding-inline: max(0px, 50% - 820px);
+  background: #111b18;
+}
 .hero-story[data-placement="right"] { margin-left: auto; }
 .hero:has(.portrait.current) .hero-story { text-shadow: none; }
 @media (min-width: 1000px) {
@@ -65,6 +77,26 @@ dialog{border:0;color:var(--ink)}body:has(dialog[open]){overflow:hidden}dialog::
   .hero-label span { width: 10px; }
   .hero-story > p { font-size: 19px; }
   .hero-story[data-placement="upper"] { margin-top: 18px; }
+}
+/* Keep both boats and their wakes visible on narrow screens. */
+@media (max-width: 540px) {
+  .hero-image[data-caption="upper-right"] {
+    padding-block: 112px 64px;
+    background: #111b18;
+  }
+  .hero-story[data-placement="upper-right"] {
+    margin: 14px 0 0;
+    text-shadow: none;
+  }
+  .hero-story[data-placement="upper-right"] h1 { margin: 6px 0 0; font-size: 32px; }
+  .hero-story[data-placement="upper-right"] #hero-en { max-width: none; font-size: 19px; }
+  .hero-story[data-placement="upper-right"] .hero-meta {
+    position: absolute;
+    right: 0;
+    top: 14px;
+    margin: 0;
+    font-size: 12px;
+  }
 }
 #about-title em { font: italic 25px/1.35 Georgia, serif; letter-spacing: .04em; white-space: nowrap; }
 #about .note { text-wrap: balance; }

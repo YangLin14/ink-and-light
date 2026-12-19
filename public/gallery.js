@@ -403,6 +403,7 @@ features.forEach((p,n)=>{
   const img=el('img','hero-image');
   img.alt='';img.fetchPriority=n===0?'high':'low';
   if(p.width<p.height)img.classList.add('portrait');
+  if(p.heroFull)img.classList.add('uncropped');
   if(p.heroCaption)img.dataset.caption=p.heroCaption;
   if(p.heroPosition)img.style.objectPosition=p.heroPosition;
   $('hero-images').append(img);
