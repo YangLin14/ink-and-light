@@ -6185,14 +6185,15 @@
       "靜物"
     ],
     "stack": "set-flare",
-    "frame": 2,
+    "frame": 1,
     "capture": {
       "camera": "Canon EOS R8",
       "aperture": 6.3,
       "shutter": "1/250",
       "focalLength": 68,
       "iso": 5000
-    }
+    },
+    "highlight": 12
   },
   {
     "id": "waiting-under-streetlights",
@@ -6407,8 +6408,7 @@
       "日常"
     ],
     "stack": "set-flare",
-    "frame": 1,
-    "highlight": 12,
+    "frame": 2,
     "capture": {
       "camera": "Canon EOS R8",
       "aperture": 5.6,
