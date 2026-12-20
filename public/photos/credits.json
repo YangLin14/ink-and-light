@@ -3500,7 +3500,7 @@
     "width": 1600,
     "height": 2400,
     "collections": [
-      "coast"
+      "city"
     ],
     "tags": [
       "人物",
@@ -6942,7 +6942,6 @@
     "width": 2400,
     "height": 1600,
     "collections": [
-      "coast",
       "city"
     ],
     "tags": [
