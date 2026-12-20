@@ -40,6 +40,8 @@ A **collection** brings together work on a theme. A photo can belong to several 
 
 For future album imports, reuse the local `墨光.zip` in the inbox and check `.local/selection.csv` for already processed files. Studio ignores ZIPs. Only export individual files you want to add through the editor.
 
+Studio reads the camera model, aperture, shutter speed, focal length and ISO when you add or replace a photo. The viewer shows the available settings with the open frame's caption. Unknown values are omitted. Replacing a photo with an export that has no EXIF clears its previous settings. The WebPs stay free of EXIF, and Studio leaves GPS coordinates and camera serial numbers out of the catalog.
+
 ## Edit the collection manually
 
 1. Export each photograph as three WebPs with the same filename and framing. Use lowercase letters, digits, and hyphens for the filename stem. Keep the full camera files outside the website. Apply orientation before removing EXIF and location metadata. For Display P3 images, preserve the original ICC profile at every size. Untagged WebPs should contain sRGB pixels.
@@ -58,7 +60,7 @@ For future album imports, reuse the local `墨光.zip` in the inbox and check `.
    | `public/photos/medium/` | 1440 px | Slideshow and smaller viewer displays |
    | `public/photos/` | 2400 px | Larger or high-density displays |
 
-   Add the image to `public/photos/credits.json`. Record the original local capture date in `date` as `YYYY-MM-DD` before stripping metadata. The date appears only when the photo is open. When updating an image, change its filename so cached copies expire independently.
+   Add the image to `public/photos/credits.json`. Record the original local capture date in `date` as `YYYY-MM-DD` before stripping metadata. Optional `capture` fields use this format `{"camera":"Canon EOS R8","aperture":7.1,"shutter":"1/125","focalLength":85,"iso":5000}`. Shutter speed is in seconds, such as `"1/125"`, `"0.3"` or `"15"`. The date and settings appear only when the photo is open. When updating an image, change its filename so cached copies expire independently.
 2. Give each photo a permanent, unique `id`, plus a `file`, `title`, `alt` description, `category`, `width`, and `height`. Use Traditional Chinese for `title` and put the English title in `english` so both appear together. Assign a new ID when replacing a photo with a different work so the new work starts with its own likes.
 3. List the photos in your preferred display order. Set the primary category for the caption and add any other subjects as tags. For example, a cosplay portrait can use `動漫展` as the category and `人物` and `扮裝` as tags. Both the category and tags count toward filters. Define general filters in `commonSubjects` and collection-specific ones in `collectionSubjects` in `public/curation.js`. Put their English labels in `subjectLabels` if they are not already in `names`.
 4. Choose landscape photos for the slideshow. Set `featured` to the slide position, starting at 1. When replacing the first slide, update the image preload and opening title in `public/index.html`.

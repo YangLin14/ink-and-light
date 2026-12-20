@@ -1,7 +1,7 @@
-"""Read camera dates and render color-managed images locally. Originals are read-only."""
-import datetime
+"""Read camera settings and render color-managed images locally. Originals are read-only."""
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import subprocess
@@ -35,6 +35,40 @@ def scan():
             continue
 
 
+def capture_settings(exif, details):
+    """Only these five fields are public. Some lenses report zero for unknown settings."""
+    def number(tag):
+        value = details.get(tag, exif.get(tag))
+        if isinstance(value, (tuple, list)):
+            value = next(iter(value), None)
+        try:
+            value = float(value)
+        except (TypeError, ValueError, OverflowError, ZeroDivisionError):
+            return None
+        return value if math.isfinite(value) and value > 0 else None
+
+    capture = {}
+    model = exif.get(272)
+    if isinstance(model, str) and model.strip(" \x00"):
+        capture["camera"] = model.strip(" \x00")
+    if aperture := number(33437):
+        capture["aperture"] = round(aperture, 2)
+    if seconds := number(33434):
+        reciprocal = round(1 / seconds)
+        if reciprocal > 1 and math.isclose(seconds * reciprocal, 1, rel_tol=0.001):
+            capture["shutter"] = f"1/{reciprocal}"
+        else:
+            capture["shutter"] = f"{seconds:.6f}".rstrip("0").rstrip(".")
+    if focal := number(37386):
+        capture["focalLength"] = round(focal, 2)
+    iso = number(34855)
+    if not iso or iso == 65535:
+        iso = number(34867) or number(34866)
+    if iso:
+        capture["iso"] = int(iso)
+    return capture
+
+
 def export(name, category, dest):
     with Image.open(source(name)) as im:
         if im.mode not in ("RGB", "RGBA", "L", "P"):
@@ -42,6 +76,8 @@ def export(name, category, dest):
         if max(im.size) < 2400:
             raise ValueError(f"{name} needs at least 2400 pixels on its long edge.")
         icc = im.info.get("icc_profile")
+        exif = im.getexif()
+        capture = capture_settings(exif, exif.get_ifd(34665))
         image = ImageOps.exif_transpose(im).convert("RGB")
     quality = (90, 92, 94) if category == "星空" else (79, 85, 90) if category in ("日常", "靜物") else (81, 88, 92)
     for folder, edge, q in zip(("thumb", "medium", "large"), (720, 1440, 2400), quality):
@@ -54,7 +90,7 @@ def export(name, category, dest):
                         str(buf), "-o", str(dest / folder)], check=True)
         buf.unlink()
     digest = hashlib.sha256((dest / "large").read_bytes()).hexdigest()
-    return dict(width=scaled.width, height=scaled.height, digest=digest)
+    return dict(width=scaled.width, height=scaled.height, digest=digest, capture=capture)
 
 
 if __name__ == "__main__":

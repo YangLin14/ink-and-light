@@ -122,7 +122,9 @@ async function save(input){
       imports[entry.key]=p.id;
       const dir=tmp+'/'+p.id;
       await mkdir(dir);
-      const {width,height,digest}=JSON.parse(await convert('export',entry.name,p.category,dir));
+      const {width,height,digest,capture}=JSON.parse(await convert('export',entry.name,p.category,dir));
+      if(Object.keys(capture).length)p.capture=capture;
+      else delete p.capture;
       p.width=width;p.height=height;p.file=p.id+'-'+digest.slice(0,12)+'.webp';
       check(!photos.some(x=>x!==p&&x.file?.endsWith('-'+digest.slice(0,12)+'.webp')),'Duplicate image: '+p.title);
     }
@@ -192,7 +194,7 @@ createServer(async(req,res)=>{
       }finally{busy=false;}
     }
     if(req.method!=='GET')return send('text/plain','Method not allowed',405);
-    if(path==='/studio-version')return send('text/plain','publish-v4');
+    if(path==='/studio-version')return send('text/plain','publish-v5');
     if(path==='/library')return send(mime.json,JSON.stringify(await library()));
     const entry=inbox.find(x=>'/inbox/'+x.key===path);
     if(entry)return send('image/jpeg',await convert('preview',entry.name));

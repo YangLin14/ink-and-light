@@ -126,6 +126,22 @@ dialog{border:0;color:var(--ink)}body:has(dialog[open]){overflow:hidden}dialog::
   padding-inline-start: 12px;
   font-variant-numeric: tabular-nums;
 }
+.viewer-foot { column-gap: 20px; }
+#picture-capture {
+  display: flex; flex-direction: column; align-items: flex-end;
+  margin-left: auto; gap: 4px 12px; line-height: 1.5;
+}
+#picture-camera { color: #f8f6ef; letter-spacing: .5px; }
+#picture-settings { font-variant-numeric: tabular-nums; letter-spacing: .3px; white-space: nowrap; }
+#picture-capture span:empty { display: none; }
+@media (max-width: 720px) {
+  .viewer-foot { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 3px 8px; }
+  #picture-capture {
+    grid-column: 1 / -1; grid-row: 2; margin-left: 0;
+    flex-flow: row wrap; align-items: baseline; row-gap: 0;
+  }
+  #picture-capture span { letter-spacing: 0; }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   dialog {

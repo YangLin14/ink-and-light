@@ -22,7 +22,14 @@
     ],
     "stack": "set-diverging-wakes",
     "frame": 1,
-    "featured": 2
+    "featured": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 9,
+      "shutter": "1/320",
+      "focalLength": 24,
+      "iso": 100
+    }
   },
   {
     "id": "facing-the-tide",
@@ -46,7 +53,14 @@
     ],
     "stack": "set-facing-the-tide",
     "frame": 1,
-    "highlight": 1
+    "highlight": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 8,
+      "shutter": "1/80",
+      "focalLength": 105,
+      "iso": 200
+    }
   },
   {
     "id": "meteors-3052",
@@ -71,7 +85,14 @@
     ],
     "stack": "set-meteors-3052",
     "frame": 1,
-    "highlight": 20
+    "highlight": 20,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4,
+      "shutter": "10",
+      "focalLength": 24,
+      "iso": 3200
+    }
   },
   {
     "id": "blue-hour",
@@ -93,7 +114,14 @@
     ],
     "stack": "set-blue-hour",
     "frame": 1,
-    "highlight": 17
+    "highlight": 17,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/15",
+      "focalLength": 54,
+      "iso": 6400
+    }
   },
   {
     "id": "a-figure-in-red",
@@ -115,7 +143,14 @@
       "城市",
       "日常",
       "建築"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/125",
+      "focalLength": 105,
+      "iso": 3200
+    }
   },
   {
     "id": "summer-in-miniature",
@@ -136,7 +171,14 @@
       "靜物"
     ],
     "stack": "set-summer-in-miniature",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/320",
+      "focalLength": 57,
+      "iso": 1250
+    }
   },
   {
     "id": "adrift",
@@ -157,7 +199,14 @@
       "水族館",
       "動物"
     ],
-    "highlight": 9
+    "highlight": 9,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5,
+      "shutter": "1/40",
+      "focalLength": 24,
+      "iso": 400
+    }
   },
   {
     "id": "from-the-piano-bench",
@@ -182,7 +231,14 @@
     "frame": 1,
     "heroPosition": "28% 35%",
     "heroCaption": "right",
-    "featured": 4
+    "featured": 4,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/80",
+      "focalLength": 105,
+      "iso": 2000
+    }
   },
   {
     "id": "a-bowl-of-congee",
@@ -203,7 +259,14 @@
       "旅遊",
       "美食",
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/160",
+      "focalLength": 54,
+      "iso": 400
+    }
   },
   {
     "id": "under-a-pink-sky",
@@ -227,7 +290,14 @@
       "人物"
     ],
     "stack": "set-under-a-pink-sky",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 8,
+      "shutter": "1/80",
+      "focalLength": 54,
+      "iso": 200
+    }
   },
   {
     "id": "under-the-basket",
@@ -247,7 +317,14 @@
       "朋友",
       "體育",
       "日常"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/1000",
+      "focalLength": 76,
+      "iso": 6400
+    }
   },
   {
     "id": "over-the-rocks",
@@ -267,7 +344,14 @@
     ],
     "stack": "set-over-the-rocks",
     "frame": 1,
-    "highlight": 7
+    "highlight": 7,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 29,
+      "shutter": "0.6",
+      "focalLength": 80,
+      "iso": 100
+    }
   },
   {
     "id": "convention-finds",
@@ -286,7 +370,12 @@
     "tags": [
       "動漫展",
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/80",
+      "iso": 1000
+    }
   },
   {
     "id": "high-note",
@@ -309,7 +398,14 @@
     ],
     "stack": "bccab18d-952e-4c61-98ca-cbf68134b571",
     "frame": 1,
-    "highlight": 16
+    "highlight": 16,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/160",
+      "focalLength": 60,
+      "iso": 1600
+    }
   },
   {
     "id": "by-the-stands",
@@ -330,7 +426,14 @@
       "體育"
     ],
     "stack": "set-by-the-stands",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/1000",
+      "focalLength": 80,
+      "iso": 25600
+    }
   },
   {
     "id": "three-in-the-open",
@@ -355,7 +458,14 @@
       "朋友"
     ],
     "stack": "set-three-in-the-open",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4,
+      "shutter": "8",
+      "focalLength": 24,
+      "iso": 1600
+    }
   },
   {
     "id": "in-discussion",
@@ -376,7 +486,14 @@
       "日常"
     ],
     "stack": "9d2a5dd1-d3c1-49f7-857f-c3d122f0555c",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/160",
+      "focalLength": 50,
+      "iso": 3200
+    }
   },
   {
     "id": "at-the-landing",
@@ -397,7 +514,14 @@
       "夜景"
     ],
     "stack": "set-at-the-landing",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/50",
+      "focalLength": 105,
+      "iso": 3200
+    }
   },
   {
     "id": "this-way-please",
@@ -418,7 +542,14 @@
       "人物"
     ],
     "stack": "set-this-way-please",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5,
+      "shutter": "1/200",
+      "focalLength": 46,
+      "iso": 8000
+    }
   },
   {
     "id": "strings-in-green-light",
@@ -440,7 +571,14 @@
       "吉他"
     ],
     "stack": "set-down-the-neck",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/125",
+      "focalLength": 70,
+      "iso": 6400
+    }
   },
   {
     "id": "a-seat-in-the-hills",
@@ -464,7 +602,14 @@
       "朋友"
     ],
     "stack": "set-a-seat-in-the-hills",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/320",
+      "focalLength": 54,
+      "iso": 125
+    }
   },
   {
     "id": "reading-light",
@@ -483,7 +628,12 @@
       "靜物"
     ],
     "stack": "set-reading-light",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/160",
+      "iso": 320
+    }
   },
   {
     "id": "between-classes",
@@ -502,7 +652,14 @@
       "城市",
       "日常",
       "建築"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 9,
+      "shutter": "1/80",
+      "focalLength": 102,
+      "iso": 1000
+    }
   },
   {
     "id": "meteors-3011",
@@ -521,7 +678,14 @@
       "風景",
       "夜景",
       "星空"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4,
+      "shutter": "15",
+      "focalLength": 24,
+      "iso": 6400
+    }
   },
   {
     "id": "jersey-in-violet",
@@ -539,7 +703,14 @@
     "tags": [
       "人物",
       "夜景"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/15",
+      "focalLength": 32,
+      "iso": 25600
+    }
   },
   {
     "id": "red-clouds",
@@ -560,7 +731,12 @@
       "人物"
     ],
     "stack": "set-adjusting-the-collar",
-    "frame": 5
+    "frame": 5,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/80",
+      "iso": 2000
+    }
   },
   {
     "id": "under-the-waves",
@@ -582,7 +758,14 @@
       "日常"
     ],
     "stack": "set-under-the-waves",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/800",
+      "focalLength": 24,
+      "iso": 16000
+    }
   },
   {
     "id": "an-orange-bloom",
@@ -600,7 +783,14 @@
     "tags": [
       "風景",
       "花草"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 8,
+      "shutter": "1/1000",
+      "focalLength": 76,
+      "iso": 3200
+    }
   },
   {
     "id": "a-shaft-of-light",
@@ -621,7 +811,14 @@
       "夜景"
     ],
     "heroPosition": "50% 70%",
-    "highlight": 4
+    "highlight": 4,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/320",
+      "focalLength": 85,
+      "iso": 6400
+    }
   },
   {
     "id": "horizon-glow",
@@ -640,7 +837,14 @@
       "風景",
       "夜景",
       "星空"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4,
+      "shutter": "10",
+      "focalLength": 24,
+      "iso": 1600
+    }
   },
   {
     "id": "follow-the-arrow",
@@ -664,7 +868,14 @@
       "建築",
       "靜物"
     ],
-    "highlight": 5
+    "highlight": 5,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 8,
+      "shutter": "1/320",
+      "focalLength": 105,
+      "iso": 100
+    }
   },
   {
     "id": "down-the-neck",
@@ -687,7 +898,14 @@
     ],
     "stack": "set-down-the-neck",
     "frame": 1,
-    "highlight": 15
+    "highlight": 15,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/125",
+      "focalLength": 70,
+      "iso": 6400
+    }
   },
   {
     "id": "harbour-sign",
@@ -707,7 +925,14 @@
       "夜景",
       "城市",
       "日常"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/50",
+      "focalLength": 50,
+      "iso": 2500
+    }
   },
   {
     "id": "raising-the-blade",
@@ -728,7 +953,12 @@
       "人物"
     ],
     "stack": "set-ruby-hilt",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/60",
+      "iso": 500
+    }
   },
   {
     "id": "petals-in-the-sun",
@@ -746,7 +976,14 @@
     "tags": [
       "風景",
       "花草"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4.5,
+      "shutter": "1/160",
+      "focalLength": 35,
+      "iso": 125
+    }
   },
   {
     "id": "the-patterned-chair",
@@ -766,7 +1003,14 @@
       "朋友"
     ],
     "stack": "4143a35e-ae3c-40ed-b183-1a0d499c0bce",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/125",
+      "focalLength": 70,
+      "iso": 800
+    }
   },
   {
     "id": "the-turn",
@@ -791,7 +1035,14 @@
     ],
     "stack": "set-a-spiral-overhead",
     "frame": 1,
-    "featured": 3
+    "featured": 3,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/125",
+      "focalLength": 52,
+      "iso": 1000
+    }
   },
   {
     "id": "steak-dinner",
@@ -809,7 +1060,14 @@
     "tags": [
       "美食",
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/60",
+      "focalLength": 105,
+      "iso": 3200
+    }
   },
   {
     "id": "ruby-hilt",
@@ -830,7 +1088,12 @@
       "人物"
     ],
     "stack": "set-ruby-hilt",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/80",
+      "iso": 500
+    }
   },
   {
     "id": "side-by-side",
@@ -851,7 +1114,14 @@
       "體育",
       "日常"
     ],
-    "highlight": 6
+    "highlight": 6,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/200",
+      "focalLength": 105,
+      "iso": 100
+    }
   },
   {
     "id": "the-whole-band",
@@ -873,7 +1143,14 @@
       "演唱"
     ],
     "stack": "set-opening-number",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/50",
+      "focalLength": 60,
+      "iso": 25600
+    }
   },
   {
     "id": "centered-under-the-stars",
@@ -898,7 +1175,14 @@
       "朋友"
     ],
     "stack": "9684d194-9e75-49ba-b23a-c9ce8fda4f6b",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4,
+      "shutter": "5",
+      "focalLength": 24,
+      "iso": 1600
+    }
   },
   {
     "id": "under-violet-water",
@@ -918,7 +1202,14 @@
       "旅遊",
       "水族館",
       "動物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 14,
+      "shutter": "1/80",
+      "focalLength": 105,
+      "iso": 3200
+    }
   },
   {
     "id": "before-sunset",
@@ -941,7 +1232,14 @@
       "朋友",
       "日常"
     ],
-    "highlight": 21
+    "highlight": 21,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/200",
+      "focalLength": 65,
+      "iso": 125
+    }
   },
   {
     "id": "filming-the-display",
@@ -960,7 +1258,12 @@
       "動漫展",
       "人物",
       "日常"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/60",
+      "iso": 640
+    }
   },
   {
     "id": "golden-broth",
@@ -981,7 +1284,14 @@
       "旅遊",
       "美食",
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 8,
+      "shutter": "1/200",
+      "focalLength": 88,
+      "iso": 4000
+    }
   },
   {
     "id": "meteors-3021",
@@ -1003,7 +1313,14 @@
     ],
     "heroPosition": "50% 79%",
     "heroCaption": "upper",
-    "featured": 6
+    "featured": 6,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4,
+      "shutter": "15",
+      "focalLength": 24,
+      "iso": 6400
+    }
   },
   {
     "id": "beside-the-pier",
@@ -1023,7 +1340,14 @@
       "夕陽",
       "海岸",
       "旅遊"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/640",
+      "focalLength": 50,
+      "iso": 100
+    }
   },
   {
     "id": "terrace-pavilion",
@@ -1042,7 +1366,14 @@
       "風景",
       "夜景",
       "建築"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/80",
+      "focalLength": 42,
+      "iso": 25600
+    }
   },
   {
     "id": "along-the-eaves",
@@ -1060,7 +1391,14 @@
     "tags": [
       "日常",
       "建築"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/160",
+      "focalLength": 68,
+      "iso": 100
+    }
   },
   {
     "id": "at-the-dance-floor",
@@ -1081,7 +1419,14 @@
       "舞台"
     ],
     "stack": "bccab18d-952e-4c61-98ca-cbf68134b571",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/160",
+      "focalLength": 68,
+      "iso": 1600
+    }
   },
   {
     "id": "nap-time",
@@ -1101,7 +1446,14 @@
       "旅遊",
       "水族館",
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/80",
+      "focalLength": 99,
+      "iso": 400
+    }
   },
   {
     "id": "blue-satin",
@@ -1122,7 +1474,12 @@
       "人物"
     ],
     "stack": "set-blue-satin",
-    "frame": 3
+    "frame": 3,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/60",
+      "iso": 640
+    }
   },
   {
     "id": "arms-folded",
@@ -1147,7 +1504,14 @@
       "朋友"
     ],
     "stack": "9684d194-9e75-49ba-b23a-c9ce8fda4f6b",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4,
+      "shutter": "5",
+      "focalLength": 24,
+      "iso": 1600
+    }
   },
   {
     "id": "flag-on-the-pier",
@@ -1168,7 +1532,14 @@
       "旅遊"
     ],
     "stack": "set-out-to-sea",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 11,
+      "shutter": "1/125",
+      "focalLength": 105,
+      "iso": 100
+    }
   },
   {
     "id": "coastal-pause",
@@ -1191,7 +1562,14 @@
     ],
     "stack": "set-coastal-pause",
     "frame": 1,
-    "featured": 1
+    "featured": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/640",
+      "focalLength": 46,
+      "iso": 100
+    }
   },
   {
     "id": "piano-in-the-light",
@@ -1213,7 +1591,14 @@
       "鋼琴"
     ],
     "stack": "set-solo",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 8,
+      "shutter": "0.3",
+      "focalLength": 105,
+      "iso": 100
+    }
   },
   {
     "id": "red-at-the-corner",
@@ -1237,7 +1622,14 @@
       "日常"
     ],
     "stack": "f1498d4d-2749-4db1-adbe-551ec7278b05",
-    "frame": 3
+    "frame": 3,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/1250",
+      "focalLength": 105,
+      "iso": 320
+    }
   },
   {
     "id": "adjusting-the-collar",
@@ -1258,7 +1650,12 @@
       "人物"
     ],
     "stack": "set-adjusting-the-collar",
-    "frame": 3
+    "frame": 3,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/80",
+      "iso": 2000
+    }
   },
   {
     "id": "two-at-night",
@@ -1281,7 +1678,14 @@
       "星空"
     ],
     "stack": "9d9c7db0-7ee6-4e61-8ffa-c115232d404c",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4,
+      "shutter": "10",
+      "focalLength": 24,
+      "iso": 3200
+    }
   },
   {
     "id": "by-the-window",
@@ -1304,7 +1708,14 @@
       "靜物"
     ],
     "stack": "c1b9f77b-be89-4999-9a86-8bd31f6f6ead",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4.5,
+      "shutter": "1/80",
+      "focalLength": 32,
+      "iso": 500
+    }
   },
   {
     "id": "swimming-in-tandem",
@@ -1324,7 +1735,14 @@
       "旅遊",
       "水族館",
       "動物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/60",
+      "focalLength": 70,
+      "iso": 3200
+    }
   },
   {
     "id": "front-row",
@@ -1346,7 +1764,14 @@
       "鋼琴"
     ],
     "stack": "set-solo",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/100",
+      "focalLength": 105,
+      "iso": 2000
+    }
   },
   {
     "id": "sea-breeze",
@@ -1366,7 +1791,14 @@
       "風景",
       "海岸",
       "旅遊"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/160",
+      "focalLength": 24,
+      "iso": 100
+    }
   },
   {
     "id": "down-the-arbor",
@@ -1388,7 +1820,14 @@
       "日常"
     ],
     "stack": "set-looking-up",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4.5,
+      "shutter": "1/400",
+      "focalLength": 33,
+      "iso": 1000
+    }
   },
   {
     "id": "lantern-walk",
@@ -1408,7 +1847,14 @@
       "城市",
       "旅遊",
       "建築"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 9,
+      "shutter": "1/125",
+      "focalLength": 105,
+      "iso": 640
+    }
   },
   {
     "id": "drawn-blade",
@@ -1429,7 +1875,14 @@
       "人物"
     ],
     "stack": "set-drawn-blade",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/200",
+      "focalLength": 60,
+      "iso": 10000
+    }
   },
   {
     "id": "bedside-companion",
@@ -1446,7 +1899,12 @@
     ],
     "tags": [
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/160",
+      "iso": 125
+    }
   },
   {
     "id": "allegro",
@@ -1468,7 +1926,14 @@
       "鋼琴"
     ],
     "stack": "set-under-the-lid",
-    "frame": 5
+    "frame": 5,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 8,
+      "shutter": "0.4",
+      "focalLength": 105,
+      "iso": 100
+    }
   },
   {
     "id": "victoria-harbour",
@@ -1494,7 +1959,14 @@
     "stack": "set-victoria-harbour",
     "frame": 1,
     "heroPosition": "50% 45%",
-    "highlight": 2
+    "highlight": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/125",
+      "focalLength": 24,
+      "iso": 100
+    }
   },
   {
     "id": "mid-story",
@@ -1515,7 +1987,14 @@
       "日常"
     ],
     "stack": "set-mid-story",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/100",
+      "focalLength": 70,
+      "iso": 8000
+    }
   },
   {
     "id": "taking-flight",
@@ -1536,7 +2015,12 @@
       "靜物"
     ],
     "stack": "set-taking-flight",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/160",
+      "iso": 1600
+    }
   },
   {
     "id": "under-the-branches",
@@ -1554,7 +2038,14 @@
     "tags": [
       "人物",
       "朋友"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/200",
+      "focalLength": 30,
+      "iso": 100
+    }
   },
   {
     "id": "on-the-griddle",
@@ -1572,7 +2063,14 @@
     "tags": [
       "美食",
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/125",
+      "focalLength": 85,
+      "iso": 5000
+    }
   },
   {
     "id": "guitar-in-neon",
@@ -1594,7 +2092,14 @@
       "吉他"
     ],
     "stack": "set-down-the-neck",
-    "frame": 5
+    "frame": 5,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/60",
+      "focalLength": 105,
+      "iso": 6400
+    }
   },
   {
     "id": "presenting",
@@ -1613,7 +2118,14 @@
       "人物",
       "朋友",
       "日常"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/200",
+      "focalLength": 105,
+      "iso": 25600
+    }
   },
   {
     "id": "through-the-trees",
@@ -1636,7 +2148,14 @@
       "旅遊"
     ],
     "stack": "da879ea2-4bdf-4fcd-adae-592b94c85ac9",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 8,
+      "shutter": "1/250",
+      "focalLength": 105,
+      "iso": 2500
+    }
   },
   {
     "id": "beneath-the-tricorn",
@@ -1657,7 +2176,12 @@
       "人物"
     ],
     "stack": "set-the-red-brim",
-    "frame": 3
+    "frame": 3,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/60",
+      "iso": 400
+    }
   },
   {
     "id": "cutlet-curry",
@@ -1675,7 +2199,12 @@
     "tags": [
       "美食",
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/60",
+      "iso": 250
+    }
   },
   {
     "id": "a-good-laugh",
@@ -1696,7 +2225,14 @@
       "體育"
     ],
     "stack": "set-a-good-laugh",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5,
+      "shutter": "1/500",
+      "focalLength": 35,
+      "iso": 5000
+    }
   },
   {
     "id": "in-black-and-white",
@@ -1718,7 +2254,14 @@
       "鋼琴"
     ],
     "stack": "set-piano-and-ink",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/80",
+      "focalLength": 105,
+      "iso": 2000
+    }
   },
   {
     "id": "on-the-court",
@@ -1738,7 +2281,14 @@
       "朋友",
       "體育",
       "日常"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/100",
+      "focalLength": 92,
+      "iso": 3200
+    }
   },
   {
     "id": "meteors-3053",
@@ -1760,7 +2310,14 @@
       "城市"
     ],
     "stack": "9d9c7db0-7ee6-4e61-8ffa-c115232d404c",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4,
+      "shutter": "10",
+      "focalLength": 24,
+      "iso": 3200
+    }
   },
   {
     "id": "a-spiral-overhead",
@@ -1784,7 +2341,14 @@
       "建築"
     ],
     "stack": "set-a-spiral-overhead",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4,
+      "shutter": "1/60",
+      "focalLength": 24,
+      "iso": 1000
+    }
   },
   {
     "id": "within-reach",
@@ -1803,7 +2367,12 @@
       "動漫展",
       "扮裝",
       "人物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/80",
+      "iso": 400
+    }
   },
   {
     "id": "through-the-glass",
@@ -1825,7 +2394,14 @@
       "人物"
     ],
     "stack": "cdea064e-b457-4127-8ef0-9714fe27372b",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5,
+      "shutter": "1/60",
+      "focalLength": 42,
+      "iso": 1600
+    }
   },
   {
     "id": "stained-glass-light",
@@ -1843,7 +2419,14 @@
     "tags": [
       "人物",
       "朋友"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5,
+      "shutter": "1/40",
+      "focalLength": 50,
+      "iso": 2500
+    }
   },
   {
     "id": "a-face-in-yarn",
@@ -1862,7 +2445,14 @@
       "靜物"
     ],
     "stack": "set-a-face-in-yarn",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 9,
+      "shutter": "1/100",
+      "focalLength": 94,
+      "iso": 800
+    }
   },
   {
     "id": "under-the-lid",
@@ -1884,7 +2474,14 @@
       "鋼琴"
     ],
     "stack": "set-under-the-lid",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 8,
+      "shutter": "0.3",
+      "focalLength": 105,
+      "iso": 100
+    }
   },
   {
     "id": "stone-lantern",
@@ -1901,7 +2498,14 @@
     ],
     "tags": [
       "風景"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/100",
+      "focalLength": 105,
+      "iso": 100
+    }
   },
   {
     "id": "lavender-wand",
@@ -1920,7 +2524,12 @@
       "動漫展",
       "扮裝",
       "人物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/60",
+      "iso": 250
+    }
   },
   {
     "id": "beneath-the-eaves",
@@ -1939,7 +2548,14 @@
       "人物",
       "城市",
       "旅遊"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/200",
+      "focalLength": 105,
+      "iso": 200
+    }
   },
   {
     "id": "out-to-sea",
@@ -1960,7 +2576,14 @@
       "旅遊"
     ],
     "stack": "set-out-to-sea",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 10,
+      "shutter": "1/125",
+      "focalLength": 105,
+      "iso": 100
+    }
   },
   {
     "id": "double-image",
@@ -1982,7 +2605,14 @@
       "鋼琴"
     ],
     "stack": "set-under-the-lid",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 11,
+      "shutter": "0.8",
+      "focalLength": 105,
+      "iso": 100
+    }
   },
   {
     "id": "ticket-in-hand",
@@ -2004,7 +2634,14 @@
       "旅遊",
       "日常",
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4.5,
+      "shutter": "1/60",
+      "focalLength": 24,
+      "iso": 1000
+    }
   },
   {
     "id": "white-scooter",
@@ -2021,7 +2658,14 @@
     ],
     "tags": [
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5,
+      "shutter": "1/125",
+      "focalLength": 42,
+      "iso": 800
+    }
   },
   {
     "id": "pilot-boat",
@@ -2042,7 +2686,14 @@
       "旅遊"
     ],
     "stack": "set-diverging-wakes",
-    "frame": 3
+    "frame": 3,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 9,
+      "shutter": "1/320",
+      "focalLength": 85,
+      "iso": 100
+    }
   },
   {
     "id": "at-home",
@@ -2062,7 +2713,12 @@
       "朋友"
     ],
     "stack": "set-at-home",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/60",
+      "iso": 160
+    }
   },
   {
     "id": "the-audience",
@@ -2084,7 +2740,14 @@
       "鋼琴"
     ],
     "stack": "set-solo",
-    "frame": 4
+    "frame": 4,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 8,
+      "shutter": "1/100",
+      "focalLength": 105,
+      "iso": 2500
+    }
   },
   {
     "id": "working-it-out",
@@ -2105,7 +2768,14 @@
       "日常"
     ],
     "stack": "9d2a5dd1-d3c1-49f7-857f-c3d122f0555c",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/250",
+      "focalLength": 82,
+      "iso": 3200
+    }
   },
   {
     "id": "the-passage",
@@ -2126,7 +2796,14 @@
       "城市",
       "朋友",
       "建築"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/30",
+      "focalLength": 82,
+      "iso": 1600
+    }
   },
   {
     "id": "straw-hat",
@@ -2149,7 +2826,14 @@
       "靜物"
     ],
     "stack": "set-a-shelf-of-characters",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/200",
+      "focalLength": 97,
+      "iso": 5000
+    }
   },
   {
     "id": "moon-on-the-water",
@@ -2172,7 +2856,14 @@
       "旅遊"
     ],
     "stack": "931a7940-34e6-4277-a6b6-9d8546817a5a",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/200",
+      "focalLength": 105,
+      "iso": 25600
+    }
   },
   {
     "id": "lamplight",
@@ -2191,7 +2882,14 @@
     "tags": [
       "夜景",
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/100",
+      "focalLength": 54,
+      "iso": 6400
+    }
   },
   {
     "id": "midday-reading",
@@ -2209,7 +2907,14 @@
     "tags": [
       "日常",
       "人物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/1000",
+      "focalLength": 105,
+      "iso": 3200
+    }
   },
   {
     "id": "fieldside-smile",
@@ -2229,7 +2934,14 @@
       "朋友",
       "舞台",
       "體育"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/1000",
+      "focalLength": 97,
+      "iso": 16000
+    }
   },
   {
     "id": "in-the-wicker-chair",
@@ -2249,7 +2961,12 @@
       "朋友"
     ],
     "stack": "set-in-the-wicker-chair",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/60",
+      "iso": 400
+    }
   },
   {
     "id": "two-behind-a-fan",
@@ -2270,7 +2987,12 @@
       "人物"
     ],
     "stack": "set-two-behind-a-fan",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/60",
+      "iso": 1000
+    }
   },
   {
     "id": "the-shot",
@@ -2290,7 +3012,14 @@
       "朋友",
       "體育",
       "日常"
-    ]
+    ],
+    "capture": {
+      "camera": "iPhone 15 Plus",
+      "aperture": 1.6,
+      "shutter": "1/40",
+      "focalLength": 24,
+      "iso": 552
+    }
   },
   {
     "id": "harbour-after-dark",
@@ -2316,7 +3045,14 @@
       "建築"
     ],
     "stack": "set-victoria-harbour",
-    "frame": 3
+    "frame": 3,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4.5,
+      "shutter": "1/60",
+      "focalLength": 24,
+      "iso": 20000
+    }
   },
   {
     "id": "after-sunset",
@@ -2338,7 +3074,14 @@
       "旅遊"
     ],
     "stack": "cff64eaf-1fc5-4da3-88c3-d7cd35e4cbcb",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/125",
+      "focalLength": 46,
+      "iso": 320
+    }
   },
   {
     "id": "sashimi",
@@ -2356,7 +3099,14 @@
     "tags": [
       "美食",
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5,
+      "shutter": "1/250",
+      "focalLength": 35,
+      "iso": 6400
+    }
   },
   {
     "id": "from-print-to-sculpture",
@@ -2376,7 +3126,14 @@
       "模型",
       "靜物",
       "插畫"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/125",
+      "focalLength": 63,
+      "iso": 640
+    }
   },
   {
     "id": "walking-together",
@@ -2395,7 +3152,14 @@
       "人物",
       "朋友",
       "日常"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/800",
+      "focalLength": 65,
+      "iso": 200
+    }
   },
   {
     "id": "willow-garden",
@@ -2417,7 +3181,14 @@
     ],
     "stack": "set-willow-garden",
     "frame": 1,
-    "highlight": 8
+    "highlight": 8,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/40",
+      "focalLength": 26,
+      "iso": 100
+    }
   },
   {
     "id": "whose-turn",
@@ -2437,7 +3208,14 @@
       "人物",
       "朋友",
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/60",
+      "focalLength": 70,
+      "iso": 800
+    }
   },
   {
     "id": "taking-aim",
@@ -2459,7 +3237,12 @@
     ],
     "stack": "e922240f-7542-4a04-b2c5-d03d727d3981",
     "frame": 1,
-    "highlight": 14
+    "highlight": 14,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/60",
+      "iso": 320
+    }
   },
   {
     "id": "a-painted-dream",
@@ -2479,7 +3262,14 @@
       "夜景",
       "城市",
       "日常"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/160",
+      "focalLength": 70,
+      "iso": 8000
+    }
   },
   {
     "id": "the-red-brim",
@@ -2500,7 +3290,12 @@
       "人物"
     ],
     "stack": "set-the-red-brim",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/80",
+      "iso": 400
+    }
   },
   {
     "id": "path-by-the-pond",
@@ -2521,7 +3316,14 @@
       "建築"
     ],
     "stack": "set-willow-garden",
-    "frame": 3
+    "frame": 3,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4,
+      "shutter": "1/50",
+      "focalLength": 27,
+      "iso": 100
+    }
   },
   {
     "id": "deep-red",
@@ -2541,7 +3343,14 @@
       "夜景"
     ],
     "stack": "set-hands-in-his-hair",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/40",
+      "focalLength": 95,
+      "iso": 25600
+    }
   },
   {
     "id": "meteors-3064",
@@ -2562,7 +3371,14 @@
       "星空"
     ],
     "stack": "set-meteors-3063",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4,
+      "shutter": "15",
+      "focalLength": 24,
+      "iso": 6400
+    }
   },
   {
     "id": "the-blue-panel",
@@ -2584,7 +3400,14 @@
       "靜物"
     ],
     "stack": "set-the-blue-panel",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/30",
+      "focalLength": 76,
+      "iso": 25600
+    }
   },
   {
     "id": "heart-on-the-griddle",
@@ -2603,7 +3426,14 @@
       "美食",
       "日常",
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/200",
+      "focalLength": 63,
+      "iso": 1250
+    }
   },
   {
     "id": "sunset-on-the-rocks",
@@ -2626,7 +3456,14 @@
     ],
     "stack": "set-sunset-on-the-rocks",
     "frame": 1,
-    "highlight": 19
+    "highlight": 19,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 8,
+      "shutter": "1/500",
+      "focalLength": 32,
+      "iso": 200
+    }
   },
   {
     "id": "blue-on-yellow",
@@ -2645,7 +3482,12 @@
       "靜物"
     ],
     "stack": "dc5ac892-4213-41d0-ba55-03ad867b3750",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/160",
+      "iso": 320
+    }
   },
   {
     "id": "looking-up",
@@ -2667,7 +3509,14 @@
       "旅遊"
     ],
     "stack": "set-looking-up",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/400",
+      "focalLength": 68,
+      "iso": 1000
+    }
   },
   {
     "id": "night-bend",
@@ -2692,7 +3541,14 @@
       "旅遊"
     ],
     "stack": "f1498d4d-2749-4db1-adbe-551ec7278b05",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4,
+      "shutter": "1/50",
+      "focalLength": 24,
+      "iso": 25600
+    }
   },
   {
     "id": "round-fan",
@@ -2714,7 +3570,14 @@
       "人物"
     ],
     "stack": "set-silk-and-a-round-fan",
-    "frame": 4
+    "frame": 4,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/320",
+      "focalLength": 105,
+      "iso": 2500
+    }
   },
   {
     "id": "on-one-finger",
@@ -2736,7 +3599,14 @@
       "日常"
     ],
     "stack": "set-on-one-finger",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/6",
+      "focalLength": 28,
+      "iso": 800
+    }
   },
   {
     "id": "eyes-on-the-field",
@@ -2757,7 +3627,14 @@
       "體育"
     ],
     "stack": "set-by-the-stands",
-    "frame": 3
+    "frame": 3,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/500",
+      "focalLength": 65,
+      "iso": 5000
+    }
   },
   {
     "id": "stones-in-the-stream",
@@ -2777,7 +3654,14 @@
       "花草"
     ],
     "stack": "set-over-the-rocks",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/30",
+      "focalLength": 54,
+      "iso": 100
+    }
   },
   {
     "id": "at-the-table",
@@ -2795,7 +3679,14 @@
     "tags": [
       "美食",
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/60",
+      "focalLength": 57,
+      "iso": 3200
+    }
   },
   {
     "id": "twin-moons",
@@ -2813,7 +3704,12 @@
     "tags": [
       "靜物"
     ],
-    "highlight": 10
+    "highlight": 10,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/160",
+      "iso": 320
+    }
   },
   {
     "id": "a-moment-at-the-peak",
@@ -2837,7 +3733,14 @@
       "朋友"
     ],
     "stack": "10624e52-75ad-402b-b87a-8a3ecdc7c3a0",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/160",
+      "focalLength": 54,
+      "iso": 125
+    }
   },
   {
     "id": "golden-path",
@@ -2859,7 +3762,14 @@
       "旅遊"
     ],
     "stack": "set-sunset-on-the-rocks",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 8,
+      "shutter": "1/500",
+      "focalLength": 82,
+      "iso": 100
+    }
   },
   {
     "id": "shared-laughter",
@@ -2880,7 +3790,12 @@
       "日常"
     ],
     "stack": "set-at-home",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/80",
+      "iso": 1000
+    }
   },
   {
     "id": "silver-wings",
@@ -2901,7 +3816,14 @@
       "靜物"
     ],
     "stack": "set-close-quarters",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/125",
+      "focalLength": 54,
+      "iso": 3200
+    }
   },
   {
     "id": "in-the-doorway",
@@ -2919,7 +3841,14 @@
     "tags": [
       "人物",
       "夜景"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/60",
+      "focalLength": 105,
+      "iso": 1000
+    }
   },
   {
     "id": "a-garden-wedding",
@@ -2939,7 +3868,14 @@
       "日常"
     ],
     "stack": "set-a-garden-wedding",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/160",
+      "focalLength": 105,
+      "iso": 320
+    }
   },
   {
     "id": "clay-pot-rice",
@@ -2960,7 +3896,14 @@
       "旅遊",
       "美食",
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5,
+      "shutter": "1/100",
+      "focalLength": 42,
+      "iso": 1000
+    }
   },
   {
     "id": "pastel-bay",
@@ -2982,7 +3925,14 @@
       "旅遊"
     ],
     "stack": "set-last-light-on-glass",
-    "frame": 4
+    "frame": 4,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 8,
+      "shutter": "1/40",
+      "focalLength": 28,
+      "iso": 200
+    }
   },
   {
     "id": "a-forest-meeting",
@@ -3002,7 +3952,14 @@
       "人物",
       "朋友",
       "日常"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 9,
+      "shutter": "1/100",
+      "focalLength": 50,
+      "iso": 320
+    }
   },
   {
     "id": "little-blue-shark",
@@ -3022,7 +3979,14 @@
       "旅遊",
       "水族館",
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 9,
+      "shutter": "1/125",
+      "focalLength": 37,
+      "iso": 25600
+    }
   },
   {
     "id": "camera-in-the-dark",
@@ -3048,7 +4012,14 @@
     "heroPosition": "68% 50%",
     "heroFull": true,
     "heroCaption": "upper",
-    "featured": 7
+    "featured": 7,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/250",
+      "focalLength": 105,
+      "iso": 25600
+    }
   },
   {
     "id": "tiny-guitarist",
@@ -3069,7 +4040,14 @@
       "動漫展",
       "模型",
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/320",
+      "focalLength": 52,
+      "iso": 160
+    }
   },
   {
     "id": "night-entrance",
@@ -3093,7 +4071,14 @@
       "旅遊",
       "建築",
       "日常"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/125",
+      "focalLength": 57,
+      "iso": 4000
+    }
   },
   {
     "id": "opening-number",
@@ -3114,7 +4099,14 @@
       "舞台"
     ],
     "stack": "set-opening-number",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4.5,
+      "shutter": "1/160",
+      "focalLength": 29,
+      "iso": 20000
+    }
   },
   {
     "id": "under-the-pine",
@@ -3134,7 +4126,14 @@
       "花草"
     ],
     "stack": "set-under-the-pine",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/60",
+      "focalLength": 105,
+      "iso": 100
+    }
   },
   {
     "id": "the-next-line",
@@ -3154,7 +4153,14 @@
       "音樂",
       "舞台",
       "演唱"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/160",
+      "focalLength": 105,
+      "iso": 20000
+    }
   },
   {
     "id": "tea-break",
@@ -3175,7 +4181,12 @@
       "朋友"
     ],
     "stack": "set-tea-break",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/125",
+      "iso": 1600
+    }
   },
   {
     "id": "split-in-two",
@@ -3196,7 +4207,14 @@
       "人物"
     ],
     "stack": "set-this-way-please",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/200",
+      "focalLength": 52,
+      "iso": 10000
+    }
   },
   {
     "id": "meteors-3051",
@@ -3219,7 +4237,14 @@
       "星空"
     ],
     "stack": "set-meteors-3052",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4,
+      "shutter": "10",
+      "focalLength": 24,
+      "iso": 3200
+    }
   },
   {
     "id": "a-line-in-the-sky",
@@ -3237,7 +4262,14 @@
     "tags": [
       "風景",
       "城市"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/500",
+      "focalLength": 105,
+      "iso": 100
+    }
   },
   {
     "id": "behind-the-camera",
@@ -3255,7 +4287,14 @@
     "tags": [
       "人物",
       "朋友"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/80",
+      "focalLength": 105,
+      "iso": 3200
+    }
   },
   {
     "id": "otter-postcard",
@@ -3275,7 +4314,14 @@
       "海岸",
       "旅遊",
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5,
+      "shutter": "1/60",
+      "focalLength": 48,
+      "iso": 500
+    }
   },
   {
     "id": "ice-blue-armor",
@@ -3294,7 +4340,14 @@
       "動漫展",
       "模型",
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/200",
+      "focalLength": 70,
+      "iso": 800
+    }
   },
   {
     "id": "neon-tea-house",
@@ -3318,7 +4371,14 @@
       "旅遊",
       "建築",
       "日常"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/160",
+      "focalLength": 76,
+      "iso": 2500
+    }
   },
   {
     "id": "listening",
@@ -3336,7 +4396,14 @@
     "tags": [
       "人物",
       "朋友"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/40",
+      "focalLength": 80,
+      "iso": 4000
+    }
   },
   {
     "id": "coral-garden",
@@ -3356,7 +4423,14 @@
       "旅遊",
       "水族館",
       "動物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5,
+      "shutter": "1/50",
+      "focalLength": 42,
+      "iso": 250
+    }
   },
   {
     "id": "beckoning",
@@ -3377,7 +4451,14 @@
       "靜物"
     ],
     "stack": "set-beckoning",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/100",
+      "focalLength": 60,
+      "iso": 2500
+    }
   },
   {
     "id": "at-the-desk",
@@ -3394,7 +4475,14 @@
     ],
     "tags": [
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 9,
+      "shutter": "1/100",
+      "focalLength": 60,
+      "iso": 2000
+    }
   },
   {
     "id": "souvenir-street",
@@ -3413,7 +4501,14 @@
       "城市",
       "旅遊",
       "日常"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/160",
+      "focalLength": 105,
+      "iso": 800
+    }
   },
   {
     "id": "on-the-curve",
@@ -3436,7 +4531,14 @@
       "旅遊"
     ],
     "stack": "set-a-spiral-overhead",
-    "frame": 3
+    "frame": 3,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4,
+      "shutter": "1/80",
+      "focalLength": 24,
+      "iso": 1600
+    }
   },
   {
     "id": "on-patrol",
@@ -3455,7 +4557,12 @@
       "動漫展",
       "模型",
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/80",
+      "iso": 800
+    }
   },
   {
     "id": "on-the-steps",
@@ -3477,7 +4584,14 @@
       "旅遊",
       "朋友",
       "日常"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/250",
+      "focalLength": 90,
+      "iso": 3200
+    }
   },
   {
     "id": "a-corner-of-glass",
@@ -3496,7 +4610,14 @@
       "風景",
       "城市",
       "建築"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 16,
+      "shutter": "1/1000",
+      "focalLength": 97,
+      "iso": 6400
+    }
   },
   {
     "id": "under-a-golden-ceiling",
@@ -3516,7 +4637,14 @@
       "朋友"
     ],
     "stack": "a371fb4e-4622-463a-923c-700ff4a22c33",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "iPhone 15 Plus",
+      "aperture": 1.6,
+      "shutter": "1/59",
+      "focalLength": 24,
+      "iso": 402
+    }
   },
   {
     "id": "light-in-a-jar",
@@ -3534,7 +4662,14 @@
     "tags": [
       "夜景",
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/640",
+      "focalLength": 88,
+      "iso": 25600
+    }
   },
   {
     "id": "four-drinks",
@@ -3553,7 +4688,14 @@
       "人物",
       "朋友",
       "日常"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5,
+      "shutter": "1/200",
+      "focalLength": 48,
+      "iso": 3200
+    }
   },
   {
     "id": "a-window-to-the-sea",
@@ -3575,7 +4717,14 @@
       "旅遊"
     ],
     "stack": "set-facing-the-tide",
-    "frame": 3
+    "frame": 3,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 8,
+      "shutter": "1/125",
+      "focalLength": 76,
+      "iso": 200
+    }
   },
   {
     "id": "violet-spell",
@@ -3596,7 +4745,12 @@
       "人物"
     ],
     "stack": "set-violet-spell",
-    "frame": 3
+    "frame": 3,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/60",
+      "iso": 2000
+    }
   },
   {
     "id": "screen-light",
@@ -3616,7 +4770,14 @@
       "朋友"
     ],
     "stack": "set-screen-light",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5,
+      "shutter": "1/20",
+      "focalLength": 46,
+      "iso": 2500
+    }
   },
   {
     "id": "through-blue-glass",
@@ -3636,7 +4797,14 @@
       "旅遊",
       "水族館",
       "日常"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5,
+      "shutter": "1/50",
+      "focalLength": 24,
+      "iso": 1250
+    }
   },
   {
     "id": "striped-facade",
@@ -3658,7 +4826,14 @@
       "城市",
       "旅遊",
       "建築"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5,
+      "shutter": "1/125",
+      "focalLength": 42,
+      "iso": 200
+    }
   },
   {
     "id": "onstage-together",
@@ -3680,7 +4855,14 @@
       "人物"
     ],
     "stack": "set-silk-and-a-round-fan",
-    "frame": 5
+    "frame": 5,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/320",
+      "focalLength": 105,
+      "iso": 2500
+    }
   },
   {
     "id": "shoulder-to-shoulder",
@@ -3702,7 +4884,14 @@
       "朋友"
     ],
     "stack": "set-meeting-eyes",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/25",
+      "focalLength": 54,
+      "iso": 25600
+    }
   },
   {
     "id": "above-the-street",
@@ -3721,7 +4910,14 @@
       "風景",
       "城市",
       "建築"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 9,
+      "shutter": "1/2500",
+      "focalLength": 105,
+      "iso": 2000
+    }
   },
   {
     "id": "coat-on-display",
@@ -3741,7 +4937,14 @@
       "香港",
       "旅遊",
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4,
+      "shutter": "1/60",
+      "focalLength": 26,
+      "iso": 640
+    }
   },
   {
     "id": "palm-avenue",
@@ -3760,7 +4963,14 @@
       "人物",
       "海岸",
       "旅遊"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/320",
+      "focalLength": 85,
+      "iso": 100
+    }
   },
   {
     "id": "outside-the-lodge",
@@ -3779,7 +4989,14 @@
       "人物",
       "朋友",
       "日常"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 10,
+      "shutter": "1/200",
+      "focalLength": 28,
+      "iso": 2000
+    }
   },
   {
     "id": "cat-ears",
@@ -3800,7 +5017,14 @@
       "人物"
     ],
     "stack": "set-cat-ears",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/250",
+      "focalLength": 95,
+      "iso": 2500
+    }
   },
   {
     "id": "meteors-3029",
@@ -3824,7 +5048,14 @@
       "城市"
     ],
     "stack": "set-meteors-3029",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4,
+      "shutter": "10",
+      "focalLength": 24,
+      "iso": 3200
+    }
   },
   {
     "id": "clownfish-in-formation",
@@ -3846,7 +5077,14 @@
       "動物"
     ],
     "stack": "set-clownfish-in-formation",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/50",
+      "focalLength": 65,
+      "iso": 250
+    }
   },
   {
     "id": "golden-skin",
@@ -3867,7 +5105,14 @@
       "旅遊",
       "美食",
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/100",
+      "focalLength": 50,
+      "iso": 3200
+    }
   },
   {
     "id": "in-the-glass",
@@ -3887,7 +5132,14 @@
       "旅遊",
       "日常"
     ],
-    "highlight": 22
+    "highlight": 22,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/60",
+      "focalLength": 70,
+      "iso": 1600
+    }
   },
   {
     "id": "a-raised-palm",
@@ -3906,7 +5158,12 @@
       "動漫展",
       "扮裝",
       "人物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/80",
+      "iso": 1250
+    }
   },
   {
     "id": "across-the-lawn",
@@ -3925,7 +5182,14 @@
     "tags": [
       "風景",
       "建築"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 16,
+      "shutter": "1/1000",
+      "focalLength": 24,
+      "iso": 6400
+    }
   },
   {
     "id": "at-dusk",
@@ -3948,7 +5212,14 @@
       "旅遊"
     ],
     "stack": "set-under-a-pink-sky",
-    "frame": 3
+    "frame": 3,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 8,
+      "shutter": "1/80",
+      "focalLength": 105,
+      "iso": 200
+    }
   },
   {
     "id": "a-curious-look",
@@ -3970,7 +5241,14 @@
       "動物"
     ],
     "stack": "set-a-curious-look",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 9,
+      "shutter": "1/125",
+      "focalLength": 88,
+      "iso": 320
+    }
   },
   {
     "id": "chicken-in-chili-oil",
@@ -3991,7 +5269,14 @@
       "旅遊",
       "美食",
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4.5,
+      "shutter": "1/100",
+      "focalLength": 35,
+      "iso": 400
+    }
   },
   {
     "id": "roses-in-the-sun",
@@ -4009,7 +5294,14 @@
     "tags": [
       "風景",
       "花草"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4.5,
+      "shutter": "1/160",
+      "focalLength": 33,
+      "iso": 125
+    }
   },
   {
     "id": "elfin-gesture",
@@ -4030,7 +5322,12 @@
       "人物"
     ],
     "stack": "set-elfin-gesture",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/200",
+      "iso": 2500
+    }
   },
   {
     "id": "at-the-sideline",
@@ -4051,7 +5348,14 @@
       "體育"
     ],
     "stack": "set-by-the-stands",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/500",
+      "focalLength": 42,
+      "iso": 12800
+    }
   },
   {
     "id": "last-light-on-glass",
@@ -4073,7 +5377,14 @@
       "旅遊"
     ],
     "stack": "set-last-light-on-glass",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/15",
+      "focalLength": 65,
+      "iso": 200
+    }
   },
   {
     "id": "two-prints-and-a-lamp",
@@ -4093,7 +5404,14 @@
       "城市",
       "日常",
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/800",
+      "focalLength": 54,
+      "iso": 800
+    }
   },
   {
     "id": "roast-platter",
@@ -4114,7 +5432,14 @@
       "旅遊",
       "美食",
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4.5,
+      "shutter": "1/60",
+      "focalLength": 30,
+      "iso": 1000
+    }
   },
   {
     "id": "verticals",
@@ -4133,7 +5458,14 @@
       "風景",
       "城市",
       "建築"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 9,
+      "shutter": "1/80",
+      "focalLength": 105,
+      "iso": 250
+    }
   },
   {
     "id": "three-in-miniature",
@@ -4152,7 +5484,14 @@
       "動漫展",
       "模型",
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/320",
+      "focalLength": 76,
+      "iso": 1250
+    }
   },
   {
     "id": "chin-in-hand",
@@ -4171,7 +5510,14 @@
       "人物",
       "美食",
       "朋友"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/125",
+      "focalLength": 90,
+      "iso": 5000
+    }
   },
   {
     "id": "solo",
@@ -4193,7 +5539,14 @@
       "鋼琴"
     ],
     "stack": "set-solo",
-    "frame": 3
+    "frame": 3,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/125",
+      "focalLength": 105,
+      "iso": 2500
+    }
   },
   {
     "id": "rabbit-in-the-hall",
@@ -4212,7 +5565,14 @@
       "人物",
       "朋友",
       "日常"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4,
+      "shutter": "1/200",
+      "focalLength": 24,
+      "iso": 2500
+    }
   },
   {
     "id": "wok-fried-noodles",
@@ -4233,7 +5593,14 @@
       "旅遊",
       "美食",
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5,
+      "shutter": "1/100",
+      "focalLength": 50,
+      "iso": 500
+    }
   },
   {
     "id": "peace-sign",
@@ -4253,7 +5620,14 @@
       "朋友"
     ],
     "stack": "set-mid-story",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/60",
+      "focalLength": 54,
+      "iso": 5000
+    }
   },
   {
     "id": "woodland-falls",
@@ -4273,7 +5647,14 @@
       "花草"
     ],
     "stack": "set-over-the-rocks",
-    "frame": 3
+    "frame": 3,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 20,
+      "shutter": "0.3",
+      "focalLength": 28,
+      "iso": 100
+    }
   },
   {
     "id": "in-costume",
@@ -4292,7 +5673,14 @@
       "動漫展",
       "扮裝",
       "人物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/200",
+      "focalLength": 105,
+      "iso": 16000
+    }
   },
   {
     "id": "sunset-silhouette",
@@ -4316,7 +5704,14 @@
       "旅遊"
     ],
     "stack": "set-sunset-on-the-rocks",
-    "frame": 3
+    "frame": 3,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 8,
+      "shutter": "1/500",
+      "focalLength": 82,
+      "iso": 200
+    }
   },
   {
     "id": "pavilion-on-the-slope",
@@ -4340,7 +5735,14 @@
       "建築"
     ],
     "stack": "da879ea2-4bdf-4fcd-adae-592b94c85ac9",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/160",
+      "focalLength": 76,
+      "iso": 8000
+    }
   },
   {
     "id": "arcade",
@@ -4359,7 +5761,12 @@
     "tags": [
       "夜景",
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/160",
+      "iso": 1600
+    }
   },
   {
     "id": "silver-plate",
@@ -4378,7 +5785,12 @@
       "動漫展",
       "扮裝",
       "人物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/60",
+      "iso": 640
+    }
   },
   {
     "id": "twice-the-smile",
@@ -4396,7 +5808,14 @@
     "tags": [
       "人物",
       "朋友"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/125",
+      "focalLength": 85,
+      "iso": 5000
+    }
   },
   {
     "id": "a-patch-of-blue",
@@ -4416,7 +5835,14 @@
       "旅遊",
       "水族館",
       "動物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/80",
+      "focalLength": 105,
+      "iso": 320
+    }
   },
   {
     "id": "sheathing-the-sword",
@@ -4437,7 +5863,14 @@
       "人物"
     ],
     "stack": "set-drawn-blade",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5,
+      "shutter": "1/200",
+      "focalLength": 38,
+      "iso": 12800
+    }
   },
   {
     "id": "up-the-incline",
@@ -4460,7 +5893,14 @@
       "日常"
     ],
     "stack": "set-up-the-incline",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/250",
+      "focalLength": 105,
+      "iso": 2500
+    }
   },
   {
     "id": "on-the-ridgeline",
@@ -4481,7 +5921,14 @@
       "海岸",
       "旅遊",
       "人物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/160",
+      "focalLength": 105,
+      "iso": 100
+    }
   },
   {
     "id": "coffee-corner",
@@ -4500,7 +5947,12 @@
     "tags": [
       "美食",
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/160",
+      "iso": 4000
+    }
   },
   {
     "id": "a-little-light",
@@ -4518,7 +5970,14 @@
     "tags": [
       "人物",
       "夜景"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/400",
+      "focalLength": 40,
+      "iso": 25600
+    }
   },
   {
     "id": "over-the-high-collar",
@@ -4539,7 +5998,12 @@
       "人物"
     ],
     "stack": "set-adjusting-the-collar",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/60",
+      "iso": 1000
+    }
   },
   {
     "id": "painted-cowboy",
@@ -4558,7 +6022,14 @@
       "城市",
       "旅遊",
       "日常"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/25",
+      "focalLength": 40,
+      "iso": 100
+    }
   },
   {
     "id": "on-deck",
@@ -4580,7 +6051,14 @@
       "旅遊"
     ],
     "stack": "set-on-deck",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/200",
+      "focalLength": 82,
+      "iso": 400
+    }
   },
   {
     "id": "the-approaching-tram",
@@ -4603,7 +6081,14 @@
       "旅遊"
     ],
     "stack": "set-up-the-incline",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 8,
+      "shutter": "1/250",
+      "focalLength": 105,
+      "iso": 2500
+    }
   },
   {
     "id": "a-perch-above",
@@ -4622,7 +6107,12 @@
       "靜物"
     ],
     "stack": "dc5ac892-4213-41d0-ba55-03ad867b3750",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/160",
+      "iso": 400
+    }
   },
   {
     "id": "between-innings",
@@ -4642,7 +6132,14 @@
       "朋友",
       "體育",
       "日常"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5,
+      "shutter": "1/800",
+      "focalLength": 44,
+      "iso": 12800
+    }
   },
   {
     "id": "violet-stage-lights",
@@ -4663,7 +6160,12 @@
       "人物"
     ],
     "stack": "set-violet-spell",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/60",
+      "iso": 2000
+    }
   },
   {
     "id": "steam",
@@ -4683,7 +6185,14 @@
       "靜物"
     ],
     "stack": "set-flare",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/250",
+      "focalLength": 68,
+      "iso": 5000
+    }
   },
   {
     "id": "waiting-under-streetlights",
@@ -4703,7 +6212,14 @@
       "人物",
       "夜景",
       "城市"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/2",
+      "focalLength": 24,
+      "iso": 100
+    }
   },
   {
     "id": "harbour-haze",
@@ -4727,7 +6243,14 @@
       "旅遊"
     ],
     "stack": "set-victoria-harbour",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/160",
+      "focalLength": 60,
+      "iso": 100
+    }
   },
   {
     "id": "red-and-blue",
@@ -4748,7 +6271,12 @@
       "人物"
     ],
     "stack": "set-red-and-blue",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/60",
+      "iso": 500
+    }
   },
   {
     "id": "mountain-trio",
@@ -4768,7 +6296,14 @@
       "人物",
       "朋友",
       "日常"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/200",
+      "focalLength": 60,
+      "iso": 125
+    }
   },
   {
     "id": "breaking-the-surface",
@@ -4789,7 +6324,14 @@
       "旅遊"
     ],
     "stack": "set-diverging-wakes",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 9,
+      "shutter": "1/320",
+      "focalLength": 102,
+      "iso": 100
+    }
   },
   {
     "id": "framed-in-gold",
@@ -4809,7 +6351,14 @@
       "模型",
       "靜物",
       "插畫"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/320",
+      "focalLength": 54,
+      "iso": 1000
+    }
   },
   {
     "id": "white-houses",
@@ -4831,7 +6380,14 @@
       "建築"
     ],
     "stack": "2e43cb88-8df6-4ece-931c-0eb070b32918",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 8,
+      "shutter": "1/80",
+      "focalLength": 105,
+      "iso": 200
+    }
   },
   {
     "id": "flare",
@@ -4852,7 +6408,14 @@
     ],
     "stack": "set-flare",
     "frame": 1,
-    "highlight": 12
+    "highlight": 12,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/250",
+      "focalLength": 35,
+      "iso": 5000
+    }
   },
   {
     "id": "firework-red",
@@ -4873,7 +6436,14 @@
       "旅遊"
     ],
     "stack": "set-firework-red",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/160",
+      "focalLength": 73,
+      "iso": 5000
+    }
   },
   {
     "id": "dark-and-light",
@@ -4894,7 +6464,12 @@
       "人物"
     ],
     "stack": "set-red-and-blue",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/80",
+      "iso": 320
+    }
   },
   {
     "id": "meteors-3116",
@@ -4914,7 +6489,14 @@
       "風景",
       "夜景",
       "星空"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4,
+      "shutter": "15",
+      "focalLength": 24,
+      "iso": 3200
+    }
   },
   {
     "id": "submerged-woods",
@@ -4934,7 +6516,14 @@
       "旅遊",
       "水族館",
       "動物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/80",
+      "focalLength": 105,
+      "iso": 4000
+    }
   },
   {
     "id": "hands-in-his-hair",
@@ -4954,7 +6543,14 @@
       "夜景"
     ],
     "stack": "set-hands-in-his-hair",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/40",
+      "focalLength": 80,
+      "iso": 25600
+    }
   },
   {
     "id": "city-traffic",
@@ -4977,7 +6573,14 @@
       "日常"
     ],
     "stack": "f1498d4d-2749-4db1-adbe-551ec7278b05",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/320",
+      "focalLength": 105,
+      "iso": 800
+    }
   },
   {
     "id": "wing-joints",
@@ -4998,7 +6601,14 @@
       "靜物"
     ],
     "stack": "set-taking-flight",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 9,
+      "shutter": "1/160",
+      "focalLength": 76,
+      "iso": 3200
+    }
   },
   {
     "id": "on-the-books",
@@ -5017,7 +6627,12 @@
       "靜物"
     ],
     "heroPosition": "50% 55%",
-    "highlight": 11
+    "highlight": 11,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/160",
+      "iso": 800
+    }
   },
   {
     "id": "under-the-neon-sign",
@@ -5037,7 +6652,14 @@
       "人物",
       "城市",
       "朋友"
-    ]
+    ],
+    "capture": {
+      "camera": "iPhone 15 Plus",
+      "aperture": 1.6,
+      "shutter": "1/85",
+      "focalLength": 48,
+      "iso": 45
+    }
   },
   {
     "id": "the-garden-crossing",
@@ -5058,7 +6680,14 @@
       "建築"
     ],
     "stack": "set-willow-garden",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/40",
+      "focalLength": 24,
+      "iso": 100
+    }
   },
   {
     "id": "clam-pasta",
@@ -5076,7 +6705,14 @@
     "tags": [
       "美食",
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 8,
+      "shutter": "1/30",
+      "focalLength": 102,
+      "iso": 320
+    }
   },
   {
     "id": "at-the-crossing",
@@ -5097,7 +6733,14 @@
       "城市",
       "旅遊",
       "日常"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 8,
+      "shutter": "1/250",
+      "focalLength": 105,
+      "iso": 2000
+    }
   },
   {
     "id": "a-ballpark-portrait",
@@ -5116,7 +6759,14 @@
       "人物",
       "朋友",
       "體育"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5,
+      "shutter": "1/500",
+      "focalLength": 35,
+      "iso": 8000
+    }
   },
   {
     "id": "folding-fans",
@@ -5137,7 +6787,12 @@
       "人物"
     ],
     "stack": "set-two-behind-a-fan",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/60",
+      "iso": 200
+    }
   },
   {
     "id": "free-floating",
@@ -5157,7 +6812,14 @@
       "旅遊",
       "水族館",
       "動物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/80",
+      "focalLength": 54,
+      "iso": 320
+    }
   },
   {
     "id": "a-shared-joke",
@@ -5178,7 +6840,14 @@
       "日常"
     ],
     "stack": "set-a-shared-joke",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/160",
+      "focalLength": 94,
+      "iso": 3200
+    }
   },
   {
     "id": "dressed-in-black",
@@ -5197,7 +6866,12 @@
       "動漫展",
       "扮裝",
       "人物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/80",
+      "iso": 800
+    }
   },
   {
     "id": "pink-horizon",
@@ -5219,7 +6893,14 @@
       "旅遊"
     ],
     "stack": "set-pink-horizon",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/125",
+      "focalLength": 50,
+      "iso": 320
+    }
   },
   {
     "id": "streaks-of-pink",
@@ -5241,7 +6922,14 @@
       "旅遊"
     ],
     "stack": "set-last-light-on-glass",
-    "frame": 3
+    "frame": 3,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/100",
+      "focalLength": 24,
+      "iso": 200
+    }
   },
   {
     "id": "long-shadows",
@@ -5266,7 +6954,14 @@
     ],
     "heroPosition": "33% 80%",
     "heroCaption": "upper-light",
-    "featured": 5
+    "featured": 5,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/800",
+      "focalLength": 105,
+      "iso": 500
+    }
   },
   {
     "id": "a-shelf-of-characters",
@@ -5289,7 +6984,14 @@
       "靜物"
     ],
     "stack": "set-a-shelf-of-characters",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/100",
+      "focalLength": 46,
+      "iso": 1000
+    }
   },
   {
     "id": "a-cup-in-hand",
@@ -5309,7 +7011,12 @@
       "朋友"
     ],
     "stack": "set-tea-break",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/125",
+      "iso": 1600
+    }
   },
   {
     "id": "meteors-3063",
@@ -5330,7 +7037,14 @@
       "星空"
     ],
     "stack": "set-meteors-3063",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4,
+      "shutter": "15",
+      "focalLength": 24,
+      "iso": 6400
+    }
   },
   {
     "id": "layers-of-hills",
@@ -5353,7 +7067,14 @@
       "朋友"
     ],
     "stack": "set-a-seat-in-the-hills",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/320",
+      "focalLength": 57,
+      "iso": 125
+    }
   },
   {
     "id": "night-walk",
@@ -5373,7 +7094,14 @@
       "夜景",
       "城市",
       "日常"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/250",
+      "focalLength": 85,
+      "iso": 20000
+    }
   },
   {
     "id": "red-inscription",
@@ -5391,7 +7119,12 @@
     "tags": [
       "動漫展",
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/60",
+      "iso": 400
+    }
   },
   {
     "id": "between-the-trees",
@@ -5409,7 +7142,14 @@
     "tags": [
       "風景",
       "花草"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/1000",
+      "focalLength": 105,
+      "iso": 3200
+    }
   },
   {
     "id": "red-steps",
@@ -5429,7 +7169,14 @@
       "朋友"
     ],
     "stack": "set-red-steps",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/160",
+      "focalLength": 57,
+      "iso": 160
+    }
   },
   {
     "id": "front-window",
@@ -5450,7 +7197,14 @@
       "城市",
       "旅遊",
       "日常"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 8,
+      "shutter": "1/250",
+      "focalLength": 105,
+      "iso": 4000
+    }
   },
   {
     "id": "close-quarters",
@@ -5471,7 +7225,14 @@
       "靜物"
     ],
     "stack": "set-close-quarters",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/160",
+      "focalLength": 70,
+      "iso": 8000
+    }
   },
   {
     "id": "glazed-clay",
@@ -5488,7 +7249,12 @@
     ],
     "tags": [
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/160",
+      "iso": 1250
+    }
   },
   {
     "id": "a-smile-by-the-window",
@@ -5506,7 +7272,14 @@
     "tags": [
       "人物",
       "朋友"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/125",
+      "focalLength": 50,
+      "iso": 2500
+    }
   },
   {
     "id": "before-we-go",
@@ -5528,7 +7301,14 @@
       "日常"
     ],
     "stack": "set-before-we-go",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/640",
+      "focalLength": 50,
+      "iso": 25600
+    }
   },
   {
     "id": "electric",
@@ -5550,7 +7330,14 @@
       "吉他"
     ],
     "stack": "set-down-the-neck",
-    "frame": 3
+    "frame": 3,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/60",
+      "focalLength": 105,
+      "iso": 6400
+    }
   },
   {
     "id": "small-figures-in-color",
@@ -5571,7 +7358,12 @@
       "插畫"
     ],
     "stack": "6ae4ea15-6ad3-47af-9cec-55bfcdca9dc5",
-    "frame": 4
+    "frame": 4,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/80",
+      "iso": 320
+    }
   },
   {
     "id": "on-the-sand",
@@ -5591,7 +7383,14 @@
       "旅遊",
       "水族館",
       "動物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4,
+      "shutter": "1/80",
+      "focalLength": 24,
+      "iso": 400
+    }
   },
   {
     "id": "dinner-at-home",
@@ -5610,7 +7409,12 @@
       "人物",
       "朋友",
       "日常"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/60",
+      "iso": 2000
+    }
   },
   {
     "id": "white-arches",
@@ -5630,7 +7434,14 @@
       "城市",
       "旅遊",
       "建築"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/160",
+      "focalLength": 80,
+      "iso": 250
+    }
   },
   {
     "id": "wings-by-lamplight",
@@ -5651,7 +7462,12 @@
       "靜物"
     ],
     "stack": "set-taking-flight",
-    "frame": 3
+    "frame": 3,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/3200",
+      "iso": 6400
+    }
   },
   {
     "id": "porch-light",
@@ -5671,7 +7487,14 @@
       "夜景"
     ],
     "stack": "set-at-the-landing",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/50",
+      "focalLength": 105,
+      "iso": 3200
+    }
   },
   {
     "id": "before-closing",
@@ -5691,7 +7514,14 @@
       "日常"
     ],
     "stack": "set-after-dark-at-the-bar",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/40",
+      "focalLength": 27,
+      "iso": 6400
+    }
   },
   {
     "id": "a-downward-glance",
@@ -5712,7 +7542,12 @@
       "人物"
     ],
     "stack": "set-silk-and-a-round-fan",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/80",
+      "iso": 500
+    }
   },
   {
     "id": "around-the-table",
@@ -5733,7 +7568,14 @@
       "日常"
     ],
     "stack": "set-a-shared-joke",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/160",
+      "focalLength": 76,
+      "iso": 3200
+    }
   },
   {
     "id": "holiday-ride",
@@ -5751,7 +7593,14 @@
     "tags": [
       "人物",
       "朋友"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 9,
+      "shutter": "1/160",
+      "focalLength": 70,
+      "iso": 640
+    }
   },
   {
     "id": "neon-wall",
@@ -5774,7 +7623,14 @@
       "城市",
       "旅遊",
       "日常"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4.5,
+      "shutter": "1/80",
+      "focalLength": 35,
+      "iso": 100
+    }
   },
   {
     "id": "across-the-tank",
@@ -5795,7 +7651,14 @@
       "水族館"
     ],
     "stack": "cdea064e-b457-4127-8ef0-9714fe27372b",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5,
+      "shutter": "1/60",
+      "focalLength": 35,
+      "iso": 2000
+    }
   },
   {
     "id": "in-miniature",
@@ -5814,7 +7677,14 @@
       "動漫展",
       "模型",
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/125",
+      "focalLength": 63,
+      "iso": 1000
+    }
   },
   {
     "id": "after-dark-at-the-bar",
@@ -5834,7 +7704,14 @@
       "日常"
     ],
     "stack": "set-after-dark-at-the-bar",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/40",
+      "focalLength": 37,
+      "iso": 8000
+    }
   },
   {
     "id": "seaside-shades",
@@ -5855,7 +7732,14 @@
       "旅遊"
     ],
     "stack": "set-seaside-shades",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/200",
+      "focalLength": 70,
+      "iso": 100
+    }
   },
   {
     "id": "closing-time",
@@ -5875,7 +7759,14 @@
       "動漫展",
       "模型",
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/20",
+      "focalLength": 57,
+      "iso": 640
+    }
   },
   {
     "id": "beneath-the-wave",
@@ -5897,7 +7788,14 @@
       "日常"
     ],
     "stack": "set-under-the-waves",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/800",
+      "focalLength": 60,
+      "iso": 16000
+    }
   },
   {
     "id": "elven-ears",
@@ -5918,7 +7816,12 @@
       "人物"
     ],
     "stack": "set-blue-satin",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/60",
+      "iso": 500
+    }
   },
   {
     "id": "on-the-steps-together",
@@ -5939,7 +7842,14 @@
       "香港",
       "旅遊",
       "朋友"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5,
+      "shutter": "1/125",
+      "focalLength": 50,
+      "iso": 400
+    }
   },
   {
     "id": "on-the-sketch-wall",
@@ -5960,7 +7870,12 @@
       "插畫"
     ],
     "stack": "6ae4ea15-6ad3-47af-9cec-55bfcdca9dc5",
-    "frame": 3
+    "frame": 3,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/80",
+      "iso": 1000
+    }
   },
   {
     "id": "one-red-light",
@@ -5983,7 +7898,14 @@
       "剪影",
       "星空",
       "朋友"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4,
+      "shutter": "15",
+      "focalLength": 24,
+      "iso": 6400
+    }
   },
   {
     "id": "by-the-backstop",
@@ -6004,7 +7926,14 @@
       "體育"
     ],
     "stack": "set-a-good-laugh",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5,
+      "shutter": "1/500",
+      "focalLength": 32,
+      "iso": 2500
+    }
   },
   {
     "id": "mask-on-a-chair",
@@ -6027,7 +7956,14 @@
       "靜物"
     ],
     "stack": "set-mask-on-a-chair",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/250",
+      "focalLength": 92,
+      "iso": 1600
+    }
   },
   {
     "id": "three-under-the-stars",
@@ -6052,7 +7988,14 @@
       "朋友"
     ],
     "stack": "set-meteors-3029",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4,
+      "shutter": "10",
+      "focalLength": 24,
+      "iso": 3200
+    }
   },
   {
     "id": "in-focus",
@@ -6070,7 +8013,14 @@
     "tags": [
       "人物",
       "朋友"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/80",
+      "focalLength": 90,
+      "iso": 5000
+    }
   },
   {
     "id": "silk-and-a-round-fan",
@@ -6091,7 +8041,12 @@
       "人物"
     ],
     "stack": "set-silk-and-a-round-fan",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/80",
+      "iso": 500
+    }
   },
   {
     "id": "fox-mask",
@@ -6110,7 +8065,14 @@
       "動漫展",
       "模型",
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/320",
+      "focalLength": 63,
+      "iso": 800
+    }
   },
   {
     "id": "red-cap-at-night",
@@ -6132,7 +8094,14 @@
       "朋友"
     ],
     "stack": "set-red-cap-at-night",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/25",
+      "focalLength": 46,
+      "iso": 16000
+    }
   },
   {
     "id": "the-wizard-hat",
@@ -6153,7 +8122,12 @@
       "人物"
     ],
     "stack": "set-violet-spell",
-    "frame": 5
+    "frame": 5,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/60",
+      "iso": 1000
+    }
   },
   {
     "id": "first-blossoms",
@@ -6172,7 +8146,14 @@
       "城市",
       "花草",
       "日常"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5,
+      "shutter": "1/800",
+      "focalLength": 50,
+      "iso": 800
+    }
   },
   {
     "id": "camera-in-the-mirror",
@@ -6191,7 +8172,14 @@
     "tags": [
       "人物",
       "夜景"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5,
+      "shutter": "1/60",
+      "focalLength": 50,
+      "iso": 25600
+    }
   },
   {
     "id": "little-elf",
@@ -6212,7 +8200,12 @@
       "人物"
     ],
     "stack": "set-elfin-gesture",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/200",
+      "iso": 2500
+    }
   },
   {
     "id": "a-spot-of-blue",
@@ -6232,7 +8225,14 @@
       "旅遊",
       "水族館",
       "動物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/80",
+      "focalLength": 105,
+      "iso": 2000
+    }
   },
   {
     "id": "high-above-town",
@@ -6256,7 +8256,14 @@
       "朋友"
     ],
     "stack": "10624e52-75ad-402b-b87a-8a3ecdc7c3a0",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/320",
+      "focalLength": 105,
+      "iso": 1600
+    }
   },
   {
     "id": "out-to-sea-36c3c",
@@ -6277,7 +8284,14 @@
       "旅遊"
     ],
     "stack": "set-coastal-pause",
-    "frame": 3
+    "frame": 3,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/640",
+      "focalLength": 46,
+      "iso": 100
+    }
   },
   {
     "id": "daruma",
@@ -6294,7 +8308,14 @@
     ],
     "tags": [
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/250",
+      "focalLength": 68,
+      "iso": 4000
+    }
   },
   {
     "id": "a-toast",
@@ -6318,7 +8339,14 @@
     "frame": 3,
     "aliases": [
       "heres-to-you"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/60",
+      "focalLength": 70,
+      "iso": 6400
+    }
   },
   {
     "id": "among-the-pines",
@@ -6338,7 +8366,14 @@
       "人物",
       "朋友",
       "日常"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 9,
+      "shutter": "1/160",
+      "focalLength": 24,
+      "iso": 400
+    }
   },
   {
     "id": "coastal-grasses",
@@ -6357,7 +8392,14 @@
       "人物",
       "海岸",
       "旅遊"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 11,
+      "shutter": "1/125",
+      "focalLength": 76,
+      "iso": 100
+    }
   },
   {
     "id": "beyond-the-pose",
@@ -6378,7 +8420,14 @@
       "香港",
       "旅遊",
       "朋友"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/125",
+      "focalLength": 52,
+      "iso": 3200
+    }
   },
   {
     "id": "five-together",
@@ -6399,7 +8448,14 @@
       "夜景",
       "朋友",
       "日常"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/25",
+      "focalLength": 46,
+      "iso": 12800
+    }
   },
   {
     "id": "shading-his-eyes",
@@ -6420,7 +8476,14 @@
       "旅遊"
     ],
     "stack": "set-coastal-pause",
-    "frame": 4
+    "frame": 4,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/640",
+      "focalLength": 46,
+      "iso": 100
+    }
   },
   {
     "id": "deck-chairs",
@@ -6441,7 +8504,14 @@
       "旅遊"
     ],
     "stack": "set-on-deck",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/200",
+      "focalLength": 68,
+      "iso": 250
+    }
   },
   {
     "id": "meteors-3090",
@@ -6460,7 +8530,14 @@
       "風景",
       "夜景",
       "星空"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4,
+      "shutter": "15",
+      "focalLength": 24,
+      "iso": 3200
+    }
   },
   {
     "id": "pointing-from-the-cave",
@@ -6484,7 +8561,14 @@
       "旅遊"
     ],
     "stack": "set-facing-the-tide",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 8,
+      "shutter": "1/80",
+      "focalLength": 105,
+      "iso": 200
+    }
   },
   {
     "id": "ring-of-light",
@@ -6505,7 +8589,14 @@
       "剪影"
     ],
     "stack": "set-camera-in-the-dark",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/250",
+      "focalLength": 105,
+      "iso": 25600
+    }
   },
   {
     "id": "under-a-streetlamp",
@@ -6527,7 +8618,14 @@
       "夜景",
       "剪影",
       "城市"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/80",
+      "focalLength": 99,
+      "iso": 6400
+    }
   },
   {
     "id": "last-blue",
@@ -6550,7 +8648,14 @@
       "旅遊"
     ],
     "stack": "set-pink-horizon",
-    "frame": 3
+    "frame": 3,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/125",
+      "focalLength": 60,
+      "iso": 320
+    }
   },
   {
     "id": "meeting-eyes",
@@ -6573,7 +8678,14 @@
     ],
     "stack": "set-meeting-eyes",
     "frame": 1,
-    "highlight": 18
+    "highlight": 18,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/20",
+      "focalLength": 70,
+      "iso": 25600
+    }
   },
   {
     "id": "in-full-voice",
@@ -6593,7 +8705,14 @@
       "音樂",
       "舞台",
       "演唱"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/200",
+      "focalLength": 105,
+      "iso": 20000
+    }
   },
   {
     "id": "a-gym-smile",
@@ -6612,7 +8731,14 @@
       "人物",
       "朋友",
       "體育"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/100",
+      "focalLength": 73,
+      "iso": 1600
+    }
   },
   {
     "id": "under-the-arbor",
@@ -6631,7 +8757,14 @@
       "人物",
       "城市",
       "旅遊"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/400",
+      "focalLength": 80,
+      "iso": 1000
+    }
   },
   {
     "id": "in-the-shade",
@@ -6649,7 +8782,14 @@
     "tags": [
       "日常",
       "人物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/1000",
+      "focalLength": 105,
+      "iso": 3200
+    }
   },
   {
     "id": "before-takeoff",
@@ -6667,7 +8807,14 @@
     "tags": [
       "人物",
       "城市"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4.5,
+      "shutter": "1/200",
+      "focalLength": 29,
+      "iso": 6400
+    }
   },
   {
     "id": "red-veil",
@@ -6688,7 +8835,12 @@
       "人物"
     ],
     "stack": "set-red-veil",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/60",
+      "iso": 320
+    }
   },
   {
     "id": "between-red-and-blue",
@@ -6708,7 +8860,14 @@
       "夜景"
     ],
     "stack": "set-blue-hour",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/40",
+      "focalLength": 70,
+      "iso": 25600
+    }
   },
   {
     "id": "camera-in-view",
@@ -6725,7 +8884,14 @@
     ],
     "tags": [
       "人物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/60",
+      "focalLength": 54,
+      "iso": 1000
+    }
   },
   {
     "id": "paper-lanterns",
@@ -6745,7 +8911,14 @@
       "城市",
       "日常",
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4,
+      "shutter": "1/250",
+      "focalLength": 27,
+      "iso": 640
+    }
   },
   {
     "id": "clasped-hands",
@@ -6765,7 +8938,14 @@
       "夜景"
     ],
     "stack": "set-hands-in-his-hair",
-    "frame": 4
+    "frame": 4,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/40",
+      "focalLength": 50,
+      "iso": 25600
+    }
   },
   {
     "id": "leaning-forward",
@@ -6783,7 +8963,14 @@
     "tags": [
       "人物",
       "夜景"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/40",
+      "focalLength": 44,
+      "iso": 16000
+    }
   },
   {
     "id": "beside-the-lake",
@@ -6801,7 +8988,14 @@
     "tags": [
       "花草",
       "日常"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/160",
+      "focalLength": 85,
+      "iso": 160
+    }
   },
   {
     "id": "three-above-the-lens",
@@ -6826,7 +9020,14 @@
       "朋友"
     ],
     "stack": "set-three-in-the-open",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4,
+      "shutter": "5",
+      "focalLength": 24,
+      "iso": 1600
+    }
   },
   {
     "id": "folded-arms-and-cat-ears",
@@ -6847,7 +9048,14 @@
       "人物"
     ],
     "stack": "set-cat-ears",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/250",
+      "focalLength": 85,
+      "iso": 2500
+    }
   },
   {
     "id": "in-profile-by-the-painting",
@@ -6867,7 +9075,12 @@
       "朋友"
     ],
     "stack": "set-in-the-wicker-chair",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/60",
+      "iso": 400
+    }
   },
   {
     "id": "a-smile-on-the-sofa",
@@ -6887,7 +9100,12 @@
       "朋友"
     ],
     "stack": "set-at-home",
-    "frame": 3
+    "frame": 3,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/60",
+      "iso": 200
+    }
   },
   {
     "id": "a-turn-of-the-collar",
@@ -6908,7 +9126,12 @@
       "人物"
     ],
     "stack": "set-adjusting-the-collar",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/80",
+      "iso": 1250
+    }
   },
   {
     "id": "an-elfs-wink",
@@ -6929,7 +9152,12 @@
       "人物"
     ],
     "stack": "set-blue-satin",
-    "frame": 4
+    "frame": 4,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/60",
+      "iso": 400
+    }
   },
   {
     "id": "staff-and-beams-of-light",
@@ -6950,7 +9178,12 @@
       "人物"
     ],
     "stack": "set-violet-spell",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/80",
+      "iso": 800
+    }
   },
   {
     "id": "a-smile-by-the-steps",
@@ -6970,7 +9203,14 @@
       "朋友"
     ],
     "stack": "set-red-steps",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/160",
+      "focalLength": 70,
+      "iso": 160
+    }
   },
   {
     "id": "treasures-on-the-seats",
@@ -6988,7 +9228,12 @@
     "tags": [
       "日常",
       "動漫展"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/60",
+      "iso": 500
+    }
   },
   {
     "id": "over-the-sunglasses",
@@ -7009,7 +9254,14 @@
       "旅遊"
     ],
     "stack": "set-seaside-shades",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/200",
+      "focalLength": 70,
+      "iso": 100
+    }
   },
   {
     "id": "behind-the-red-veil",
@@ -7030,7 +9282,12 @@
       "人物"
     ],
     "stack": "set-red-veil",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/80",
+      "iso": 500
+    }
   },
   {
     "id": "elf-in-a-pool-of-light",
@@ -7051,7 +9308,12 @@
       "人物"
     ],
     "stack": "set-elfin-gesture",
-    "frame": 3
+    "frame": 3,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/200",
+      "iso": 2500
+    }
   },
   {
     "id": "lucky-cats-in-a-row",
@@ -7072,7 +9334,14 @@
       "靜物"
     ],
     "stack": "set-beckoning",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/100",
+      "focalLength": 105,
+      "iso": 2500
+    }
   },
   {
     "id": "by-the-rail-at-dusk",
@@ -7094,7 +9363,14 @@
       "旅遊"
     ],
     "stack": "set-pink-horizon",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/125",
+      "focalLength": 35,
+      "iso": 320
+    }
   },
   {
     "id": "summer-behind-glass",
@@ -7115,7 +9391,14 @@
       "靜物"
     ],
     "stack": "set-summer-in-miniature",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4.5,
+      "shutter": "1/320",
+      "focalLength": 37,
+      "iso": 800
+    }
   },
   {
     "id": "adjusting-the-glasses",
@@ -7136,7 +9419,14 @@
       "人物"
     ],
     "stack": "set-this-way-please",
-    "frame": 3
+    "frame": 3,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5,
+      "shutter": "1/200",
+      "focalLength": 50,
+      "iso": 8000
+    }
   },
   {
     "id": "guard-in-gold",
@@ -7157,7 +9447,14 @@
       "人物"
     ],
     "stack": "set-drawn-blade",
-    "frame": 3
+    "frame": 3,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5,
+      "shutter": "1/200",
+      "focalLength": 50,
+      "iso": 25600
+    }
   },
   {
     "id": "lost-in-thought-by-the-rail",
@@ -7177,7 +9474,14 @@
       "夜景"
     ],
     "stack": "set-at-the-landing",
-    "frame": 3
+    "frame": 3,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/50",
+      "focalLength": 76,
+      "iso": 2500
+    }
   },
   {
     "id": "a-smile-by-the-backstop",
@@ -7198,7 +9502,14 @@
       "體育"
     ],
     "stack": "set-by-the-stands",
-    "frame": 4
+    "frame": 4,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/500",
+      "focalLength": 70,
+      "iso": 10000
+    }
   },
   {
     "id": "after-the-game",
@@ -7220,7 +9531,14 @@
       "日常"
     ],
     "stack": "set-before-we-go",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/640",
+      "focalLength": 63,
+      "iso": 25600
+    }
   },
   {
     "id": "red-cap-in-blue-light",
@@ -7240,7 +9558,14 @@
       "夜景"
     ],
     "stack": "set-red-cap-at-night",
-    "frame": 3
+    "frame": 3,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/25",
+      "focalLength": 73,
+      "iso": 12800
+    }
   },
   {
     "id": "a-seat-beneath-the-lights",
@@ -7262,7 +9587,14 @@
       "朋友"
     ],
     "stack": "set-red-cap-at-night",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/25",
+      "focalLength": 57,
+      "iso": 12800
+    }
   },
   {
     "id": "dusk-on-the-hood",
@@ -7284,7 +9616,14 @@
       "旅遊"
     ],
     "stack": "set-last-light-on-glass",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/80",
+      "focalLength": 35,
+      "iso": 200
+    }
   },
   {
     "id": "among-violet-reefs",
@@ -7306,7 +9645,14 @@
       "動物"
     ],
     "stack": "set-clownfish-in-formation",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/80",
+      "focalLength": 70,
+      "iso": 400
+    }
   },
   {
     "id": "through-the-fence",
@@ -7328,7 +9674,14 @@
       "動物"
     ],
     "stack": "set-a-curious-look",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 9,
+      "shutter": "1/125",
+      "focalLength": 88,
+      "iso": 125
+    }
   },
   {
     "id": "pages-in-lamplight",
@@ -7347,7 +9700,12 @@
       "靜物"
     ],
     "stack": "set-reading-light",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/160",
+      "iso": 250
+    }
   },
   {
     "id": "three-beneath-a-field-of-stars",
@@ -7370,7 +9728,14 @@
       "星空"
     ],
     "stack": "set-meteors-3029",
-    "frame": 3
+    "frame": 3,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4,
+      "shutter": "15",
+      "focalLength": 24,
+      "iso": 6400
+    }
   },
   {
     "id": "red-guitar-strap",
@@ -7392,7 +9757,14 @@
       "吉他"
     ],
     "stack": "set-down-the-neck",
-    "frame": 4
+    "frame": 4,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/60",
+      "focalLength": 105,
+      "iso": 6400
+    }
   },
   {
     "id": "flowers-in-yarn",
@@ -7415,7 +9787,14 @@
       "花草"
     ],
     "stack": "c1b9f77b-be89-4999-9a86-8bd31f6f6ead",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/125",
+      "focalLength": 54,
+      "iso": 1600
+    }
   },
   {
     "id": "framed-in-blue",
@@ -7437,7 +9816,14 @@
       "靜物"
     ],
     "stack": "set-the-blue-panel",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5,
+      "shutter": "1/60",
+      "focalLength": 40,
+      "iso": 25600
+    }
   },
   {
     "id": "red-suit-and-fireworks",
@@ -7458,7 +9844,14 @@
       "旅遊"
     ],
     "stack": "set-firework-red",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/160",
+      "focalLength": 68,
+      "iso": 5000
+    }
   },
   {
     "id": "the-clay-pot-arrives",
@@ -7480,7 +9873,14 @@
       "旅遊",
       "美食",
       "靜物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5,
+      "shutter": "1/100",
+      "focalLength": 44,
+      "iso": 1000
+    }
   },
   {
     "id": "joker-on-the-bench",
@@ -7503,7 +9903,14 @@
       "靜物"
     ],
     "stack": "set-mask-on-a-chair",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/200",
+      "focalLength": 85,
+      "iso": 1600
+    }
   },
   {
     "id": "white-in-the-shade",
@@ -7523,7 +9930,14 @@
       "日常"
     ],
     "stack": "set-a-garden-wedding",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/160",
+      "focalLength": 105,
+      "iso": 100
+    }
   },
   {
     "id": "sunlight-on-stone",
@@ -7543,7 +9957,14 @@
       "花草"
     ],
     "stack": "set-under-the-pine",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/100",
+      "focalLength": 105,
+      "iso": 100
+    }
   },
   {
     "id": "a-chick-in-amber-light",
@@ -7562,7 +9983,14 @@
       "靜物"
     ],
     "stack": "set-a-face-in-yarn",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 9,
+      "shutter": "1/100",
+      "focalLength": 50,
+      "iso": 1600
+    }
   },
   {
     "id": "beneath-the-wings",
@@ -7583,7 +10011,14 @@
       "靜物"
     ],
     "stack": "set-taking-flight",
-    "frame": 4
+    "frame": 4,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4,
+      "shutter": "1/160",
+      "focalLength": 24,
+      "iso": 3200
+    }
   },
   {
     "id": "six-wings",
@@ -7607,7 +10042,14 @@
     "frame": 5,
     "aliases": [
       "six-wings-wide"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5,
+      "shutter": "1/400",
+      "focalLength": 24,
+      "iso": 3200
+    }
   },
   {
     "id": "below-the-piano-lid",
@@ -7629,7 +10071,14 @@
       "鋼琴"
     ],
     "stack": "set-under-the-lid",
-    "frame": 3
+    "frame": 3,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 8,
+      "shutter": "0.3",
+      "focalLength": 105,
+      "iso": 100
+    }
   },
   {
     "id": "ink-behind-the-piano",
@@ -7651,7 +10100,14 @@
       "鋼琴"
     ],
     "stack": "set-piano-and-ink",
-    "frame": 3
+    "frame": 3,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/80",
+      "focalLength": 105,
+      "iso": 2000
+    }
   },
   {
     "id": "ball-in-motion",
@@ -7673,7 +10129,14 @@
       "日常"
     ],
     "stack": "set-on-one-finger",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/6",
+      "focalLength": 28,
+      "iso": 800
+    }
   },
   {
     "id": "hand-to-brow",
@@ -7693,7 +10156,14 @@
       "朋友"
     ],
     "stack": "set-screen-light",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5,
+      "shutter": "1/20",
+      "focalLength": 50,
+      "iso": 2500
+    }
   },
   {
     "id": "album-0796-a-sip-under-the-golden-ceiling",
@@ -7713,7 +10183,14 @@
       "朋友"
     ],
     "stack": "a371fb4e-4622-463a-923c-700ff4a22c33",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "iPhone 15 Plus",
+      "aperture": 1.6,
+      "shutter": "1/40",
+      "focalLength": 24,
+      "iso": 265
+    }
   },
   {
     "id": "album-0611-behind-the-bowstring",
@@ -7734,7 +10211,12 @@
       "人物"
     ],
     "stack": "e922240f-7542-4a04-b2c5-d03d727d3981",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/60",
+      "iso": 400
+    }
   },
   {
     "id": "album-0641-orange-hair-and-crimson-clouds",
@@ -7755,7 +10237,12 @@
       "人物"
     ],
     "stack": "set-adjusting-the-collar",
-    "frame": 4
+    "frame": 4,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/60",
+      "iso": 1600
+    }
   },
   {
     "id": "album-0701-under-a-scarlet-hat",
@@ -7776,7 +10263,12 @@
       "人物"
     ],
     "stack": "set-the-red-brim",
-    "frame": 4
+    "frame": 4,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/80",
+      "iso": 400
+    }
   },
   {
     "id": "album-0705-pointing-at-the-lens",
@@ -7798,7 +10290,12 @@
     ],
     "stack": "set-the-red-brim",
     "frame": 1,
-    "highlight": 13
+    "highlight": 13,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/80",
+      "iso": 320
+    }
   },
   {
     "id": "album-0731-an-elfs-gesture",
@@ -7819,7 +10316,12 @@
       "人物"
     ],
     "stack": "set-blue-satin",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/80",
+      "iso": 640
+    }
   },
   {
     "id": "album-0808-a-wall-of-ink",
@@ -7840,7 +10342,12 @@
       "靜物"
     ],
     "stack": "6ae4ea15-6ad3-47af-9cec-55bfcdca9dc5",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/80",
+      "iso": 800
+    }
   },
   {
     "id": "album-0815-figures-in-pen",
@@ -7861,7 +10368,12 @@
       "靜物"
     ],
     "stack": "6ae4ea15-6ad3-47af-9cec-55bfcdca9dc5",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/60",
+      "iso": 1000
+    }
   },
   {
     "id": "album-0982-posing-together",
@@ -7882,7 +10394,12 @@
       "人物"
     ],
     "stack": "set-red-and-blue",
-    "frame": 4
+    "frame": 4,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/60",
+      "iso": 400
+    }
   },
   {
     "id": "album-1007-palms-up",
@@ -7903,7 +10420,12 @@
       "人物"
     ],
     "stack": "set-red-and-blue",
-    "frame": 3
+    "frame": 3,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/60",
+      "iso": 250
+    }
   },
   {
     "id": "album-1013-a-greeting-at-the-booth",
@@ -7924,7 +10446,12 @@
       "人物"
     ],
     "stack": "set-red-and-blue",
-    "frame": 5
+    "frame": 5,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/60",
+      "iso": 250
+    }
   },
   {
     "id": "album-1051-witch-hat-in-violet",
@@ -7945,7 +10472,12 @@
       "人物"
     ],
     "stack": "set-violet-spell",
-    "frame": 4
+    "frame": 4,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "shutter": "1/60",
+      "iso": 2000
+    }
   },
   {
     "id": "album-1402-round-fan-and-red-bows",
@@ -7966,7 +10498,14 @@
       "人物"
     ],
     "stack": "set-silk-and-a-round-fan",
-    "frame": 3
+    "frame": 3,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/320",
+      "focalLength": 105,
+      "iso": 2500
+    }
   },
   {
     "id": "album-2149-smile-at-the-ballpark",
@@ -7987,7 +10526,14 @@
       "體育"
     ],
     "stack": "set-by-the-stands",
-    "frame": 5
+    "frame": 5,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/500",
+      "focalLength": 70,
+      "iso": 6400
+    }
   },
   {
     "id": "album-2446-red-and-blue-lounge",
@@ -8007,7 +10553,14 @@
       "夜景"
     ],
     "stack": "set-hands-in-his-hair",
-    "frame": 3
+    "frame": 3,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/40",
+      "focalLength": 73,
+      "iso": 25600
+    }
   },
   {
     "id": "album-2664-diving-in-coral-sea",
@@ -8026,7 +10579,14 @@
       "日常",
       "水族館",
       "旅遊"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5.6,
+      "shutter": "1/60",
+      "focalLength": 52,
+      "iso": 100
+    }
   },
   {
     "id": "album-2772-freezing-zone",
@@ -8045,7 +10605,14 @@
       "日常",
       "水族館",
       "旅遊"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/80",
+      "focalLength": 24,
+      "iso": 125
+    }
   },
   {
     "id": "album-5282-platform-in-the-trees",
@@ -8067,7 +10634,14 @@
       "香港"
     ],
     "stack": "set-up-the-incline",
-    "frame": 3
+    "frame": 3,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 8,
+      "shutter": "1/250",
+      "focalLength": 105,
+      "iso": 2500
+    }
   },
   {
     "id": "album-5384-a-glance-above-the-harbour",
@@ -8086,7 +10660,14 @@
       "人物",
       "香港",
       "旅遊"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5,
+      "shutter": "1/125",
+      "focalLength": 48,
+      "iso": 160
+    }
   },
   {
     "id": "album-5393-hazy-harbour-skyline",
@@ -8109,7 +10690,14 @@
       "建築"
     ],
     "stack": "set-victoria-harbour",
-    "frame": 4
+    "frame": 4,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 22,
+      "shutter": "1/400",
+      "focalLength": 35,
+      "iso": 25600
+    }
   },
   {
     "id": "album-5410-umbrella-at-the-lookout",
@@ -8129,7 +10717,14 @@
       "香港",
       "城市",
       "旅遊"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/200",
+      "focalLength": 80,
+      "iso": 800
+    }
   },
   {
     "id": "album-5785-a-face-in-the-mirror",
@@ -8148,7 +10743,14 @@
       "日常",
       "朋友",
       "人物"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/125",
+      "focalLength": 70,
+      "iso": 800
+    }
   },
   {
     "id": "album-5942-armchair-in-warm-light",
@@ -8168,7 +10770,14 @@
       "朋友"
     ],
     "stack": "813c804e-caf2-4625-b057-cfceff13d9d9",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/60",
+      "focalLength": 70,
+      "iso": 6400
+    }
   },
   {
     "id": "album-5945-raising-a-glass",
@@ -8191,7 +10800,14 @@
     "frame": 2,
     "aliases": [
       "to-distant-shores"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 5,
+      "shutter": "1/60",
+      "focalLength": 50,
+      "iso": 6400
+    }
   },
   {
     "id": "album-5951-chair-in-the-shadows",
@@ -8215,7 +10831,14 @@
     "frame": 2,
     "aliases": [
       "the-throne-after-dark"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/125",
+      "focalLength": 63,
+      "iso": 800
+    }
   },
   {
     "id": "album-6911-pavilion-under-willows",
@@ -8236,7 +10859,14 @@
       "建築"
     ],
     "stack": "set-willow-garden",
-    "frame": 4
+    "frame": 4,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/40",
+      "focalLength": 35,
+      "iso": 100
+    }
   },
   {
     "id": "album-7092-across-the-lawn",
@@ -8255,7 +10885,14 @@
       "風景",
       "建築",
       "城市"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 16,
+      "shutter": "1/1000",
+      "focalLength": 70,
+      "iso": 6400
+    }
   },
   {
     "id": "album-8084-before-the-presentation",
@@ -8273,7 +10910,14 @@
     "tags": [
       "日常",
       "朋友"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/800",
+      "focalLength": 85,
+      "iso": 2500
+    }
   },
   {
     "id": "album-8429-keys-and-frames",
@@ -8295,7 +10939,14 @@
       "人物"
     ],
     "stack": "set-piano-and-ink",
-    "frame": 4
+    "frame": 4,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/80",
+      "focalLength": 105,
+      "iso": 2000
+    }
   },
   {
     "id": "album-8432-piano-in-panorama",
@@ -8317,7 +10968,14 @@
       "人物"
     ],
     "stack": "set-piano-and-ink",
-    "frame": 5
+    "frame": 5,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/80",
+      "focalLength": 105,
+      "iso": 2000
+    }
   },
   {
     "id": "album-8481-leaning-into-the-keys",
@@ -8339,7 +10997,14 @@
       "人物"
     ],
     "stack": "set-under-the-lid",
-    "frame": 4
+    "frame": 4,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 10,
+      "shutter": "0.8",
+      "focalLength": 105,
+      "iso": 100
+    }
   },
   {
     "id": "album-8725-beside-the-screen",
@@ -8360,7 +11025,14 @@
       "人物"
     ],
     "stack": "02098651-31f5-4396-aaf5-23f017040943",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/125",
+      "focalLength": 105,
+      "iso": 4000
+    }
   },
   {
     "id": "album-8727-a-pause-in-class",
@@ -8381,7 +11053,14 @@
       "人物"
     ],
     "stack": "02098651-31f5-4396-aaf5-23f017040943",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/125",
+      "focalLength": 105,
+      "iso": 4000
+    }
   },
   {
     "id": "album-9064-across-the-dinner-table",
@@ -8402,7 +11081,14 @@
       "人物"
     ],
     "stack": "set-a-shared-joke",
-    "frame": 3
+    "frame": 3,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/160",
+      "focalLength": 105,
+      "iso": 3200
+    }
   },
   {
     "id": "album-9287-checking-the-phone-at-night",
@@ -8420,7 +11106,14 @@
     "tags": [
       "人物",
       "朋友"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4,
+      "shutter": "1/20",
+      "focalLength": 27,
+      "iso": 2500
+    }
   },
   {
     "id": "album-9293-the-grey-hood",
@@ -8438,7 +11131,14 @@
     "tags": [
       "人物",
       "朋友"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4,
+      "shutter": "1/20",
+      "focalLength": 24,
+      "iso": 2500
+    }
   },
   {
     "id": "album-0168-centered-under-the-stars-alternate-edit",
@@ -8460,7 +11160,14 @@
       "夜景"
     ],
     "stack": "9684d194-9e75-49ba-b23a-c9ce8fda4f6b",
-    "frame": 3
+    "frame": 3,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4,
+      "shutter": "5",
+      "focalLength": 24,
+      "iso": 1600
+    }
   },
   {
     "id": "album-0169-a-trace-of-motion",
@@ -8482,7 +11189,14 @@
       "夜景"
     ],
     "stack": "9684d194-9e75-49ba-b23a-c9ce8fda4f6b",
-    "frame": 4
+    "frame": 4,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4,
+      "shutter": "5",
+      "focalLength": 24,
+      "iso": 1600
+    }
   },
   {
     "id": "album-0420-mountains-beyond-the-collar",
@@ -8503,7 +11217,14 @@
       "人物"
     ],
     "stack": "set-a-seat-in-the-hills",
-    "frame": 3
+    "frame": 3,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/320",
+      "focalLength": 70,
+      "iso": 125
+    }
   },
   {
     "id": "album-1264-above-the-beach",
@@ -8524,7 +11245,14 @@
       "旅遊"
     ],
     "stack": "set-coastal-pause",
-    "frame": 5
+    "frame": 5,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/640",
+      "focalLength": 46,
+      "iso": 100
+    }
   },
   {
     "id": "album-1270-seated-above-the-shore",
@@ -8545,7 +11273,14 @@
       "旅遊"
     ],
     "stack": "set-coastal-pause",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 6.3,
+      "shutter": "1/640",
+      "focalLength": 46,
+      "iso": 100
+    }
   },
   {
     "id": "album-1465-pier-in-pink-twilight",
@@ -8567,7 +11302,14 @@
       "旅遊"
     ],
     "stack": "cff64eaf-1fc5-4da3-88c3-d7cd35e4cbcb",
-    "frame": 1
+    "frame": 1,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/125",
+      "focalLength": 42,
+      "iso": 320
+    }
   },
   {
     "id": "album-1572-a-thread-of-moonlight",
@@ -8589,7 +11331,14 @@
       "風景"
     ],
     "stack": "931a7940-34e6-4277-a6b6-9d8546817a5a",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 7.1,
+      "shutter": "1/250",
+      "focalLength": 95,
+      "iso": 20000
+    }
   },
   {
     "id": "album-2519-sunset-beside-the-cliff",
@@ -8609,7 +11358,14 @@
       "海岸",
       "夕陽",
       "旅遊"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 8,
+      "shutter": "1/2000",
+      "focalLength": 38,
+      "iso": 200
+    }
   },
   {
     "id": "album-2545-white-house-below-the-hill",
@@ -8630,7 +11386,14 @@
       "建築"
     ],
     "stack": "2e43cb88-8df6-4ece-931c-0eb070b32918",
-    "frame": 2
+    "frame": 2,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 8,
+      "shutter": "1/80",
+      "focalLength": 105,
+      "iso": 200
+    }
   },
   {
     "id": "album-2560-in-the-grass-at-dusk",
@@ -8652,7 +11415,14 @@
     ],
     "stack": "set-under-a-pink-sky",
     "frame": 1,
-    "highlight": 3
+    "highlight": 3,
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 8,
+      "shutter": "1/80",
+      "focalLength": 105,
+      "iso": 200
+    }
   },
   {
     "id": "album-3024-a-red-point-in-the-night",
@@ -8671,7 +11441,14 @@
       "星空",
       "夜景",
       "風景"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4,
+      "shutter": "15",
+      "focalLength": 24,
+      "iso": 3200
+    }
   },
   {
     "id": "album-3026-two-distant-figures",
@@ -8691,6 +11468,13 @@
       "夜景",
       "人物",
       "剪影"
-    ]
+    ],
+    "capture": {
+      "camera": "Canon EOS R8",
+      "aperture": 4,
+      "shutter": "15",
+      "focalLength": 24,
+      "iso": 1600
+    }
   }
 ]

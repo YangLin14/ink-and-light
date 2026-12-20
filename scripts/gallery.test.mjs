@@ -68,11 +68,32 @@ test('the gallery ships a complete set of responsive WebPs for each photo',async
   assert.ok(page.includes('href="photos/medium/'+hero.file+'"'));
 });
 
-import {availableSubjects,collections,findPhotos,indexFrames,indexPhotoRoutes,photoPath,readRoute,archivePath,collectionPath,routeTitle,stories,subjectLabels} from '../public/curation.js';
+import {availableSubjects,collections,exposureLabel,findPhotos,indexFrames,indexPhotoRoutes,photoPath,readRoute,archivePath,collectionPath,routeTitle,stories,subjectLabels} from '../public/curation.js';
 import {homePage,monthRange,photoPage,previewImage,redirects,site,sitePages} from './pages.mjs';
 import {updatePhotoRoutes} from '../studio/routes.mjs';
 import {readFile} from 'node:fs/promises';
 const visible=JSON.parse(await readFile(new URL('../public/photos/credits.json',import.meta.url),'utf8')).filter(p=>!p.hidden);
+
+test('viewer formats short and long exposures and skips unavailable settings',()=>{
+  assert.equal(exposureLabel({aperture:7.1,shutter:'1/125',focalLength:85,iso:5000}),'ƒ/7.1 · 1/125 s · 85mm · ISO 5000');
+  assert.equal(exposureLabel({aperture:4,shutter:'15',focalLength:24,iso:6400}),'ƒ/4 · 15 s · 24mm · ISO 6400');
+  assert.equal(exposureLabel({shutter:'0.3',iso:320}),'0.3 s · ISO 320');
+  assert.equal(exposureLabel(), '');
+});
+
+test('capture data contains only public camera settings with valid values',()=>{
+  for(const {file,capture} of visible){
+    if(!capture)continue; // Studio also accepts exports without EXIF.
+    for(const [key,value] of Object.entries(capture)){
+      assert.ok(['camera','aperture','shutter','focalLength','iso'].includes(key),file);
+      if(key==='camera')assert.ok(typeof value==='string'&&value.trim(),file);
+      else if(key==='shutter'){
+        assert.match(value,/^(?:1\/[1-9]\d*|\d+(?:\.\d+)?)$/,file);
+        assert.ok(parseFloat(value)>0,file);
+      }else assert.ok(Number.isFinite(value)&&value>0,file);
+    }
+  }
+});
 
 const read=(url,root='/')=>readRoute(new URL(url,site),root);
 const open=(routes,url)=>routes.get(read(url).photo);

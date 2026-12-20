@@ -134,6 +134,14 @@ export const siteUrl='https://inkandlight.page';
 export const homeDescription='墨光攝影集，收藏星空、風景、日常、人物與相聚的片刻。';
 const byline=site+' — Yang Lin';
 export const photoTitle=p=>[p.title,p.english].filter(Boolean).join(' · ');
+export function exposureLabel({aperture,shutter,focalLength,iso}={}){
+  return [
+    aperture && 'ƒ/'+aperture,
+    shutter && shutter+' s',
+    focalLength && focalLength+'mm',
+    iso && 'ISO '+iso
+  ].filter(Boolean).join(' · ');
+}
 const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
 
 // Apple recommends previews at least 900 px wide. Narrow portraits use the 2400 px file.

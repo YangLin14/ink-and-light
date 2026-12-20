@@ -1,4 +1,4 @@
-import {availableSubjects,collections,findPhotos,hasSubject,names,indexFrames,indexPhotoRoutes,photoPath,readRoute,isViewHash,archivePath,collectionPath,viewMeta,headTags,photoTitle,stories,subjectLabels} from './curation.js';
+import {availableSubjects,collections,findPhotos,hasSubject,names,indexFrames,indexPhotoRoutes,photoPath,readRoute,isViewHash,archivePath,collectionPath,viewMeta,headTags,photoTitle,exposureLabel,stories,subjectLabels} from './curation.js';
 import {photoZoom} from './zoom.js';
 const $ = id => document.getElementById(id);
 // Views live at paths such as /archive and /photo/<slug>, so resolve every URL from the gallery root.
@@ -691,6 +691,10 @@ function renderViewer(){
   date.hidden=!p.date;
   date.dateTime=p.date||'';
   date.textContent=date.dateTime.replaceAll('-','.');
+  const camera=p.capture?.camera||'',settings=exposureLabel(p.capture);
+  $('picture-camera').textContent=camera;
+  $('picture-settings').textContent=settings;
+  $('picture-capture').hidden=!camera&&!settings;
   renderLike($('picture-like'),p);
   $('vprev').disabled=$('vnext').disabled=sequence.length<2&&!grouped;
 }

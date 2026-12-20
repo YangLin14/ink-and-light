@@ -7,7 +7,7 @@ for bin in "$HOME"/.nvm/versions/node/v24.*/bin(Nn); do
 done
 for port in 8734 8735 8736 8737 8738; do
   url="http://127.0.0.1:$port/"
-  if [[ "$(curl -fsS "${url}studio-version" 2>/dev/null || true)" == publish-v4 ]]; then
+  if [[ "$(curl -fsS "${url}studio-version" 2>/dev/null || true)" == publish-v5 ]]; then
     open "$url"
     exit
   fi
