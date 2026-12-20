@@ -72,7 +72,12 @@
     </div>
   </section>
   <p id="private-note" hidden>只顯示這個瀏覽器收藏的照片。 <span lang="en">Only photos saved in this browser appear here.</span></p>
-  <div class="archive-tools">
+  <div id="collection-summary" hidden>
+    <button id="filter-toggle" class="browse-link" aria-expanded="false" aria-controls="archive-tools subject-filters">
+      篩選 <span lang="en">Filters</span><span id="filter-count" hidden></span><i data-icon="down"></i>
+    </button>
+  </div>
+  <div class="archive-tools" id="archive-tools">
     <label class="search-field"><i data-icon="search"></i><input type="search" id="q" placeholder="搜尋 / Title, tag, date" aria-label="搜尋標題、標籤或日期 / Search titles, tags or dates" autocomplete="off"></label>
     <select class="collection-control" id="series" aria-label="選擇系列 / Collection"><option value="">全部系列 / Collections</option><option value="favorites">心之所藏 / Favorites</option></select>
     <select class="collection-control" id="period" aria-label="年份或月份 / Year or month"><option value="">所有日期 / Dates</option></select>
@@ -82,7 +87,7 @@
       <option value="oldest">最早 / Oldest</option>
     </select>
   </div>
-  <div class="filter-row">
+  <div class="filter-row" id="subject-filters">
     <div id="categories" role="group" aria-label="主題 / Subjects"></div>
     <div class="result-summary"><span id="photo-count" aria-live="polite"></span><button id="reset" hidden>清除 / Reset</button></div>
   </div>

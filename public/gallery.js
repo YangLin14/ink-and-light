@@ -200,6 +200,14 @@ function filters(){
   return {category,series:$('series').value,period:$('period').value,q:$('q').value,sort:$('sort').value};
 }
 const archiveRoute=()=>archivePath(filters());
+const filterToggle=$('filter-toggle');
+function setFiltersOpen(open){
+  const collapsed=!$('collection-summary').hidden&&!open;
+  $('archive-tools').hidden=collapsed;
+  $('subject-filters').hidden=collapsed;
+  filterToggle.setAttribute('aria-expanded',String(!collapsed));
+}
+filterToggle.onclick=()=>setFiltersOpen($('archive-tools').hidden);
 function renderGrid(limit=batch,scopeChanged=false){
   const focused=document.activeElement?.dataset.focus;
   for(const img of $('grid').querySelectorAll('img'))thumbs.unobserve(img);
@@ -226,7 +234,10 @@ function renderGrid(limit=batch,scopeChanged=false){
   $('empty').hidden=results.length>0||(saved&&!ready);
   $('empty').firstChild.textContent=saved&&!pool.length?'點一下愛心，將照片收藏在這裡。':'沒有符合的作品。';
   $('empty').querySelector('span').textContent=saved&&!pool.length?'Tap a heart to save a photo here.':'No matching photos.';
-  $('reset').hidden=archiveRoute()==='archive';
+  const active=[category,period,q.trim(),sort!=='curated'].filter(Boolean).length;
+  $('filter-count').hidden=!active;
+  $('filter-count').textContent=active?'('+active+')':'';
+  $('reset').hidden=$('story').hidden?archiveRoute()==='archive':!active;
   $('categories').hidden=!subjects.length&&!category;
   for(const node of $('categories').children){
     // Keep old shared links (e.g. Anime Con) visible and easy to clear.
@@ -250,7 +261,10 @@ function updateFilters(event){
   renderGrid(batch,control==='series'||control==='period');
   history.replaceState(null,'',at(archiveRoute()));
   updateHead();
-  if(control==='series')$('archive').scrollIntoView({behavior:'instant'});
+  if(control==='series'){
+    if(!filterToggle.parentElement.hidden)filterToggle.focus({preventScroll:true});
+    $('archive').scrollIntoView({behavior:'instant'});
+  }
 }
 for(const c of ['',...categoryNames]){
   const b=el('button','collection-control',c||'全部');
@@ -271,10 +285,11 @@ for(const year of new Set(months.map(m=>m.slice(0,4)))){
 for(const id of ['series','period','sort'])$(id).onchange=updateFilters;
 $('q').oninput=updateFilters;
 $('reset').onclick=$('clear-empty').onclick=()=>{
-  applyFilters({});
-  history.replaceState(null,'',at('archive'));
+  // Reset a collection's search and filters without leaving its story.
+  applyFilters($('story').hidden?{}:{series:$('series').value});
+  history.replaceState(null,'',at(archiveRoute()));
   updateHead();
-  $('q').focus({preventScroll:true});
+  ($('archive-tools').hidden?filterToggle:$('q')).focus({preventScroll:true});
 };
 
 const previewCount=6;
@@ -291,7 +306,7 @@ for(const s of collections){
   thumbs.observe(img);
   const dates=items.map(p=>p.date.slice(0,7).replace('-','.')).sort();
   const range=[...new Set([dates[0],dates.at(-1)])].join(' – ');
-  seriesInfo.set(s.id,{...s,photo,range,count:items.length});
+  seriesInfo.set(s.id,{...s,photo,range});
   const title=el('h3','',s.title);
   title.append(el('em','',s.english));
   const arrow=el('i');
@@ -317,14 +332,18 @@ function showStory(id){
   $('favorites').setAttribute('aria-pressed',String(inFavorites()));
   $('share').hidden=inFavorites();
   $('private-note').hidden=!inFavorites();
-  panel.hidden=!s;
-  if(!s||panel.dataset.series===id)return;
+  if(panel.dataset.series===id)return;
   panel.dataset.series=id;
+  panel.hidden=$('collection-summary').hidden=!s;
+  const summary=s?$('collection-summary'):$('reset').parentElement;
+  summary.prepend($('photo-count'));
+  setFiltersOpen(false);
+  if(!s)return;
   placePhoto($('story-photo'),s.photo);
   $('story-title').replaceChildren(s.title,el('em','',s.english));
   $('story-zh').textContent=stories[id].zh;
   $('story-en').textContent=stories[id].en;
-  $('story-details').textContent=s.range+' · '+s.count+' 幅 / '+(s.count===1?'Photograph':'Photographs');
+  $('story-details').textContent=s.range;
 }
 $('favorites').onclick=()=>navigate(inFavorites()?'archive':'favorites');
 // Keep the platform picker, with a two-line caption where space is tight.
@@ -347,6 +366,7 @@ $('show-series').onclick=e=>toggleGrid(e,expandSeries,$('covers').children[previ
 history.scrollRestoration='manual';
 function remember(){
   history.replaceState({y:scrollY,filters:filters(),shown,expanded:$('show-series').getAttribute('aria-expanded')==='true',
+    filtersOpen:!$('collection-summary').hidden&&!$('archive-tools').hidden,
     allPicks:$('show-picks').getAttribute('aria-expanded')==='true'},'');
 }
 const landscapePhone=matchMedia('(pointer: coarse) and (max-height: 540px)');
@@ -397,6 +417,7 @@ function navigate(path){
   history.pushState(null,'',at(path));
   const next=route();
   if(next.filters&&archivePath(next.filters)!==archiveRoute())applyFilters(next.filters);
+  if(next.filters?.series)setFiltersOpen(false);
   updateHead();
   jump(next.section,true);
 }
@@ -436,6 +457,7 @@ function restore(initial=false){
   const saved=state?.filters||(typeof state?.archive==='string'&&readRoute({pathname:root.pathname,search:'',hash:state.archive},root.pathname).filters);
   const wanted=saved||here.filters||{};
   if(archivePath(wanted)!==archiveRoute()||!shown||(state?.shown && state.shown!==shown))applyFilters(wanted,state?.shown||batch);
+  setFiltersOpen(state?.filtersOpen||false);
   if(state?.y!=null){
     scrollTo({top:state.y,behavior:'instant'});
     if(!photo)return;
