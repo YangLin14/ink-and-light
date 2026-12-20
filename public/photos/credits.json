@@ -6300,8 +6300,8 @@
     "id": "a-toast",
     "file": "a-toast-3dd97351.webp",
     "date": "2026-08-08",
-    "title": "這杯敬你",
-    "english": "Here's to You",
+    "title": "與君共飲",
+    "english": "A Toast Between Kings",
     "alt": "男子坐在花紋扶手椅裡舉杯微笑。 A man raises a glass from a patterned armchair.",
     "category": "人物",
     "width": 2400,
@@ -6315,7 +6315,10 @@
       "朋友"
     ],
     "stack": "813c804e-caf2-4625-b057-cfceff13d9d9",
-    "frame": 3
+    "frame": 3,
+    "aliases": [
+      "heres-to-you"
+    ]
   },
   {
     "id": "among-the-pines",
@@ -8168,8 +8171,8 @@
     "id": "album-5945-raising-a-glass",
     "file": "album-5945-raising-a-glass-5fac320b9378.webp",
     "date": "2026-08-08",
-    "title": "先敬遠方",
-    "english": "To Distant Shores",
+    "title": "舉杯天下",
+    "english": "A Toast to the World",
     "alt": "男子在暖色吊燈旁微笑舉杯。 A man smiles and raises a glass under a warm pendant light.",
     "category": "人物",
     "width": 2400,
@@ -8182,14 +8185,17 @@
       "朋友"
     ],
     "stack": "813c804e-caf2-4625-b057-cfceff13d9d9",
-    "frame": 2
+    "frame": 2,
+    "aliases": [
+      "to-distant-shores"
+    ]
   },
   {
     "id": "album-5951-chair-in-the-shadows",
     "file": "album-5951-chair-in-the-shadows-2cb0c8ad8603.webp",
     "date": "2026-08-08",
-    "title": "熄燈後的王座",
-    "english": "The Throne After Dark",
+    "title": "王座之影",
+    "english": "Shadow of the Throne",
     "alt": "微弱的暖光勾勒出扶手椅和人影的輪廓。 Faint warm light outlines a seated figure and an armchair.",
     "category": "人物",
     "width": 2400,
@@ -8203,7 +8209,10 @@
       "夜景"
     ],
     "stack": "4143a35e-ae3c-40ed-b183-1a0d499c0bce",
-    "frame": 2
+    "frame": 2,
+    "aliases": [
+      "the-throne-after-dark"
+    ]
   },
   {
     "id": "album-6911-pavilion-under-willows",
