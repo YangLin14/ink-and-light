@@ -7589,8 +7589,8 @@
     "id": "six-wings",
     "file": "six-wings-dc8c68c277d3.webp",
     "date": "2026-10-15",
-    "title": "六翼齊張",
-    "english": "Six Wings Wide",
+    "title": "五翼齊張",
+    "english": "Five Wings Wide",
     "alt": "金色機甲展開紫色羽翼，翅尖延伸到畫面兩側。 A gold robot spreads purple wings toward both edges of the frame.",
     "category": "動漫展",
     "width": 2400,
@@ -7604,7 +7604,10 @@
       "靜物"
     ],
     "stack": "set-taking-flight",
-    "frame": 5
+    "frame": 5,
+    "aliases": [
+      "six-wings-wide"
+    ]
   },
   {
     "id": "below-the-piano-lid",
