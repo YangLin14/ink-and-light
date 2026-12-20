@@ -1,19 +1,19 @@
 // The first six covers appear on the homepage. References use permanent photo IDs.
 export const collections = [
-  ['stars', '星夜之約', 'Under the Stars', 'meteors-3052', '50% 78%'],
-  ['hongkong', '港城漫遊', 'Hong Kong Diaries', 'victoria-harbour'],
-  ['anime', '次元之間', 'Beyond Reality', 'taking-aim', '50% 32%'],
-  ['piano', '琴與墨', 'Piano & Ink', 'from-the-piano-bench', '50% 48%'],
-  ['coast', '海岸線', 'Along the Coast', 'sunset-on-the-rocks'],
-  ['quartet', '光的四重奏', 'A Quartet of Light', 'a-shaft-of-light', '50% 70%'],
+  ['stars', '星夜之約', 'Under the Stars', 'one-red-light'],
+  ['hongkong', '港城漫遊', 'Hong Kong Diaries', 'through-the-trees'],
+  ['anime', '次元之間', 'Beyond Reality', 'silver-plate'],
+  ['piano', '琴與墨', 'Piano & Ink', 'solo', '50% 40%'],
+  ['coast', '海岸線', 'Along the Coast', 'pastel-bay'],
+  ['quartet', '光的四重奏', 'A Quartet of Light', 'under-a-streetlamp', '50% 36%'],
   ['friends', '我們的日子', 'Days Together', 'shared-laughter'],
-  ['aquarium', '水下世界', 'Underwater Worlds', 'under-the-waves'],
-  ['neon', '霓虹之後', 'After Neon', 'blue-hour'],
-  ['stage', '光與聲', 'Light & Sound', 'down-the-neck'],
-  ['garden', '庭園漫步', 'Garden Walks', 'willow-garden'],
+  ['aquarium', '水下世界', 'Underwater Worlds', 'clownfish-in-formation'],
+  ['neon', '霓虹之後', 'After Neon', 'leaning-forward'],
+  ['stage', '光與聲', 'Light & Sound', 'in-full-voice'],
+  ['garden', '庭園漫步', 'Garden Walks', 'sunlight-on-stone', '50% 67%'],
   ['table', '餐桌記憶', 'Around the Table', 'sashimi'],
   ['city', '城市散步', 'City Walks', 'striped-facade'],
-  ['objects', '小物日記', 'Everyday Objects', 'on-the-books']
+  ['objects', '小物日記', 'Everyday Objects', 'two-prints-and-a-lamp']
 ].map(([id,title,english,cover,position])=>({id,title,english,cover,position}));
 
 // A photo's primary caption can be more specific than the archive filters.
@@ -333,5 +333,17 @@ export function indexFrames(photos){
     }
     return items;
   }
-  return {framesOf,covers};
+  function archiveEntries(matches,{series,category,period,q,sort='curated'}={}){
+    if(series==='favorites')return matches;
+    const entries=covers(matches,sort);
+    if(series||category||period||q?.trim()||sort!=='curated')return entries;
+    // Move whole groups only in the default Archive. Keep Studio order within each list.
+    const first=[],last=[];
+    for(const p of entries){
+      if(p.featured||p.highlight)last.push(p);
+      else first.push(p);
+    }
+    return first.concat(last);
+  }
+  return {framesOf,covers,archiveEntries};
 }

@@ -21,7 +21,7 @@ const icon = name => '<svg aria-hidden="true" viewBox="0 0 24 24">'+paths[name]+
 document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML=icon(el.dataset.icon); });
 const catalog = await fetch(at('photos/credits.json'));
 const photos = (await catalog.json()).filter(p=>!p.hidden);
-const {framesOf,covers}=indexFrames(photos);
+const {framesOf,archiveEntries}=indexFrames(photos);
 const photoRoutes=indexPhotoRoutes(photos);
 const routedPhoto=()=>photoRoutes.get(route().photo);
 // Navigating to a view gives it the same head as loading its page: title, description, preview and robots tags.
@@ -207,7 +207,7 @@ function renderGrid(limit=batch,scopeChanged=false){
   const subjects=availableSubjects(selection,series);
   if(scopeChanged&&!subjects.includes(category))category='';
   const matches=category?selection.filter(p=>hasSubject(p,category)):selection;
-  results=saved?matches:covers(matches,sort);
+  results=archiveEntries(matches,{series,category,period,q,sort});
   shown=0;
   showUntil(limit);
   $('photo-count').textContent=matches.length+' 幅 / '+(matches.length===1?'Photo':'Photos');
@@ -438,7 +438,7 @@ function restore(initial=false){
   if(photo){
     const list=state?.source==='picks'?picks:state?.source==='hero'?features:results;
     const found=list===results&&inFavorites()?list.includes(photo):list.some(p=>framesOf(p).includes(photo));
-    openPhoto(photo,found?list:covers(photos),null);
+    openPhoto(photo,found?list:archiveEntries(photos),null);
   }else if(!initial||here.section!=='top')jump(here.section);
 }
 addEventListener('popstate',()=>restore());

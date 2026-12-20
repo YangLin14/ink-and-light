@@ -18,6 +18,8 @@ Open [the local gallery](http://localhost:3000). The development server stores l
 
 Highlights, Collections, About and Archive share one page. The header search jumps straight to the archive and searches titles, descriptions, subjects, tags, collection names and capture dates in both languages. Combine words and dates such as `剪影 2026.12`. The archive starts with 30 tiles and the viewer can advance through every matching photo. Back returns to the previous scroll position.
 
+The default Archive places slideshow and Highlights entries last, including their frame groups. The grid and viewer follow the same order. Studio edits automatically update which entries appear last and preserve your ordering within both parts. Search, filters, collections, Favorites and date sorting keep their own order.
+
 The archive offers Landscape, Portraits, Still Life, Everyday, Architecture and Night. Collections can offer more specific filters, such as Sunset on the coast. A filter appears when it narrows the current collection, date and search results to a nonempty subset. Older links to Night Sky, Stage and Anime Con still work.
 
 Every view has its own address: `/highlights`, `/collections`, `/archive`, `/favorites` and `/about`. The navigation scrolls within one page and changes the address only when you choose a destination, never while you scroll. Back restores the filters, expanded sections and scroll position.

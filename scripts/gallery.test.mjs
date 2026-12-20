@@ -338,6 +338,28 @@ test('archive sorts by date while retaining curated order for ties',()=>{
   assert.deepEqual(photos,[a,b,c]);
 });
 
+test('the default Archive defers complete homepage groups and follows Studio edits',()=>{
+  const slide={featured:1},pick={stack:'a',frame:1,highlight:1},alt={stack:'a',frame:2};
+  const first={},last={};
+  const photos=[alt,slide,first,pick,last];
+  const {archiveEntries,framesOf}=indexFrames(photos);
+  assert.deepEqual(archiveEntries(photos).flatMap(framesOf),[first,last,pick,alt,slide]);
+  delete pick.highlight;
+  last.highlight=1;
+  assert.deepEqual(archiveEntries(photos,{sort:'curated'}).flatMap(framesOf),[pick,alt,first,slide,last]);
+  assert.deepEqual(photos,[alt,slide,first,pick,last]);
+});
+
+test('search, filters, collections, favorites and date sorts preserve their selection order',()=>{
+  const {archiveEntries,covers}=indexFrames(visible);
+  for(const filters of [{q:'2026'},{category:'人物'},{period:'2026-08'},{sort:'oldest'},{sort:'newest'},
+    ...collections.map(s=>({series:s.id}))]){
+    const matches=findPhotos(visible,filters);
+    assert.deepEqual(archiveEntries(matches,filters),covers(matches,filters.sort));
+  }
+  assert.deepEqual(archiveEntries(visible,{series:'favorites'}),visible);
+});
+
 test('first visitor initializes a fresh D1 table and untrusted votes fail',async()=>{
   const db=localDatabase(),origin='https://portfolio.test',ids=new Set(['mist']);
   db.prepare('DROP TABLE photo_likes').bind().run();
@@ -351,8 +373,10 @@ test('first visitor initializes a fresh D1 table and untrusted votes fail',async
 });
 
 test('each group has one ordered cover and every visible frame can be reached',()=>{
-  const {framesOf,covers}=indexFrames(visible);
-  const entries=covers(visible);
+  const {framesOf,covers,archiveEntries}=indexFrames(visible);
+  const entries=archiveEntries(visible);
+  const original=covers(visible);
+  assert.deepEqual(entries,[...original.filter(p=>!p.featured&&!p.highlight),...original.filter(p=>p.featured||p.highlight)]);
   const reached=entries.flatMap(framesOf);
   assert.equal(reached.length,visible.length);
   assert.deepEqual(new Set(reached),new Set(visible));
