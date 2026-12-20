@@ -77,6 +77,18 @@ const pickCards=new Map();
 const inFavorites=()=>$('series').value==='favorites';
 const phone=matchMedia('(max-width: 720px)'),tablet=matchMedia('(max-width: 1100px)');
 const pickLimit=()=>phone.matches?6:tablet.matches?9:12;
+function updateToggle(toggle,expanded,zh,en){
+  toggle.setAttribute('aria-expanded',String(expanded));
+  toggle.innerHTML=(expanded?'收起':'展開全部')+zh+' <span lang="en">'+
+    (expanded?'Show Less':'View All '+en)+'</span>'+icon(expanded?'up':'down');
+}
+function toggleGrid(event,render,firstNew){
+  const toggle=event.currentTarget;
+  const expand=toggle.getAttribute('aria-expanded')!=='true';
+  render(expand);
+  if(!expand)toggle.scrollIntoView({block:'center',behavior:'instant'});
+  else if(!event.detail)firstNew.focus();
+}
 function expandPicks(expanded){
   const toggle=$('show-picks'),limit=pickLimit();
   let previous=null;
@@ -91,15 +103,9 @@ function expandPicks(expanded){
     }else previous=card;
   });
   toggle.hidden=picks.length<=limit;
-  toggle.setAttribute('aria-expanded',String(expanded));
-  toggle.innerHTML=(expanded?'收起精選 <span>Show Less</span>':'展開全部精選 <span>View All Highlights</span>')+icon(expanded?'up':'down');
+  updateToggle(toggle,expanded,'精選','Highlights');
 }
-$('show-picks').onclick=e=>{
-  const expand=$('show-picks').getAttribute('aria-expanded')!=='true';
-  expandPicks(expand);
-  if(!expand)$('show-picks').scrollIntoView({block:'center',behavior:'instant'});
-  else if(!e.detail)$('picks').children[pickLimit()].querySelector('.tile').focus();
-};
+$('show-picks').onclick=e=>toggleGrid(e,expandPicks,$('picks').children[pickLimit()].querySelector('.tile'));
 for(const screen of [phone,tablet])screen.addEventListener('change',()=>expandPicks($('show-picks').getAttribute('aria-expanded')==='true'));
 const batch=30;
 let results=[], shown=0;
@@ -333,10 +339,9 @@ function expandSeries(expanded){
   const covers=[...$('covers').children], toggle=$('show-series');
   covers.forEach((link,i)=>link.hidden=!expanded&&i>=previewCount);
   toggle.hidden=covers.length<=previewCount;
-  toggle.setAttribute('aria-expanded',String(expanded));
-  toggle.innerHTML=(expanded?'收起 <span>Show less</span>':'全部系列 <span>All '+covers.length+'</span>')+icon(expanded?'up':'down');
+  updateToggle(toggle,expanded,'系列','Collections');
 }
-$('show-series').onclick=()=>expandSeries($('show-series').getAttribute('aria-expanded')!=='true');
+$('show-series').onclick=e=>toggleGrid(e,expandSeries,$('covers').children[previewCount]);
 
 // Save the visible batch and scroll position once per jump. Typing never adds Back steps.
 history.scrollRestoration='manual';

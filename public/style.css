@@ -471,8 +471,14 @@ dialog{border:0;color:var(--ink)}body:has(dialog[open]){overflow:hidden}dialog::
   }
 }
 
-#show-picks { display: flex; margin: 28px auto 0; border-bottom: 1px solid var(--line); }
-#show-picks:hover, #favorites[aria-pressed="true"] { color: var(--seal); }
+.expand-grid { display: flex; margin: 28px auto 0; border-bottom: 1px solid var(--line); }
+#favorites[aria-pressed="true"] { color: var(--seal); }
+@media (max-width: 530px) {
+  #highlights .collection-top .browse-link {
+    display: grid; grid-template-columns: auto auto; gap: 0 6px; justify-items: end;
+  }
+  #highlights .collection-top .browse-link i { grid-area: 1 / 2 / 3 / 3; }
+}
 #favorites[aria-pressed="true"] svg { fill: currentColor; }
 .archive-actions, .contact { display: flex; align-items: center; gap: 24px; }
 .contact { flex-wrap: wrap; gap: 10px 20px; }
